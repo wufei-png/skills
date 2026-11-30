@@ -115,6 +115,7 @@ npx skills@latest add wufei-png/skills \
 
 ### Creative
 
+- [`ai-image-orders`](./skills/creative/ai-image-orders/SKILL.md) — 筛选 Upwork 和小红书的 AI 生图需求，处理用户提供的闲鱼求购和会话，起草联系文案并跟进回复。
 - [`reference-image-prompt`](./skills/creative/reference-image-prompt/SKILL.md) — 根据参考图片编写提示词，并可按需使用生成或已有的图片验证和迭代。需要详细视觉质检时可单独使用 `image-quality-control`。
 - [`image-quality-control`](./skills/creative/image-quality-control/SKILL.md) — 检查生成或编辑后的位图作品，处理干扰细节和视觉漂移，同时保留预期风格。可独立于 `reference-image-prompt` 使用。
 - [`game-experience-review`](./skills/creative/game-experience-review/SKILL.md) — 默认使用三名全新、只读评审者，进行体验评审、试玩规划或版本比较。允许读代码分析玩家当时可见的选择，提出可复测的改进；盲测仅在明确要求时启用。需要支持全新上下文的子 Agent 机制。

@@ -115,6 +115,7 @@ The `tests/**/cases.json` files are manual evaluation protocols. CI checks their
 
 ### Creative
 
+- [`ai-image-orders`](./skills/creative/ai-image-orders/SKILL.md) — Find AI image commissions on Upwork and Xiaohongshu, review buyer leads from Xianyu, and draft or follow up on outreach with user approval.
 - [`reference-image-prompt`](./skills/creative/reference-image-prompt/SKILL.md) — Develop prompts from reference images and, when requested, test and refine them using generated or supplied images. Use `image-quality-control` separately for detailed visual review.
 - [`image-quality-control`](./skills/creative/image-quality-control/SKILL.md) — Review generated or edited raster artwork for distracting detail and drift while preserving intended style. Usable independently of `reference-image-prompt`.
 - [`game-experience-review`](./skills/creative/game-experience-review/SKILL.md) — Review, plan playtests, or compare builds with three fresh, read-only perspectives by default. Use code to analyze player-visible choices and recommend testable improvements; reserve blind exercises for explicit requests. Requires a fresh-context subagent mechanism.
