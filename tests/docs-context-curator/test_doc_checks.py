@@ -99,7 +99,7 @@ class DocumentationChecksTest(unittest.TestCase):
 
     def test_reference_lookup_includes_code_tests_and_configuration_candidates(self):
         self.write("docs/old.md", "# Old\n")
-        self.write("docs/index.md", "[Earlier](old.md)\n")
+        self.write("docs/index.md", "[Earlier](old.md)\n\n[unused]: old.md\n")
         self.write(
             "tests/test_snapshot.py", 'snapshot = Path("docs/old.md").read_text()\n'
         )
@@ -120,6 +120,10 @@ class DocumentationChecksTest(unittest.TestCase):
         self.assertIn(("tests/test_snapshot.py", "literal-candidate"), records)
         self.assertIn(("config.json", "literal-candidate"), records)
         self.assertIn(("docs/index.md", "markdown"), records)
+        self.assertEqual(
+            {1, 3},
+            {item["line"] for item in report["items"] if item["kind"] == "markdown"},
+        )
         self.assertEqual(before, self.snapshot())
 
     def test_reference_locations_handle_unicode_spaces_and_directory_targets(self):
@@ -209,6 +213,81 @@ class DocumentationChecksTest(unittest.TestCase):
         self.assertEqual(["missing.md"], [item["token"] for item in report["items"]])
         self.assertEqual(9, report["items"][0]["line"])
 
+    def test_markdown_checks_rendered_link_uses_outside_code_blocks(self):
+        self.write("guide.md", "# Existing\n")
+        missing = "guide.md#absent"
+        broken = f"[Broken]({missing})"
+        lines = [
+            f"    {broken}",
+            "",
+            "- Example",
+            "",
+            "    ```markdown",
+            "",
+            f"    {broken}",
+            "",
+            "    ```",
+            "",
+            broken,
+            "[By reference][chapter]",
+            f"[`handler[0]`]({missing})",
+            "[By reference with `handler[0]`][chapter]",
+            "[chapter][]",
+            "[chapter]",
+            "",
+            f"[chapter]: {missing}",
+            "[unused]: guide.md#unused",
+            "",
+            f"Literal ]({missing})",
+            rf"\[Escaped]({missing})",
+            f"[Incomplete]({missing}",
+        ]
+        self.write("index.md", "\n".join(lines) + "\n")
+        report = self.run_check("links", "--path", "index.md", code=1)
+        self.assertEqual(
+            [(line, missing, "missing-anchor") for line in range(11, 17)],
+            [(item["line"], item["token"], item["kind"]) for item in report["items"]],
+        )
+
+    def test_indented_markdown_links_in_prose_and_list_items_are_checked(self):
+        self.write("guide.md", "# Existing\n")
+        self.write(
+            "index.md",
+            "Paragraph\n    [Continuation](guide.md#absent)\n\n"
+            "- Item\n\n    [List prose](guide.md#absent)\n\n"
+            "      [List code](guide.md#absent)\n\n"
+            "> Quoted paragraph\n    [Lazy continuation](guide.md#absent)\n\n"
+            "<em>Inline markup</em> starts a paragraph\n"
+            "    [Continuation](guide.md#absent)\n",
+        )
+        report = self.run_check("links", "--path", "index.md", code=1)
+        self.assertEqual(
+            [(line, "missing-anchor") for line in (2, 6, 11, 14)],
+            [(item["line"], item["kind"]) for item in report["items"]],
+        )
+
+    def test_markdown_resolves_multiline_definition_after_a_heading(self):
+        self.write("guide.md", "# Existing\n")
+        self.write(
+            "index.md",
+            "Heading\n=======\n"
+            "[draft]:\n  guide.md#retired\n"
+            '  "Title with [literal](guide.md#ghost)"\n'
+            "\n<div>\n[HTML block text](guide.md#ghost)\n</div>\n"
+            "\n[By reference][Draft]\n\n"
+            "`Paragraph containing only code`\n[not-a-definition]: guide.md#ghost\n\n"
+            "[Undefined reference][not-a-definition]\n\n"
+            '<noscript>\n    <a href="guide.md#fallback">Fallback</a>\n</noscript>\n',
+        )
+        report = self.run_check("links", "--path", "index.md", code=1)
+        self.assertEqual(
+            [
+                (11, "guide.md#retired", "missing-anchor"),
+                (19, "guide.md#fallback", "missing-anchor"),
+            ],
+            [(item["line"], item["token"], item["kind"]) for item in report["items"]],
+        )
+
     def test_commented_markdown_links_are_not_checked(self):
         for comment in (
             "<!-- [Old](retired.md) -->\n",
@@ -248,16 +327,173 @@ class DocumentationChecksTest(unittest.TestCase):
                 )
                 self.assertEqual(3, report["items"][0]["line"])
 
-    def test_links_do_not_claim_fragment_remote_template_or_build_validation(self):
-        self.write("docs/guide.md", "# Guide\n")
+    def test_links_resolve_same_page_and_cross_file_markdown_anchors(self):
+        self.write("guides/中文说明.markdown", "## 中文章节\n")
         self.write(
             "docs/index.md",
-            "[Local](guide.md#unknown-heading)\n[Remote](https://example.invalid/page)\n[Template]({{path}}/guide.md)\n[Site](/reference/)\n[Engine](res://docs/guide.md)\n",
+            "# 本页标题\n\n"
+            "[Same page](#本页标题)\n"
+            "[Literal Chinese](../guides/中文说明.markdown#中文章节)\n"
+            "[Encoded](../guides/中文说明.markdown#%E4%B8%AD%E6%96%87%E7%AB%A0%E8%8A%82)\n"
+            "[ref]: ../guides/中文说明.markdown#中文章节\n",
         )
         report = self.run_check("links", "--path", "docs/index.md")
         self.assertEqual([], report["items"])
-        self.assertTrue(
-            any("fragment" in item for item in report["coverage"]["limitations"])
+
+    def test_github_heading_slugs_follow_visible_text_and_duplicate_order(self):
+        self.write(
+            "guide.md",
+            "# **Build, Test & Notes** ###\n"
+            "# Topic\n"
+            "# Topic-1\n"
+            "# TOPIC\n"
+            "# 调用 _guide_name_ `__init__`\n"
+            "# [API](https://example.invalid) reference\n"
+            "\nSetext &amp; _Guide_\n===============\n\n"
+            "[Valid](#build-test--notes) [Valid](#topic) [Valid](#topic-1) [Valid](#topic-2)\n"
+            "[Valid](#调用-guide_name-__init__) [Valid](#api-reference) [Valid](#setext--guide)\n"
+            "[Invalid](#topic-3)\n",
+        )
+        report = self.run_check("links", "--path", "guide.md", code=1)
+        self.assertEqual(
+            [("#topic-3", "missing-anchor")],
+            [(item["token"], item["kind"]) for item in report["items"]],
+        )
+
+    def test_links_report_confirmed_missing_anchors_and_missing_files(self):
+        self.write(
+            "docs/guide.md",
+            "# 现行章节\n\n"
+            "```markdown\n## 围栏示例\n```\n\n"
+            "    ## Indented example\n\n"
+            "<!--\n```\n## Comment example\n-->\n\n"
+            "## Visible after comment\n",
+        )
+        self.write(
+            "docs/index.md",
+            "# Current\n\n"
+            "[Stale](#retired-section)\n"
+            "[Stale](guide.md#围栏示例)\n"
+            "[Stale](guide.md#indented-example)\n"
+            "[Stale](guide.md#comment-example)\n"
+            "[Missing file](absent.md#chapter)\n"
+            "[Valid](guide.md#visible-after-comment)\n",
+        )
+        report = self.run_check("links", "--path", "docs/index.md", code=1)
+        self.assertEqual(
+            [
+                (3, "#retired-section", "missing-anchor"),
+                (4, "guide.md#围栏示例", "missing-anchor"),
+                (5, "guide.md#indented-example", "missing-anchor"),
+                (6, "guide.md#comment-example", "missing-anchor"),
+                (7, "absent.md#chapter", "missing-path"),
+            ],
+            [(item["line"], item["token"], item["kind"]) for item in report["items"]],
+        )
+
+    def test_links_check_html_ids_on_the_resolved_page(self):
+        self.write(
+            "docs/guide.htm",
+            '<h1 id="Open">Guide</h1><section id="&#31456;&#33410;"></section>'
+            '<!-- <div id="comment"></div> -->'
+            '<textarea><span id="example"></span></textarea>',
+        )
+        self.write(
+            "docs/index.html",
+            '<h1 id="Home">Home</h1><a href="#Home">Same page</a>\n'
+            '<a href="guide.htm#Open">Cross file</a>\n'
+            '<a href="guide.htm#%E7%AB%A0%E8%8A%82">Chinese</a>\n'
+            '<a href="guide.htm#open">Wrong case</a>\n'
+            '<a href="guide.htm#comment">Wrong target</a>\n'
+            '<a href="guide.htm#example">Wrong target</a>\n',
+        )
+        self.write(
+            "docs/with-base.html",
+            '<base href="guide.htm"><base href="ignored.html">\n'
+            '<a href="#Open">Base document</a>\n<a href="#Missing">Missing</a>\n',
+        )
+        report = self.run_check("links", "--path", "docs", code=1)
+        self.assertEqual(
+            ["guide.htm#open", "guide.htm#comment", "guide.htm#example", "#Missing"],
+            [item["token"] for item in report["items"]],
+        )
+        self.assertEqual({"missing-anchor"}, {item["kind"] for item in report["items"]})
+
+    def test_links_check_files_in_html_templates_and_noscript(self):
+        self.write("docs/guide.html", '<h1 id="Ready">Guide</h1>')
+        self.write(
+            "docs/index.html",
+            '<h1 id="Home">Home</h1>\n'
+            '<template data-name="card">\n'
+            '<base href="../unused/">\n'
+            '<template><img src="missing-image.png"></template>\n'
+            '<a id="Deferred" href="#Deferred">Deferred</a>\n'
+            '<a href="guide.html#Ready">Existing document</a>\n'
+            "</template>\n"
+            "<noscript>\n"
+            '<a href="missing-fallback.html#start">Missing document</a>\n'
+            '<a id="Fallback" href="#Fallback">Fallback</a>\n'
+            "</noscript>\n"
+            '<a href="#Home">Existing anchor</a>\n',
+        )
+        report = self.run_check("links", "--path", "docs/index.html", code=1)
+        self.assertEqual(
+            [
+                (4, "missing-image.png", "missing-path"),
+                (5, "#Deferred", "unverified-anchor"),
+                (9, "missing-fallback.html#start", "missing-path"),
+                (10, "#Fallback", "unverified-anchor"),
+            ],
+            [(item["line"], item["token"], item["kind"]) for item in report["items"]],
+        )
+
+    def test_links_mark_unresolved_local_anchors_without_failing(self):
+        self.write("docs/other.mdx", "# MDX heading\n")
+        self.write("docs/guide.md", "# Heading with {#custom}\n")
+        self.write(
+            "docs/page.html",
+            '<h1 id="static">Static</h1><script src="script.js"></script>'
+            '<template><p id="deferred">Template</p></template>',
+        )
+        self.write(
+            "docs/index.md",
+            "[MDX](other.mdx#heading)\n"
+            "[Renderer extension](guide.md#custom)\n"
+            "[Runtime ID](page.html#deferred)\n"
+            "[Known HTML ID](page.html#static)\n"
+            "[Website root](/reference/#chapter)\n"
+            "[Template]({{path}}/guide.md#chapter)\n"
+            "[Fragment directive](guide.md#:~:text=word)\n"
+            "[Invalid encoding](guide.md#%FF)\n"
+            "[Remote](https://example.invalid/page#chapter)\n"
+            "[App](res://docs/guide.md#chapter)\n",
+        )
+        report = self.run_check("links", "--path", "docs/index.md")
+        self.assertEqual(
+            list(range(1, 4)) + list(range(5, 9)),
+            [item["line"] for item in report["items"]],
+        )
+        self.assertEqual(
+            {"unverified-anchor"}, {item["kind"] for item in report["items"]}
+        )
+        self.assertTrue(all(item["reason"] for item in report["items"]))
+
+    def test_links_bound_anchor_reads_to_supported_non_excluded_targets(self):
+        self.write("excluded/guide.md", "# Title\n")
+        self.write("docs/large.md", "# Title\n\n" + "x" * 100)
+        self.write(
+            "index.md",
+            "[Excluded](excluded/guide.md#title)\n[Over limit](docs/large.md#title)\n",
+        )
+        report = self.run_check(
+            "links", "--path", "index.md", "--exclude", "excluded", "--max-bytes", "90"
+        )
+        self.assertEqual(
+            [
+                ("unverified-anchor", "anchor target is excluded"),
+                ("unverified-anchor", "exceeds --max-bytes"),
+            ],
+            [(item["kind"], item["reason"]) for item in report["items"]],
         )
 
     def test_oversized_and_binary_sources_make_reference_scan_incomplete(self):

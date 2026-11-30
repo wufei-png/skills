@@ -9,18 +9,69 @@ import json
 import os
 import re
 import subprocess
+from bisect import bisect_right
+from html import unescape
+from html.entities import html5
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
-from urllib.parse import urljoin, urlsplit
+from string import punctuation
+from unicodedata import category
+from urllib.parse import unquote, urljoin, urlsplit
 from urllib.request import url2pathname
 
-DOC_SUFFIXES = {".md", ".markdown", ".rst", ".adoc", ".txt", ".html", ".htm"}
+MARKDOWN_SUFFIXES = {".md", ".markdown"}
+HTML_SUFFIXES = {".html", ".htm"}
+LINK_SUFFIXES = MARKDOWN_SUFFIXES | HTML_SUFFIXES
+DOC_SUFFIXES = LINK_SUFFIXES | {".rst", ".adoc", ".txt"}
 TEMPLATE_MARKERS = ("{{", "${", "<%")
 LIMITATIONS = [
     "Caller-supplied scopes and exclusions; Git ignores do not include .rgignore.",
-    "Static Markdown/HTML paths and literal candidates only; no dynamic, website-root, template, or native-format resolver.",
-    "No fragment, remote URL, semantic, clean-checkout, or agent-reading validation.",
+    "Static Markdown/HTML paths and literal candidates only; no website-root, template, or native-format resolver.",
+    "Local fragments use supported Markdown headings and static HTML IDs. No remote URL, semantic, clean-checkout, or agent-reading validation.",
 ]
+CODE_SPAN = r"(?<!`)(`+)(?!`)((?:(?!\r?\n[ \t]*\r?\n).)*?)(?<!`)\1(?!`)"
+FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+QUOTE_PREFIX = re.compile(r"^ {0,3}> ?")
+LIST_PREFIX = re.compile(r"^( {0,3})([-+*]|\d{1,9}[.)])(?:([ ]+)|$)")
+THEMATIC_BREAK = re.compile(r"^ {0,3}(?:(?:- *){3,}|(?:\* *){3,}|(?:_ *){3,})$")
+ATX_HEADING = re.compile(r"^ {0,3}#{1,6}(?=[ \t]|$)(.*)")
+SETEXT_UNDERLINE = re.compile(r"^ {0,3}(?:=+|-+)[ \t]*$")
+MARKDOWN_CONTAINER = re.compile(
+    r"^ {0,3}(?:>[ \t]*|(?:[-+*]|\d{1,9}[.)])(?:[ \t]+|$))+"
+)
+PARAGRAPH_END = re.compile(
+    r"^(?: {4}| {0,3}\t| {0,3}(?:\[[^\]]+\]:|(?:[-*_][ \t]*){3,}$))"
+)
+HTML_BLOCK_START = re.compile(r"^ {0,3}</?([A-Za-z][A-Za-z0-9-]*)(?=[ \t/>]|$)")
+HTML_BLOCK_TAGS = set(
+    """address article aside base basefont blockquote body caption center col
+    colgroup dd details dialog dir div dl dt fieldset figcaption figure footer
+    form frame frameset h1 h2 h3 h4 h5 h6 head header hr html iframe legend
+    li link main menu menuitem nav noframes ol optgroup option p param section
+    source summary table tbody td tfoot th thead title tr track ul""".split()
+)
+RAW_HTML_TAGS = {"pre", "script", "style", "textarea"}
+RAW_HTML_BLOCK = re.compile(
+    r"^ {0,3}<(pre|script|style|textarea)(?=[ \t>]).*?(?:</\1[ \t]*>[^\r\n]*|\Z)",
+    re.IGNORECASE | re.MULTILINE | re.DOTALL,
+)
+SIMPLE_INLINE_LINK = re.compile(r"(?<!!)\[([^\[\]]+)\]\((?:<[^<>]*>|[^()\s]*)\)")
+UNDERSCORE_EMPHASIS = re.compile(r"(?<!\w)(_{1,3})(?![_\s])(.+?)(?<![_\s])\1(?!\w)")
+UNSUPPORTED_HEADING = re.compile(r"\{#|:[\w+-]+:|\[|`|<[!/?A-Za-z]|\\")
+HTML_ENTITY = re.compile(
+    r"&(?:#[0-9]{1,7}|#[xX][0-9A-Fa-f]{1,6}|[A-Za-z][A-Za-z0-9]{1,31});"
+)
+PARAGRAPH_BREAK = re.compile(r"\n[ \t]*\n")
+LINK_LABEL = re.compile(r"\[((?:\\.|[^\[\]\\\n])*)\]")
+LINK_DEFINITION = re.compile(r"^ {0,3}" + LINK_LABEL.pattern + ":")
+LINK_TITLE = r"""(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^()\\])*\))"""
+INLINE_LINK_END = re.compile(rf"(?:\s+{LINK_TITLE})?\s*\)")
+DEFINITION_END = re.compile(rf"(?:[ \t]+{LINK_TITLE})?[ \t]*$")
+DEFINITION_TITLE = re.compile(rf"[ \t]*{LINK_TITLE}[ \t]*")
+BRACKET_EVENT = re.compile(r"\\.|\n[ \t]*\n|[\[\]]")
+HTML_TAG = re.compile(
+    r"""</?[A-Za-z][A-Za-z0-9-]*(?=[\s/>])(?:[^>"']|"[^"]*"|'[^']*')*>"""
+)
 
 
 class InputError(ValueError):
@@ -55,6 +106,21 @@ def within(path: str, prefix: str) -> bool:
     return prefix == "." or path == prefix or path.startswith(prefix.rstrip("/") + "/")
 
 
+def bounded_text(path: Path, max_bytes: int) -> tuple[str | None, str | None]:
+    try:
+        if path.stat().st_size > max_bytes:
+            return None, "exceeds --max-bytes"
+        with path.open("rb") as stream:
+            raw = stream.read(max_bytes + 1)
+        if len(raw) > max_bytes:
+            return None, "exceeds --max-bytes"
+        if b"\0" in raw:
+            return None, "binary content"
+        return raw.decode("utf-8"), None
+    except (OSError, UnicodeError) as exc:
+        return None, f"unreadable UTF-8: {type(exc).__name__}"
+
+
 class Scan:
     def __init__(self, args: argparse.Namespace):
         self.root = Path(args.root).expanduser().resolve()
@@ -65,6 +131,7 @@ class Scan:
         self.read_count = 0
         self.selection = "explicit-move-plan"
         self.files: list[Path] = []
+        self.excludes: list[str] = []
 
     def skip(self, path: str, reason: str) -> None:
         self.skipped[path] = reason
@@ -76,7 +143,7 @@ class Scan:
             if not path.exists():
                 raise InputError(f"scope does not exist: {value}")
             scopes.append(path.relative_to(self.root).as_posix())
-        excludes = [relative_path(v).as_posix() for v in self.args.exclude]
+        self.excludes = [relative_path(v).as_posix() for v in self.args.exclude]
         candidates: set[str] = set()
         git_files = None
         if not self.args.include_ignored:
@@ -125,7 +192,7 @@ class Scan:
                         path = base / name
                         rel = path.relative_to(self.root).as_posix()
                         if name == ".git" or any(
-                            within(rel, item) for item in excludes
+                            within(rel, item) for item in self.excludes
                         ):
                             continue
                         if path.is_symlink():
@@ -139,7 +206,7 @@ class Scan:
                     )
         for rel in sorted(candidates):
             if ".git" in PurePosixPath(rel).parts or any(
-                within(rel, item) for item in excludes
+                within(rel, item) for item in self.excludes
             ):
                 continue
             try:
@@ -153,25 +220,12 @@ class Scan:
         return self.files
 
     def read(self, path: Path) -> str | None:
-        rel = path.relative_to(self.root).as_posix()
-        try:
-            if path.stat().st_size > self.args.max_bytes:
-                self.skip(rel, "exceeds --max-bytes")
-                return None
-            with path.open("rb") as stream:
-                raw = stream.read(self.args.max_bytes + 1)
-            if len(raw) > self.args.max_bytes:
-                self.skip(rel, "exceeds --max-bytes")
-                return None
-            if b"\0" in raw:
-                self.skip(rel, "binary content")
-                return None
-            text = raw.decode("utf-8")
+        text, error = bounded_text(path, self.args.max_bytes)
+        if error is None:
             self.read_count += 1
-            return text
-        except (OSError, UnicodeError) as exc:
-            self.skip(rel, f"unreadable UTF-8: {type(exc).__name__}")
-            return None
+        else:
+            self.skip(path.relative_to(self.root).as_posix(), error)
+        return text
 
     def report(self, items: list[dict], *, failed: bool = False) -> int:
         offset, limit = self.args.offset, self.args.limit
@@ -197,12 +251,72 @@ class Scan:
         return 1 if failed or self.skipped else 0
 
 
-def prose(text: str) -> str:
-    """Mask code and comments while retaining source line numbers for links."""
+def continue_markdown_containers(
+    line: str, containers: list[int | None]
+) -> tuple[str, int]:
+    for depth, indent in enumerate(containers):
+        if indent is None:
+            quote = QUOTE_PREFIX.match(line)
+            if not quote:
+                return line, depth
+            line = line[quote.end() :]
+        else:
+            if line.strip() and not line.startswith(" " * indent):
+                return line, depth
+            line = line[indent:]
+    return line, len(containers)
+
+
+def html_block_tag(line: str, *, paragraph: bool) -> str | None:
+    opening = HTML_BLOCK_START.match(line)
+    if opening:
+        tag = opening[1].lower()
+        if (
+            tag in HTML_BLOCK_TAGS
+            or tag in RAW_HTML_TAGS
+            or (not paragraph and HTML_TAG.fullmatch(line.strip()))
+        ):
+            return tag
+    return None
+
+
+def markdown_blocks(text: str, *, strip_containers: bool = False) -> str:
+    """Keep text blocks in source line order, replacing code blocks with blank lines."""
     lines = []
+    # A blockquote requires its marker. A list item requires its content indent.
+    containers: list[int | None] = []
     fence = ""
-    for line in text.splitlines(keepends=True):
-        match = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line.rstrip("\r\n"))
+    comment = False
+    paragraph = False
+    html_block = None
+    for original in text.splitlines(keepends=True):
+        newline = "\n" if original.endswith(("\n", "\r")) else ""
+        line = original.rstrip("\r\n").expandtabs(4)
+        content, depth = continue_markdown_containers(line, containers)
+        if depth < len(containers):
+            del containers[depth:]
+            fence, comment, html_block = "", False, None
+        if not content.strip() and html_block not in RAW_HTML_TAGS:
+            html_block = None
+
+        if not fence and not comment and html_block is None:
+            while not (
+                THEMATIC_BREAK.fullmatch(content)
+                or (paragraph and SETEXT_UNDERLINE.fullmatch(content))
+            ):
+                if quote := QUOTE_PREFIX.match(content):
+                    containers.append(None)
+                    content = content[quote.end() :]
+                elif marker := LIST_PREFIX.match(content):
+                    padding = len(marker[3] or "")
+                    indent = marker.end(2) + (padding if 1 <= padding <= 4 else 1)
+                    containers.append(indent)
+                    content = content[indent:]
+                else:
+                    break
+                paragraph = False
+
+        match = FENCE.match(content)
         if fence:
             if (
                 match
@@ -211,36 +325,90 @@ def prose(text: str) -> str:
                 and not match[2].strip()
             ):
                 fence = ""
-            lines.append("\n" if line.endswith("\n") else "")
-        elif match:
+            lines.append(newline)
+            continue
+        visible_line = content + newline if strip_containers else original
+        if not comment:
+            html_block = html_block or html_block_tag(content, paragraph=paragraph)
+            if html_block:
+                if html_block in RAW_HTML_TAGS and re.search(
+                    rf"</{html_block}[ \t]*>", content, flags=re.IGNORECASE
+                ):
+                    html_block = None
+                paragraph = False
+                lines.append(visible_line)
+                continue
+        if comment or re.match(r"^ {0,3}<!--", content):
+            comment = "-->" not in content
+            paragraph = False
+        elif match and (match[1][0] == "~" or "`" not in match[2]):
             fence = match[1]
-            lines.append("\n" if line.endswith("\n") else "")
+            paragraph = False
+            lines.append(newline)
+            continue
+        elif content.startswith("    ") and not paragraph:
+            lines.append(newline)
+            continue
         else:
-            lines.append(line)
-    return re.sub(
-        r"<!--.*?(?:-->|\Z)|(?<!`)(`+)(?!`)(?:(?!\r?\n[ \t]*\r?\n).)*?(?<!`)\1(?!`)",
-        lambda match: re.sub(r"[^\r\n]", " ", match[0]),
-        "".join(lines),
-        flags=re.DOTALL,
+            paragraph = bool(content.strip()) and not (
+                ATX_HEADING.match(content)
+                or THEMATIC_BREAK.fullmatch(content)
+                or (paragraph and SETEXT_UNDERLINE.fullmatch(content))
+            )
+        lines.append(visible_line)
+    return "".join(lines)
+
+
+def mask_inline(text: str, *, keep_code_spans: bool = False) -> str:
+    def mask(match: re.Match[str]) -> str:
+        if not keep_code_spans:
+            return re.sub(r"[^\r\n]", " ", match[0])
+        if match[1] is not None:
+            return match[0]
+        start_of_line = match.string.rfind("\n", 0, match.start()) + 1
+        newlines = "\n" * match[0].count("\n")
+        if not match.string[start_of_line : match.start()].strip():
+            return newlines + "<!---->"
+        return newlines
+
+    return re.sub(r"<!--.*?(?:-->|\Z)|" + CODE_SPAN, mask, text, flags=re.DOTALL)
+
+
+def prose(text: str, *, keep_code_spans: bool = False) -> str:
+    return mask_inline(markdown_blocks(text), keep_code_spans=keep_code_spans)
+
+
+def decode_character_references(text: str) -> str:
+    return HTML_ENTITY.sub(
+        lambda match: (
+            unescape(match[0])
+            if match[0][1] == "#"
+            else html5.get(match[0][1:], match[0])
+        ),
+        text,
     )
 
 
-def destination(text: str, start: int) -> str | None:
+def destination(text: str, start: int) -> tuple[str, int] | None:
     index = start
     while index < len(text) and text[index].isspace():
         index += 1
-    if index == len(text):
-        return None
-    if text[index] == "<":
-        end = text.find(">", index + 1)
-        return text[index + 1 : end] if end >= 0 else None
+    angled = text[index : index + 1] == "<"
+    if angled:
+        index += 1
     token = []
     depth = 0
     while index < len(text):
         char = text[index]
-        if char == "\\" and index + 1 < len(text):
+        if char == "\\" and index + 1 < len(text) and text[index + 1] in punctuation:
             index += 1
             token.append(text[index])
+        elif angled:
+            if char == ">":
+                return decode_character_references("".join(token)), index + 1
+            if char in "<\n\r":
+                return None
+            token.append(char)
         elif char == ")":
             if not depth:
                 break
@@ -254,63 +422,231 @@ def destination(text: str, start: int) -> str | None:
         else:
             token.append(char)
         index += 1
-    return "".join(token) or None
+    if angled or depth:
+        return None
+    return decode_character_references("".join(token)), index
 
 
-class HtmlLinks(HTMLParser):
+def label_key(label: str) -> str:
+    return " ".join(label.split()).casefold()
+
+
+def markdown_target(
+    text: str, visible: str, end: int, label: str, definitions: dict[str, str]
+) -> tuple[str, int] | None:
+    if visible.startswith("(", end):
+        parsed = destination(text, end + 1)
+        if parsed is not None:
+            token, position = parsed
+            closing = INLINE_LINK_END.match(text, position)
+            if closing and not PARAGRAPH_BREAK.search(text, end + 1, closing.end()):
+                return token, closing.end()
+    reference = LINK_LABEL.match(visible, end)
+    if reference:
+        label = text[reference.start(1) : reference.end(1)] or label
+        end = reference.end()
+    token = definitions.get(label_key(label))
+    return (token, end) if token is not None else None
+
+
+def reference_definition(
+    lines: list[str], index: int, match: re.Match[str]
+) -> tuple[str, str, int] | None:
+    start = match.end()
+    key = label_key(lines[index][match.start(1) : match.end(1)])
+    if not key:
+        return None
+    if not lines[index][start:].strip():
+        index += 1
+        start = 0
+        if index == len(lines) or not lines[index].strip():
+            return None
+    line = lines[index]
+    parsed = destination(line, start)
+    if parsed is None or not DEFINITION_END.fullmatch(line, parsed[1]):
+        return None
+    token, end = parsed
+    if not token and line[start:end].strip() != "<>":
+        return None
+    if not line[end:].strip() and index + 1 < len(lines):
+        if DEFINITION_TITLE.fullmatch(lines[index + 1]):
+            index += 1
+    return key, token, index
+
+
+def markdown_links(
+    text: str, visible: str, *, include_definitions: bool
+) -> list[tuple[int, str, str]]:
+    def mask_markup(match: re.Match[str]) -> str:
+        return re.sub(r"[^\n]", " ", match[0])
+
+    markup = RAW_HTML_BLOCK.sub(mask_markup, visible)
+    visible = HTML_TAG.sub(mask_markup, markup)
+    logical_text = RAW_HTML_BLOCK.sub(
+        mask_markup, mask_inline(text, keep_code_spans=True)
+    )
+    source_lines = text.split("\n")
+    definitions: dict[str, str] = {}
+    found = []
+    lines = []
+    at_block_start, in_html = True, False
+    definition_end = -1
+    for index, (raw_markup, line, logical_line) in enumerate(
+        zip(
+            markup.split("\n"),
+            visible.split("\n"),
+            logical_text.split("\n"),
+            strict=True,
+        )
+    ):
+        if not source_lines[index].strip():
+            in_html = False
+        elif html_block_tag(raw_markup, paragraph=not at_block_start):
+            in_html = True
+        if in_html or index <= definition_end:
+            lines.append(" " * len(line))
+            continue
+        if at_block_start and (match := LINK_DEFINITION.match(line)):
+            definition = reference_definition(source_lines, index, match)
+            if definition is not None:
+                key, token, definition_end = definition
+                definitions.setdefault(key, token)
+                if include_definitions and token:
+                    found.append((index + 1, token, "markdown"))
+                lines.append(" " * len(line))
+                continue
+        at_block_start = not logical_line.replace("<!---->", "").strip() or bool(
+            ATX_HEADING.match(line)
+            or THEMATIC_BREAK.fullmatch(line)
+            or (not at_block_start and SETEXT_UNDERLINE.fullmatch(line))
+        )
+        lines.append(line)
+
+    visible = "\n".join(lines)
+    line_starts = [0, *(match.end() for match in re.finditer("\n", visible))]
+    brackets = []
+    consumed = 0
+    for match in BRACKET_EVENT.finditer(visible):
+        index = match.start()
+        if index < consumed:
+            continue
+        if match[0] == "[":
+            brackets.append(index)
+        elif match[0] == "]" and brackets:
+            opening = brackets.pop()
+            target = markdown_target(
+                text, visible, match.end(), text[opening + 1 : index], definitions
+            )
+            if target is not None:
+                token, consumed = target
+                if token:
+                    found.append(
+                        (bisect_right(line_starts, opening), token, "markdown")
+                    )
+                if opening == 0 or visible[opening - 1] != "!":
+                    brackets.clear()
+        elif match[0].startswith("\n"):
+            brackets.clear()
+    return found
+
+
+class HtmlDocument(HTMLParser):
+    CDATA_CONTENT_ELEMENTS = (
+        *HTMLParser.CDATA_CONTENT_ELEMENTS,
+        "textarea",
+        "title",
+        "xmp",
+        "iframe",
+        "noembed",
+        "noframes",
+    )
+
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.base: str | None = None
         self.links: list[tuple[int, str, str]] = []
+        self.anchors: set[str] = set()
+        self.dynamic = False
+        self.deferred: list[str] = []
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
+        if not self.deferred:
+            for name in (values.get("id"), values.get("name") if tag == "a" else None):
+                if name:
+                    if any(marker in name for marker in TEMPLATE_MARKERS):
+                        self.dynamic = True
+                    else:
+                        self.anchors.add(name)
+        if tag in {"script", "template", "noscript"}:
+            self.dynamic = True
+        if tag in {"template", "noscript"}:
+            self.deferred.append(tag)
         if tag == "base":
-            if self.base is None and values.get("href") is not None:
+            if (
+                not self.deferred
+                and self.base is None
+                and values.get("href") is not None
+            ):
                 self.base = values["href"]
             return
         for key in ("href", "src", "poster"):
             if values.get(key):
                 self.links.append((self.getpos()[0], values[key], "html"))
 
-    handle_startendtag = handle_starttag
+    def handle_endtag(self, tag):
+        if self.deferred and self.deferred[-1] == tag:
+            self.deferred.pop()
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        self.handle_endtag(tag)
+
+
+def external_url(token: str) -> bool:
+    scheme = re.match(r"([A-Za-z][A-Za-z0-9+.-]*):", token)
+    return token.startswith("//") or (
+        scheme is not None and scheme[1].lower() != "file"
+    )
 
 
 def outside_local_scope(token: str) -> bool:
     token = token.lstrip()
-    scheme = re.match(r"([A-Za-z][A-Za-z0-9+.-]*):", token)
     return (
         token.startswith("/")
         or any(marker in token for marker in TEMPLATE_MARKERS)
-        or (scheme is not None and scheme[1].lower() != "file")
+        or external_url(token)
     )
 
 
-def static_links(path: Path, text: str) -> list[tuple[int, str, str, str | None]]:
-    cleaned = prose(text) if path.suffix.lower() in {".md", ".markdown"} else text
-    html = HtmlLinks()
+def static_links(
+    path: Path, text: str, *, include_definitions: bool = False
+) -> list[tuple[int, str, str, str | None]]:
+    markdown = path.suffix.lower() in MARKDOWN_SUFFIXES
+    blocks = markdown_blocks(text, strip_containers=True) if markdown else text
+    cleaned = mask_inline(blocks) if markdown else blocks
+    html = HtmlDocument()
     html.feed(cleaned)
-    base: str | None = path.as_uri()
+    html.close()
+    source = path.as_uri()
+    base: str | None = source
     if html.base is not None:
         base = None if outside_local_scope(html.base) else urljoin(base, html.base)
     found = [(line, token, kind, base) for line, token, kind in html.links]
-    if path.suffix.lower() in {".md", ".markdown"}:
-        for line_no, line in enumerate(cleaned.splitlines(), 1):
-            positions = [match.end() for match in re.finditer(r"\]\(", line)]
-            definition = re.match(r"^ {0,3}\[[^\]]+\]:\s*", line)
-            if definition:
-                positions.append(definition.end())
-            for position in positions:
-                token = destination(line, position)
-                if token:
-                    found.append((line_no, token, "markdown", path.as_uri()))
+    if markdown:
+        found.extend(
+            (line, token, kind, source)
+            for line, token, kind in markdown_links(
+                blocks, cleaned, include_definitions=include_definitions
+            )
+        )
     return sorted(set(found))
 
 
 def local_destination(
     root: Path, token: str, base: str | None
 ) -> tuple[Path | None, str | None]:
-    if not token or token.startswith("#") or outside_local_scope(token):
+    if not token or outside_local_scope(token):
         return None, None
     try:
         value = urlsplit(urljoin(base or "", token))
@@ -324,6 +660,175 @@ def local_destination(
         return checked_path(root, rel, allow_root=True), None
     except (ValueError, OSError) as exc:
         return None, str(exc)
+
+
+def heading_slug(title: str) -> str | None:
+    plain = []
+    # The code-span split alternates prose, the fence, and literal code text.
+    for index, part in enumerate(re.split(CODE_SPAN, title)):
+        if index % 3 == 2:
+            if part.startswith(" ") and part.endswith(" ") and part.strip(" "):
+                part = part[1:-1]
+            plain.append(part)
+        elif index % 3 == 0:
+            part = SIMPLE_INLINE_LINK.sub(r"\1", part)
+            if UNSUPPORTED_HEADING.search(part) or any(
+                marker in part for marker in TEMPLATE_MARKERS
+            ):
+                return None
+            part = UNDERSCORE_EMPHASIS.sub(r"\2", part)
+            plain.append(decode_character_references(part))
+    return "".join(
+        "-" if char == " " else char
+        for char in "".join(plain).strip().lower()
+        if char in " -"
+        or category(char) in {"Nd", "Nl", "Pc"}
+        or category(char)[0] in "LM"
+    )
+
+
+def markdown_anchors(text: str) -> tuple[set[str], bool]:
+    # Limit heading parsing to blocks whose GitHub-style anchor we can derive.
+    cleaned = prose(text.lstrip("\ufeff"), keep_code_spans=True)
+    cleaned = RAW_HTML_BLOCK.sub(lambda m: "\n" * m[0].count("\n"), cleaned)
+    lines = cleaned.splitlines()
+    if (
+        len(lines) > 2
+        and lines[0].rstrip() == "---"
+        and re.match(r"^[\w-]+:", lines[1])
+    ):
+        for index, line in enumerate(lines[1:], 1):
+            if line.rstrip() in {"---", "..."}:
+                lines = lines[index + 1 :]
+                break
+    anchors: set[str] = set()
+    counters: dict[str, int] = {}
+    paragraph: list[str] = []
+    uncertain = raw_html = in_container = False
+    for line in lines:
+        if not line.strip():
+            paragraph.clear()
+            raw_html = False
+            continue
+        if line.lstrip().startswith("<!---->"):
+            paragraph.clear()
+            continue
+        if re.match(r"^ {0,3}\{(?::\s*)?\s*#", line):
+            uncertain = True
+            paragraph.clear()
+            continue
+        if HTML_BLOCK_START.match(line):
+            raw_html = True
+        if raw_html:
+            uncertain |= bool(
+                ATX_HEADING.match(line) or SETEXT_UNDERLINE.fullmatch(line)
+            )
+            paragraph.clear()
+            continue
+        if MARKDOWN_CONTAINER.match(line) and not (
+            paragraph and SETEXT_UNDERLINE.fullmatch(line)
+        ):
+            nested = MARKDOWN_CONTAINER.sub("", line, count=1).lstrip(" \t")
+            uncertain |= bool(
+                ATX_HEADING.match(nested) or SETEXT_UNDERLINE.fullmatch(nested)
+            )
+            in_container = True
+            paragraph.clear()
+            continue
+        if in_container and line.startswith((" ", "\t")):
+            nested = line.lstrip(" \t")
+            uncertain |= bool(
+                ATX_HEADING.match(nested) or SETEXT_UNDERLINE.fullmatch(nested)
+            )
+            continue
+        in_container = False
+        if heading := ATX_HEADING.match(line):
+            title = re.sub(r"[ \t]+#+[ \t]*$", "", heading[1])
+        elif SETEXT_UNDERLINE.fullmatch(line):
+            title = paragraph[0] if len(paragraph) == 1 else None
+            uncertain |= len(paragraph) > 1
+        else:
+            if PARAGRAPH_END.match(line):
+                if paragraph and line.startswith(("    ", "\t")):
+                    paragraph.append(line.strip())
+                else:
+                    paragraph.clear()
+            else:
+                paragraph.append(line.strip())
+            continue
+        paragraph.clear()
+        if title is None:
+            continue
+        slug = heading_slug(title)
+        if slug is None:
+            uncertain = True
+            continue
+        anchor = slug
+        while anchor in anchors:
+            counters[slug] = counters.get(slug, 0) + 1
+            anchor = f"{slug}-{counters[slug]}"
+        anchors.add(anchor)
+    return anchors, uncertain
+
+
+def document_anchors(
+    scan: Scan, path: Path, text: str | None
+) -> tuple[set[str], str | None]:
+    suffix = path.suffix.lower()
+    if suffix not in LINK_SUFFIXES or not path.is_file():
+        return set(), "target is not a supported Markdown or HTML file"
+    rel = path.relative_to(scan.root)
+    if ".git" in rel.parts or any(
+        within(rel.as_posix(), item) for item in scan.excludes
+    ):
+        return set(), "anchor target is excluded"
+    if text is None:
+        text, error = bounded_text(path, scan.args.max_bytes)
+        if text is None:
+            return set(), error
+    html = HtmlDocument()
+    html.feed(prose(text) if suffix in MARKDOWN_SUFFIXES else text)
+    html.close()
+    if suffix in HTML_SUFFIXES:
+        return (
+            html.anchors,
+            "HTML may contain anchors added at render time" if html.dynamic else None,
+        )
+    anchors, uncertain = markdown_anchors(text)
+    reason = (
+        "Markdown contains heading or anchor syntax outside the supported subset"
+        if uncertain or html.anchors or html.dynamic
+        else None
+    )
+    return anchors, reason
+
+
+def anchor_finding(
+    scan: Scan,
+    documents: dict[Path, tuple[set[str], str | None]],
+    target: Path | None,
+    token: str,
+    target_text: str | None,
+) -> tuple[str | None, str | None]:
+    link, _, fragment = token.partition("#")
+    if not fragment or external_url(token):
+        return None, None
+    if target is None:
+        return "unverified-anchor", "no local file destination could be resolved"
+    try:
+        anchor = unquote(fragment, errors="strict")
+    except UnicodeError:
+        return "unverified-anchor", "fragment is not valid URL-encoded UTF-8"
+    if ":~:" in anchor or "?" in link:
+        return "unverified-anchor", "fragment directive or renderer-specific URL"
+    if target not in documents:
+        documents[target] = document_anchors(scan, target, target_text)
+    names, problem = documents[target]
+    if anchor in names or (anchor.lower() == "top" and problem is None):
+        return None, None
+    if problem is not None:
+        return "unverified-anchor", problem
+    return "missing-anchor", None
 
 
 def inventory(scan: Scan) -> int:
@@ -362,8 +867,12 @@ def refs(scan: Scan) -> int:
         if text is None:
             continue
         rel = path.relative_to(scan.root).as_posix()
-        if path.suffix.lower() in {".md", ".markdown", ".html", ".htm"}:
-            for line, token, kind, base in static_links(path, text):
+        if path.suffix.lower() in LINK_SUFFIXES:
+            for line, token, kind, base in static_links(
+                path, text, include_definitions=True
+            ):
+                if token.startswith("#"):
+                    continue
                 resolved, _ = local_destination(scan.root, token, base)
                 if resolved is not None and (
                     resolved == target
@@ -389,24 +898,34 @@ def refs(scan: Scan) -> int:
 
 def links(scan: Scan) -> int:
     items = []
+    documents: dict[Path, tuple[set[str], str | None]] = {}
     for path in scan.select():
-        if path.suffix.lower() not in {".md", ".markdown", ".html", ".htm"}:
+        if path.suffix.lower() not in LINK_SUFFIXES:
             continue
         text = scan.read(path)
         if text is None:
             continue
+        rel = path.relative_to(scan.root).as_posix()
         for line, token, _kind, base in static_links(path, text):
-            resolved, error = local_destination(scan.root, token, base)
-            if error or (resolved is not None and not resolved.exists()):
-                items.append(
-                    {
-                        "path": path.relative_to(scan.root).as_posix(),
-                        "line": line,
-                        "kind": "unsafe-path" if error else "missing-path",
-                        "token": token,
-                    }
+            uri = token.strip(" \t\r\n")
+            resolved, error = local_destination(scan.root, uri, base)
+            reason = None
+            if error:
+                kind = "unsafe-path"
+            elif resolved is not None and not resolved.exists():
+                kind = "missing-path"
+            else:
+                kind, reason = anchor_finding(
+                    scan, documents, resolved, uri, text if resolved == path else None
                 )
-    return scan.report(items, failed=bool(items))
+            if kind:
+                item = {"path": rel, "line": line, "kind": kind, "token": token}
+                if reason:
+                    item["reason"] = reason
+                items.append(item)
+    return scan.report(
+        items, failed=any(item["kind"] != "unverified-anchor" for item in items)
+    )
 
 
 def overlaps(left: str, right: str) -> bool:
