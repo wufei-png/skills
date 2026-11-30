@@ -33,6 +33,7 @@ Codex 定时任务的安装与已有任务升级见[安装指南](./skills/produ
 - 需要不改变基础流程、增加有上限的 subagent 共识协商？使用对应的 `consensus-*` 变体。
 - 需要将已授权的代码变更分阶段并验证交付？使用 `implement-in-stages`；如果每个阶段还需要委托审查门，使用 `review-gated-implementation`。
 - 工作区有来源不明的改动？用 `worktree-triage` 判断去留，并在明确要求时将可验证的改动分批提交到本地。
+- 要准备或发布 GitHub PR？用 `create-github-pr` 按目标仓库规范撰写正文并提供验证证据。
 - 需要只读审查？测试用 `review-tests`，注释和 docstring 用 `improve-code-comments`；需要有轮次上限的审查修复循环时用 `review-loop`。
 - 需要让当前文档更聚焦、历史仍可查找？使用 `docs-context-curator` 整理阅读入口、归档历史资料并检查迁移引用，无需引入文档框架。
 - 需要静默检查 Godot 截图或动作关键帧？使用 `godot-silent-review`，需要项目已有兼容的 Web 后台出图脚本；已提供 Uncounted 的参考配置。
@@ -101,6 +102,7 @@ npx skills@latest add wufei-png/skills \
 ### Engineering
 
 - [`worktree-triage`](./skills/engineering/worktree-triage/SKILL.md) — 推断未提交改动的用途，建议保留、补齐或丢弃，并在授权后提交已验证的批次。
+- [`create-github-pr`](./skills/engineering/create-github-pr/SKILL.md) — 按目标仓库规范从已提交改动准备 GitHub PR 和验证证据，并在明确要求时发布。
 - [`godot-silent-review`](./skills/engineering/godot-silent-review/SKILL.md) — 静默检查 Godot Web 截图和动作关键帧；需要项目已有兼容的后台脚本，附 Uncounted 参考配置。
 - [`docmate`](./skills/engineering/docmate/SKILL.md) — 基于已配置的仓库回答文档问题，核对实现细节，并按授权修复文档。[安装与升级](./skills/engineering/docmate/references/setup.md)。
 - [`docs-context-curator`](./skills/engineering/docs-context-curator/SKILL.md) — 整理当前文档与可检索历史，按需使用只读检查，保留现行规则并修复必要的迁移引用。
@@ -166,6 +168,7 @@ npx skills@latest add wufei-png/skills \
 | 迁移内容                      | 来源快照                                                                                                                                                                                                          |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `worktree-triage` | 从 `git-intent-audit` 改编工作区盘点、按意图分组和验证建议。补充原会话缺失时的去留判断，以及授权后补齐、丢弃和验证后分批本地提交的流程。待定改动留在原处，上游 MIT 声明随可安装 Skill 分发。 [`async/auto-git@0f11d52`](https://github.com/async/auto-git/tree/0f11d52b4a91ea504f07a19a957d4b18f3a9c227/skills/git-intent-audit) · [MIT 声明](./LICENSES/auto-git-MIT.txt) |
+| `create-github-pr` | 从 `antfu-create-pr` 改编 PR 准备和评审证据流程，从 `pr-polish.md` 引入提交树一致性检查。两份上游 MIT 声明均随 skill 分发。 [`antfu/skills@0ecc25a`](https://github.com/antfu/skills/tree/0ecc25a6dcc805074133f7315fb6965450c70990/skills/antfu-create-pr) · [`mblode/agent-skills@d548dde`](https://github.com/mblode/agent-skills/blob/d548dde71e28e06857f555d3d4bbb6c1d0322869/skills/pr-creator/references/pr-polish.md) · [Anthony Fu 的 MIT 声明](./LICENSES/antfu-skills-MIT.txt) · [Matthew Blode 的 MIT 声明](./LICENSES/mblode-agent-skills-MIT.txt) |
 | `reference-image-prompt` | 复用六份 Unimage 指南，对参考图分析、提示词编写、草稿验证和视觉质检作了适配。上游 MIT 声明随 Skill 分发。 [`huanmu-team/unimage@db916e7`](https://github.com/huanmu-team/unimage/tree/db916e7ea2764e99e8c379adcb63a8c32f06e7ee) · [来源归档](./docs/archive/reference-image-prompt/VENDOR.md) · [MIT 声明](./LICENSES/unimage-MIT.txt) |
 | `image-quality-control` | 基于 `ai_images` 项目中的 `b039f14` 版本适配（原入口 SHA-256 `4c7efabb6349ac0ccd89c8217b28e355f707e378b5d611e41ac1967b28d883ee`），增加仅手动调用配置，并将材质与审核指导通用化。 |
 | `wait-what`                   | 改编自 [`mattpocock/skills@6fd9479`：`skills/productivity/wait-what/SKILL.md`](https://github.com/mattpocock/skills/blob/6fd947921b935b7e1e69293a200400f0fdd5c15f/skills/productivity/wait-what/SKILL.md)。将使用 Simplified Technical English 的要求改为沿用当前对话的主要语言，并直接写入从 [ASD-STE100](https://www.asd-ste100.org/STE_faq.html) 提炼的表达原则；此适配不宣称完全符合 STE 标准。上游 MIT 声明保存在 `LICENSES/mattpocock-skills-MIT.txt`。 |

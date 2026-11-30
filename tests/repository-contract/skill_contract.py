@@ -28,6 +28,7 @@ EXPECTED_SKILLS = {
     "consensus-review-loop",
     "codex-session-recovery",
     "codex-thread-report",
+    "create-github-pr",
     "delegated-change-review",
     "docmate",
     "docs-context-curator",
