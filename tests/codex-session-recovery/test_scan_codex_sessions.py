@@ -213,6 +213,42 @@ class ScanCodexSessionsTest(unittest.TestCase):
         self.assertIn("transcript-alias", matching[0]["aliases"])
         self.assertNotIn("canonical-main", matching[0]["aliases"])
 
+    def test_copied_messages_do_not_merge_threads_or_hide_searchable_text(self):
+        for thread in ("original", "fork"):
+            turns = [
+                {"type": "session_meta", "payload": {"id": thread}},
+                {"type": "turn_context", "payload": {"cwd": PROJECT_CWD}},
+                {
+                    "type": "response_item",
+                    "payload": {
+                        "type": "message",
+                        "role": "user",
+                        "id": "copied-message",
+                        "content": [{"type": "input_text", "text": "shared question"}],
+                    },
+                },
+                {
+                    "type": "event_msg",
+                    "payload": {"type": "exec_command_end", "cwd": "/tool/workdir"},
+                },
+            ]
+            path = self.codex_home / "sessions" / f"{thread}.jsonl"
+            path.write_text("\n".join(map(json.dumps, turns)), encoding="utf-8")
+
+        result = self.scan(query="shared question", show_prompts=True)
+        self.assertCountEqual(self.ids(result), ["original", "fork"])
+        for record in result["records"]:
+            self.assertEqual(record["aliases"], [])
+            self.assertEqual(record["first_user_prompt"], "shared question")
+
+    def test_untyped_session_header_without_filename_id_remains_searchable(self):
+        path = self.codex_home / "sessions/legacy.jsonl"
+        path.write_text(
+            json.dumps({"session_id": "legacy-header", "cwd": PROJECT_CWD}),
+            encoding="utf-8",
+        )
+        self.assertEqual(self.ids(self.scan(query="legacy-header")), ["legacy-header"])
+
     def test_parent_thread_id_alone_does_not_mark_subagent(self):
         session_index = self.codex_home / "session_index.jsonl"
         with session_index.open("a", encoding="utf-8") as handle:
@@ -398,16 +434,18 @@ class ScanCodexSessionsTest(unittest.TestCase):
         self.assertIn("does not exist", "\n".join(payload["warnings"]))
 
     def test_invalid_since_and_timezone_return_cli_errors_without_traceback(self):
-        invalid_since = self.run_cli(
-            "--codex-home", str(self.codex_home), "--since", "not-a-date"
-        )
+        for value in ("not-a-date", "2026-02-30"):
+            with self.subTest(since=value):
+                invalid_since = self.run_cli(
+                    "--codex-home", str(self.codex_home), "--since", value
+                )
+                self.assertEqual(2, invalid_since.returncode)
+                self.assertIn("invalid date or datetime", invalid_since.stderr)
+                self.assertNotIn("Traceback", invalid_since.stderr)
         invalid_timezone = self.run_cli(
             "--codex-home", str(self.codex_home), "--timezone", "Not/AZone"
         )
 
-        self.assertNotEqual(0, invalid_since.returncode)
-        self.assertIn("error:", invalid_since.stderr)
-        self.assertNotIn("Traceback", invalid_since.stderr)
         self.assertNotEqual(0, invalid_timezone.returncode)
         self.assertIn("error:", invalid_timezone.stderr)
         self.assertNotIn("Traceback", invalid_timezone.stderr)
@@ -453,6 +491,10 @@ class ScanCodexSessionsTest(unittest.TestCase):
             for record in result["records"]
             if record["thread_id"] == "active-main"
         )
+        self.assertIsNone(stale["archived"])
+        table = self.scanner.format_table({**result, "records": [stale]})
+        self.assertIn("flags: archive-status-unknown", table)
+        self.assertNotIn("flags: active-main", table)
 
         self.assertLess(stale["match_score"], active["match_score"])
         self.assertIn("query match", stale["matching_reasons"])

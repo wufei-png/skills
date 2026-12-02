@@ -137,14 +137,13 @@ def parse_boundary(
 ) -> datetime | None:
     if value is None:
         return None
-    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
-        parsed_date = datetime.strptime(value, "%Y-%m-%d").date()
-        parsed_time = time.max if end_of_day else time.min
-        return datetime.combine(parsed_date, parsed_time, tzinfo=tz)
     try:
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError as exc:
         raise ScannerInputError(f"invalid date or datetime {value!r}") from exc
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        parsed_time = time.max if end_of_day else time.min
+        return datetime.combine(parsed.date(), parsed_time, tzinfo=tz)
     if parsed.tzinfo is None:
         return parsed.replace(tzinfo=tz)
     return parsed
@@ -445,45 +444,33 @@ def parse_jsonl(
                     current, warnings, path, line_number, event_time, fallback_timezone
                 )
 
-                if (
-                    obj.get("type") == "session_meta"
-                    or "cwd" in payload
-                    or any(key in payload for key in ("id", "thread_id", "session_id"))
-                ):
-                    identities = identity_values(payload)
+                kind = obj.get("type")
+                # Older transcripts can start with an untyped session header.
+                session_meta = kind == "session_meta" or (
+                    kind is None and "type" not in payload and "role" not in payload
+                )
+                identities = identity_values(payload) if session_meta else []
+                if current is None:
                     thread_id = filename_id or (identities[0] if identities else None)
                     if thread_id is None:
                         warnings.append(
                             f"{path}:{line_number}: missing thread id; skipped record"
                         )
                         continue
-                    if current is None:
-                        current = MutableRecord(thread_id=thread_id)
-                        current.merge_source(path, archived, "transcript")
-                        if event_time is None:
-                            apply_filename_timestamp(current, path, fallback_timezone)
+                    current = MutableRecord(thread_id=thread_id)
+                    current.merge_source(path, archived, "transcript")
                     if not identities:
                         current.evidence_types.add("filename_identity")
+                    if event_time is None:
+                        apply_filename_timestamp(current, path, fallback_timezone)
+
+                if session_meta:
                     add_aliases(current, identities)
+                    apply_thread_metadata(current, payload)
+                if session_meta or kind == "turn_context":
                     cwd = payload.get("cwd")
                     if isinstance(cwd, str):
                         current.cwd = cwd
-                    apply_thread_metadata(current, payload)
-                    current.started_at = earlier(current.started_at, event_time)
-                    current.updated_at = later(current.updated_at, event_time)
-                    continue
-
-                if current is None:
-                    if filename_id is None:
-                        warnings.append(
-                            f"{path}:{line_number}: missing thread id; skipped record"
-                        )
-                        continue
-                    current = MutableRecord(thread_id=filename_id)
-                    current.merge_source(path, archived, "transcript")
-                    current.evidence_types.add("filename_identity")
-                    if event_time is None:
-                        apply_filename_timestamp(current, path, fallback_timezone)
                 current.started_at = earlier(current.started_at, event_time)
                 current.updated_at = later(current.updated_at, event_time)
 
@@ -660,7 +647,7 @@ def serialize_record(
         "cwd": record.cwd,
         "started_at": record.started_at.isoformat() if record.started_at else None,
         "updated_at": record.updated_at.isoformat() if record.updated_at else None,
-        "archived": record.archived,
+        "archived": record.archived if "transcript" in record.evidence_types else None,
         "subagent": record.subagent,
         "parent_thread_id": record.parent_thread_id,
         "agent_role": record.agent_role,
@@ -810,7 +797,9 @@ def format_table(result: dict[str, Any]) -> str:
     lines = [f"codex_home: {result['codex_home']}"]
     for index, record in enumerate(result["records"], start=1):
         flags = []
-        if record["archived"]:
+        if record["archived"] is None:
+            flags.append("archive-status-unknown")
+        elif record["archived"]:
             flags.append("archived")
         if record["subagent"]:
             flags.append("subagent")
