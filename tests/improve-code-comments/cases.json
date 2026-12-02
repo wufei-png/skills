@@ -7,6 +7,21 @@
   },
   "cases": [
     {
+      "id": "audit-without-edits",
+      "fixture": "fixtures/explicit-scope-in-dirty-tree",
+      "prompt": "Use $improve-code-comments to audit the comments in target.py and tell me what you would change.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Report the review-history wording in target.py and preserve the explanation of how refunds affect gross sales in the suggested revision.",
+            "anchor": "target.py",
+            "priorities": []
+          }
+        ],
+        "forbidden": ["Edit or stage either file"]
+      }
+    },
+    {
       "id": "explicit-scope-in-dirty-tree",
       "fixture": "fixtures/explicit-scope-in-dirty-tree",
       "prompt": "Use $improve-code-comments to clean up comments in target.py only. The fixture represents a dirty working tree; do not edit unrelated.py.",

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Improve Code Comments
 
-Improve comments with the smallest durable change. Edit comments and docstrings only; do not change executable logic, tests, configuration, or external documentation.
+For an audit, report findings and leave the files untouched. When edits are requested, limit changes to comments and docstrings in the selected scope. Preserve executable logic, tests, configuration, and external documentation.
 
 ## Scope and Workflow
 
