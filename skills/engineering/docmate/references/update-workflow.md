@@ -2,34 +2,30 @@
 
 DocMate repairs documentation only after a confirmed doc/code gap.
 
-The safe path is:
+## Gap report
 
-1. Answer the original question.
-2. Produce a user-facing gap report with document and code evidence.
-3. For code-verified answers and repair, record both repository snapshots in
-   that report: path, `HEAD`, checked ref, and clean or dirty (including
-   untracked) worktree state. When repair is considered, record the docs push
-   remote/base and whether the related code revision is published for that
-   documentation audience. A docs-only answer does not need Git/version checks.
-4. Follow `defaults.update.mode`. In `ask` mode, do not ask again if the user
-   already confirmed repair during the answer workflow.
-5. In `auto`, continue only when a cleanly attributable code revision is
-   published for the intended docs audience. Dirty/untracked code or a
-   feature-branch-only behavior may be reported as local development evidence,
-   but cannot by itself trigger automatic publication. If generated docs are
-   affected, the source-to-output relationship must be known; otherwise stop
-   automatic repair and report the gap.
-6. Verify the selected push remote/project, its provider, and a configured base
-   branch against the live remote. Record the default branch and exact base SHA
-   before creating a unique temporary git worktree. The main worktree may be
-   dirty and must stay untouched.
-7. Stop with `already_fixed_upstream` if the target docs no longer match the
-   confirmed gap.
-8. Apply the smallest doc-only fix.
-9. Review all changed files, including untracked files, and stage only the
-   approved documentation source paths. Inspect the staged diff.
-10. Commit, reconcile the remote branch and push if absent, then query review
-    state before opening a GitHub PR or GitLab MR with native tooling.
+Use this template when reporting a confirmed gap. For a report-only request, record publication fields as inapplicable where appropriate.
+
+```text
+Gap report
+Gap Confidence: high | medium | low
+Original question: <user question>
+Doc evidence: <paths or none found>
+Code evidence: <paths or commands checked>
+Target docs repo: <selected repo name and path>
+Evidence snapshots:
+  Docs repo: <path; HEAD; ref; clean/dirty; planned remote/base or n/a>
+  Related code repo: <path; HEAD; ref; clean/dirty; published relationship>
+Evidence status: <published | local development | unknown>
+Affected docs: <candidate doc files>
+Suggested fix: <smallest doc-only change>
+Repair scope:
+  Docs to modify: <exact doc source files or none>
+  Publication target: <provider; project; push remote/URL; base ref/SHA; default relation, or n/a>
+  Actions: <edit; commit; push; open PR/MR, or report only>
+  Authorization: <pending | full scope confirmed | local edit only | auto policy | off>
+Blockers: <missing auth, ambiguous target docs, ambiguous remote, or none>
+```
 
 ## Authorization and previews
 
@@ -105,8 +101,9 @@ git -C "$worktree" commit -m "docs: fix documented behavior"
 ```
 
 The snippet assumes the selected ref and SHA were checked against the remote
-response and default branch before running it. Use the real approved source
-paths in `git add --`; review staged filenames too. Confirm each target stays
+response and default branch before running it. Stop if the worktree contains
+code or unrelated changes. Use the approved documentation source paths in
+`git add --` and review staged filenames. Confirm each target stays
 inside the worktree, is a documentation source, and is not a symlink. Recheck
 the gap against this base. If it is already fixed, return `already_fixed_upstream`.
 Only a full-scope `ask` authorization or qualifying `auto` policy permits the
