@@ -47,6 +47,8 @@ jobs:
         run: python3 -m unittest discover -s tests/opencode-session-toolkit -p 'test_*.py' -v
       - name: Test Suno music explorer ledger
         run: python3 -m unittest discover -s tests/suno-music-explorer -p 'test_*.py' -v
+      - name: Test lyric review HTML
+        run: python3 -m unittest discover -s tests/suno-song-review -p 'test_*.py' -v
       - name: Test Suno Studio downloads
         run: python3 -m unittest discover -s tests/suno-studio-download -p 'test_*.py' -v
       - name: Install Ruff

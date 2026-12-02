@@ -122,6 +122,8 @@ npx skills@latest add wufei-png/skills \
 - [`image-quality-control`](./skills/creative/image-quality-control/SKILL.md) — 检查生成或编辑后的位图作品，处理干扰细节和视觉漂移，同时保留预期风格。可独立于 `reference-image-prompt` 使用。
 - [`game-experience-review`](./skills/creative/game-experience-review/SKILL.md) — 默认使用三名全新、只读评审者，进行体验评审、试玩规划或版本比较。允许读代码分析玩家当时可见的选择，提出可复测的改进；盲测仅在明确要求时启用。需要支持全新上下文的子 Agent 机制。
 - [`suno-music-explorer`](./skills/creative/suno-music-explorer/SKILL.md) — 通过有上限的假设、实际试听及用户最终选择，探索空白或带边界的 Suno 音乐方向；需要 `suno-create`。
+- [`suno-song-review`](./skills/creative/suno-song-review/SKILL.md) — 生成前逐首复核，有收益的配置直接写回，新唱词集中到带上下文的红绿 HTML 送审。结合[编曲](https://github.com/jtydhr88/music-composition-skills)和[作词](https://github.com/jtydhr88/lyric-writing-skills)技能库，起稿时使用 [Suno Songwriter](https://github.com/regiellis/suno-songwriter-agent-skill)，细调控件时使用 [Style Prompt Builder](https://github.com/zarlor/suno-band-manager/tree/v5.0.0/src/skills/suno-style-prompt-builder)。
+- [`suno-take-review`](./skills/creative/suno-take-review/SKILL.md) — 用 [Feedback Elicitor 和 Style Prompt Builder](https://github.com/zarlor/suno-band-manager/tree/v5.0.0/src/skills) 比较实听候选，保留好表演，设计下一轮改动。歌词审批和项目写回复用 `suno-song-review`。
 - [`suno-create`](./skills/creative/suno-create/SKILL.md) — 使用已登录的 CUA 标签页、独立 Playwright profile 或 Computer Use，完整核验参数后提交已授权的 Create；否则准备手动交接包。
 - [`suno-studio-download`](./skills/creative/suno-studio-download/SKILL.md) — 将选定歌曲下载为 Studio WAV，逐首检查账户计数；需要 `paperfoot/suno-cli`。
 

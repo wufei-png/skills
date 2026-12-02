@@ -48,7 +48,9 @@ EXPECTED_SKILLS = {
     "skill-manual-only",
     "suno-create",
     "suno-music-explorer",
+    "suno-song-review",
     "suno-studio-download",
+    "suno-take-review",
     "wait-what",
     "worktree-triage",
 }
