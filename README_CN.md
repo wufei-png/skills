@@ -76,6 +76,20 @@ npx skills@latest add wufei-png/skills \
 
 `suno-studio-download` 需要 Python 3.11+ 和已登录的 [paperfoot/suno-cli](https://github.com/paperfoot/suno-cli)。
 
+### Suno 复核依赖
+
+按要做的工作安装对应技能。
+
+| 用途 | 外部技能 |
+| --- | --- |
+| 复核编曲 | 用 `mc-melody` 和 `mc-arrangement-arch`。需要调唱法时用 `mc-vocal-direction`，需要编写详细编曲规格并转成 Suno 配置时用 `mc-workflow` 和 `mc-render-compile`。[编曲技能库](https://github.com/jtydhr88/music-composition-skills) |
+| 复核歌词 | 按演唱语言选 `lw-mandarin`、`lw-cantonese` 或 `lw-english`。专审韵式时用 `lw-rhyme`，从构想一起写词作曲时可用 `lw-song-intent`。[作词技能库](https://github.com/jtydhr88/lyric-writing-skills) |
+| 起稿或重写 hook | [`suno-songwriter`](https://github.com/regiellis/suno-songwriter-agent-skill) |
+| 复核 Suno 配置 | [`suno-style-prompt-builder`](https://github.com/zarlor/suno-band-manager/tree/v5.0.0/src/skills/suno-style-prompt-builder) |
+| 试听已生成的候选 | 用 [`suno-feedback-elicitor`](https://github.com/zarlor/suno-band-manager/tree/v5.0.0/src/skills/suno-feedback-elicitor) 诊断听感。需要改提示词或控件时再用 Builder。编曲、改词和写回复用本仓库的 `suno-song-review`。 |
+
+Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` 和 `suno-band-profile-manager` 两项依赖。试听复核使用 `--no-write` 调用 Feedback，试听记录由项目保存。[上游安装清单](https://github.com/zarlor/suno-band-manager/blob/v5.0.0/src/skills/suno-feedback-elicitor/bmod.toml)
+
 ## 校验
 
 测试依赖和完整校验步骤见 [开发与校验命令](./AGENTS.md#build-test-and-development-commands)。
@@ -122,8 +136,8 @@ npx skills@latest add wufei-png/skills \
 - [`image-quality-control`](./skills/creative/image-quality-control/SKILL.md) — 检查生成或编辑后的位图作品，处理干扰细节和视觉漂移，同时保留预期风格。可独立于 `reference-image-prompt` 使用。
 - [`game-experience-review`](./skills/creative/game-experience-review/SKILL.md) — 默认使用三名全新、只读评审者，进行体验评审、试玩规划或版本比较。允许读代码分析玩家当时可见的选择，提出可复测的改进；盲测仅在明确要求时启用。需要支持全新上下文的子 Agent 机制。
 - [`suno-music-explorer`](./skills/creative/suno-music-explorer/SKILL.md) — 通过有上限的假设、实际试听及用户最终选择，探索空白或带边界的 Suno 音乐方向；需要 `suno-create`。
-- [`suno-song-review`](./skills/creative/suno-song-review/SKILL.md) — 生成前逐首复核，有收益的配置直接写回，新唱词集中到带上下文的红绿 HTML 送审。结合[编曲](https://github.com/jtydhr88/music-composition-skills)和[作词](https://github.com/jtydhr88/lyric-writing-skills)技能库，起稿时使用 [Suno Songwriter](https://github.com/regiellis/suno-songwriter-agent-skill)，细调控件时使用 [Style Prompt Builder](https://github.com/zarlor/suno-band-manager/tree/v5.0.0/src/skills/suno-style-prompt-builder)。
-- [`suno-take-review`](./skills/creative/suno-take-review/SKILL.md) — 用 [Feedback Elicitor 和 Style Prompt Builder](https://github.com/zarlor/suno-band-manager/tree/v5.0.0/src/skills) 比较实听候选，保留好表演，设计下一轮改动。歌词审批和项目写回复用 `suno-song-review`。
+- [`suno-song-review`](./skills/creative/suno-song-review/SKILL.md) 在生成前逐首复核，写回配置，把新唱词集中到红绿 HTML 送审。[外部依赖](#suno-复核依赖)
+- [`suno-take-review`](./skills/creative/suno-take-review/SKILL.md) 按试听反馈比较候选，保留好表演，确定下一轮要改的地方。[外部依赖](#suno-复核依赖)
 - [`suno-create`](./skills/creative/suno-create/SKILL.md) — 使用已登录的 CUA 标签页、独立 Playwright profile 或 Computer Use，完整核验参数后提交已授权的 Create；否则准备手动交接包。
 - [`suno-studio-download`](./skills/creative/suno-studio-download/SKILL.md) — 将选定歌曲下载为 Studio WAV，逐首检查账户计数；需要 `paperfoot/suno-cli`。
 

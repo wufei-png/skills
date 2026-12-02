@@ -1,4 +1,8 @@
-"""Render a reviewable HTML diff from a JSON array of lyric proposals on stdin."""
+"""Read a JSON array of lyric proposals from stdin and write the HTML diff to the output path.
+
+Supply id, song, section, before, after, reason, tradeoff and listen_for as strings.
+Include the full phrase or stanza in before and after.
+"""
 
 import argparse
 import json

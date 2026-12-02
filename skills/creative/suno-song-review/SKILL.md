@@ -4,34 +4,25 @@ description: Prepare or review Suno song packages before rendering. Coordinate c
 disable-model-invocation: true
 ---
 
-# Suno 歌曲复核
+# Suno song review
 
-以歌曲质量和好听程度为取舍标准。短指令 `复核 <曲目或批次入口>` 使用下列约定。用户当轮指定的范围、读写方式和审批要求优先。
+For each existing song, read the current editable version, batch research and approval history. `全部先审` and `只读` leave source files untouched. In a writable pass, apply approved wording verbatim where the ID and passage still match. Flag stale approvals. Reopen rejected edits only with new evidence.
 
-## 找到本轮底稿
+## External skills
 
-从给出的歌曲、审核入口或上下文定位现行可编辑源、版本和审核范围。读取本批相关研究、复核记录、项目的歌词修订与构建方法。核对上轮的通过、否决和待审项。若用户给了审批结果，先将通过项原样落实到对应版本，核验后再开始本轮。原句已变的提案先核对上下文，无法对应时标明冲突。已否决项仅在出现新依据时重提并说明依据。
+A full song review covers arrangement, settings and any sung lyrics. Load only the skills for the requested pass. `歌词专项` covers lyrics only.
 
-## 按歌曲选用技能
-
-手动调用本入口时，按下面的分工打开所需技能的 `SKILL.md`。优先用项目指定的版本，其次用宿主已发现的安装路径。Codex 的用户安装可在 `~/.agents/skills/<name>/` 和 `~/.codex/skills/<name>/` 按名找到。同一轮复用已读指引。某项缺失时指出受影响的判断，继续能完成的部分。
-
-| 本轮任务 | 技能与交付 |
+| Source | When to use it |
 | --- | --- |
-| 从构想准备首版 | 用 `suno-songwriter` 拟定标题、hook、段落和可贴入的初稿。需要共同设计词曲时，从 `lw-song-intent` 确定叙述者、情绪转折和要落重音的词，再用 `mc-melody`、`mc-arrangement-arch` 安排这些词落在哪个乐句、哪件乐器在此让位。复杂编曲可用 `mc-workflow` 整理规格，`mc-render-compile` 转入 Suno 字段。 |
-| 已有歌词和成套配置，逐首复核 | 用 `mc-melody`、`mc-arrangement-arch` 检查人声走向、主副歌起伏和器乐发展。与对应语言的作词技能合看 hook、重音与换气。每项改动都写出听众应在哪一段听出什么差异。 |
-| 词曲方向已定，只调 Suno | 直接用 `suno-style-prompt-builder` 精修主备 Styles、Exclude 和实际可用的控件。主备各保留一个可比较的音乐选择。把抽象意图译成可听的制作动作，用 Builder 的校验器检查准备提交的配置。 |
-| 歌词专项 | 普通话用 `lw-mandarin`，粤语用 `lw-cantonese`，英语用 `lw-english`，双语按段落处理。韵式需要细查时再用 `lw-rhyme`。检查韵脚落点、句内停顿、换气、氛围和艺术性。中文关注连读咬字、字调与长音，英文关注词重音与强拍。有必要时用 `mc-vocal-direction` 判断调整唱法能否保住好词。 |
+| [Music Composition Skills](https://github.com/jtydhr88/music-composition-skills) | Use `mc-melody` and `mc-arrangement-arch` for the hook or instrumental motif, verse-to-chorus lift and where instruments enter or leave space. Try `mc-vocal-direction` when a change in delivery could save a line. For a detailed arrangement, pass the `mc-workflow` spec to `mc-render-compile`. |
+| [Lyric Writing Skills](https://github.com/jtydhr88/lyric-writing-skills) | Choose `lw-mandarin`, `lw-cantonese` or `lw-english` per passage. Check rhyme, stress and breath while preserving the lyric's voice and deliberate gaps. Use `lw-rhyme` for rhyme schemes or `lw-song-intent` for the speaker and emotional turn in a new song. |
+| [`suno-style-prompt-builder`](https://github.com/zarlor/suno-band-manager/tree/v5.0.0/src/skills/suno-style-prompt-builder) | Refine and validate primary and alternate Styles, Exclude and the controls available to this model and account. Give the alternate a distinct musical purpose. Check Suno's current guidance if a control is in doubt. |
+| [`suno-songwriter`](https://github.com/regiellis/suno-songwriter-agent-skill) | Draft a song from a brief or rewrite a hook. |
 
-整曲复核逐首读完范围内的现行歌词、主备 Styles、Exclude、关键参数及段落标记。问清一首歌靠什么让人记住，副歌如何抬起，器乐何时推进、退出或留白，以及唱词与这些动作能否配合。保留有效的停顿、省略、跳接和韵脚。纯器乐曲聚焦主题动机和段落发展。没有明确收益可整首零改动。尚未试听的效果标作“待试听”，并给出能证实或推翻它的听点。
+## Edits and approvals
 
-审控件时先核对当前 Suno 官方资料、实际模型及账户可见选项。按本曲需要核对 Weirdness、Style Influence、Variety、Max Mode，以及有音频参考且界面提供时的 Audio Influence。只给有理由的改值，说明准备换来什么、可能牺牲什么。Exclude 对应本首提示里具体的跑偏风险，演唱文字和段落标签留在 Lyrics。词、编曲、控件各自引用同一个段落和目标听感。
+Write a configuration change when you can name the passage it should improve and what to listen for. Mark the effect as pending audition. Leave a song unchanged when there is no clear gain. Submit new sung words and any settings that depend on them for approval.
 
-## 写回和送审
+Collect lyric proposals in one red/green Git-style HTML diff. Give each a stable ID, the full phrase or stanza before and after, a reason, a tradeoff and a listening cue. Use the project renderer or the [fallback renderer](scripts/render_lyric_diff.py) (`--help` gives its JSON input). For chat-only review, show the diff inline.
 
-- 默认复核已有歌曲时，有明确收益的配置直接写回现行源，并列出改了哪一项、为何改。新唱词一律先作为提案。如果唱词和编曲必须联动才成立，把联动配置与提案一起送审。歌词框里的实际演唱文字也按唱词处理。
-- `歌词专项` 只送审有收益的改词。`全部先审` 或 `只读` 将配置与唱词都留作建议，保留现行源。用户要求送审文件时交到指定位置，要求不落盘时在回复内展示差异。
-- 优先沿用项目的提案编号和 HTML 生成器。新歌词提案集中到一份红绿 Git 风格的 HTML。每项列出曲目、段落、稳定编号、含上下文的原句和改句、理由、取舍及试听点。上下文保留整个相关乐句或段落，使用红色 `−` 和绿色 `+`，确保纯文本也能读出差异。项目没有生成器时可用本技能的 [HTML 生成脚本](scripts/render_lyric_diff.py)，将 JSON 数组传给标准输入，输出文件路径作唯一参数。每项字段为 `id`、`song`、`section`、`before`、`after`、`reason`、`tradeoff`、`listen_for`。
-- 审批只适用于对应编号和底稿。按项目方式重建派生文件并运行现有校验，核对现行版本、提案状态和歌词上下文。汇总实际复核首数、零改动首数、已写回项、待审编号及审核入口。下一轮从写回后的源继续；无需为凑数新增改动。
-
-本入口交付配置、歌词提案和试听要点。提交 Suno Create 使用本轮另外明确给出的授权。
+After writing, rebuild and run the project's checks. Report coverage, unchanged songs, applied edits and pending IDs with the review link. A Suno Create needs separate authorization.
