@@ -43,6 +43,6 @@ Do not mutate the page through unstructured JavaScript when the available browse
 
 ## CUA Advanced form
 
-- Verify instrumental state from empty Lyrics and an unselected Vocal Gender (`null`). For this macOS adapter, clear the editor with `Meta+A` and `Backspace`, fill any nonempty lyrics, and verify the resulting DOM paragraphs joined by single newlines.
+- Verify instrumental state from empty Lyrics and visible Male and Female controls that both read as unselected. A missing control or conflicting selection attributes leave the setting unverified. For this macOS adapter, clear the editor with `Meta+A` and `Backspace`, fill any nonempty lyrics, and verify the resulting DOM paragraphs joined by single newlines.
 - Use visible controls outside `aria-hidden` sections. Prefer explicit selected state over class-based fallback. Read back Weirdness and Style Influence on the 0–100 scale, Variety on the 0–4 scale with value 0, and Personalize Off and Max Mode using the official controls. Select a capable route for any requested reference or mode the adapter cannot verify.
 - For Custom duration, set `durationSeconds`, check it against the live range, and confirm that the time input and slider agree. For Auto, use the Duration reset control if the Auto button is absent, then verify Auto is selected and the Custom controls are gone.

@@ -32,3 +32,21 @@ test('refuses inconsistent custom duration controls without submitting',async()=
   await assert.rejects(cuaForm(tab).prepare({...p,durationMode:'Custom',durationSeconds:205}),/Duration controls disagree/);
   assert.equal(state.createClicks,0);
 });
+
+test('instrumental readback requires both vocal choices to be visibly unselected', async () => {
+  const instrumental = {...p, lyrics: '', vocalGender: null, instrumental: true};
+  const {tab, state} = fakeCua();
+  state.vocal = null;
+  const form = cuaForm(tab);
+  assert.equal((await form.prepare(instrumental)).vocalGender, null);
+
+  state.vocalButtons = ['Female'];
+  await assert.rejects(form.prepare(instrumental), /Vocal Gender/);
+  state.vocalButtons = ['Female', 'Male'];
+  state.vocalPressed.Female = 'mixed';
+  await assert.rejects(form.prepare(instrumental), /Vocal Gender/);
+  state.vocal = 'Female';
+  state.vocalPressed.Female = 'false';
+  await assert.rejects(form.prepare(instrumental), /Vocal Gender/);
+  assert.equal(state.createClicks, 0);
+});

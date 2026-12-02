@@ -2,7 +2,8 @@
 export function fakeCua() {
   const state = {
     durationMode: 'Auto', seconds: 200, durationMismatch: false, createClicks: 0,
-    vocal: 'Female', max: 'On', personalize: 'Off',
+    vocal: 'Female', vocalButtons: ['Female', 'Male'], vocalPressed: {},
+    max: 'On', personalize: 'Off',
     title: '', lyrics: '', styles: '', exclusions: '',
     sliders: { Weirdness: 35, 'Style Influence': 82, Variety: 0 },
   };
@@ -17,7 +18,10 @@ export function fakeCua() {
       if (this.kind === 'group' && this.name === 'Duration' && selector.startsWith('svg.')) return new Locator('reset');
       throw Error('Unknown nested selector ' + selector);
     }
-    getByRole(role, { name }) { return new Locator('choice', `${this.name}:${name}`); }
+    getByRole(role, { name } = {}) {
+      if (role === 'button' && name === undefined) return new Locator('buttons', this.name);
+      return new Locator('choice', `${this.name}:${name}`);
+    }
     async count() {
       if (this.kind === 'duration-input' || this.kind === 'duration-slider' || this.kind === 'reset') return state.durationMode === 'Custom' ? 1 : 0;
       if (this.kind === 'choice' && this.name.startsWith('Duration:')) return state.durationMode === 'Auto' ? 1 : 0;
@@ -41,14 +45,19 @@ export function fakeCua() {
     }
     async evaluateAll(fn) {
       const choices = {
-        'Vocal Gender': [['Female', state.vocal === 'Female'], ['Male', state.vocal === 'Male']],
+        'Vocal Gender': state.vocalButtons.map(name => [name, state.vocal === name]),
         'Max Mode': [['On', state.max === 'On'], ['Off', state.max === 'Off']],
         Personalize: [['On', state.personalize === 'On'], ['Off', state.personalize === 'Off']],
         Duration: state.durationMode === 'Auto' ? [['Auto', true], ['Custom', false]] : [],
       }[this.name];
-      return fn([{ querySelectorAll: () => choices.map(([text, on]) => ({
-        textContent: text, className: '', getAttribute: key => key === 'data-selected' ? String(on) : null,
-      })) }]);
+      return fn(choices.map(([text, on]) => ({
+        textContent: text, className: '',
+        getAttribute: key => {
+          if (key === 'data-selected') return String(on);
+          if (key === 'aria-pressed' && this.name === 'Vocal Gender') return state.vocalPressed[text] ?? null;
+          return null;
+        },
+      })));
     }
     async click() {
       if (this.kind === 'reset') state.durationMode = 'Auto';

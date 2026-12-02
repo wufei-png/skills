@@ -31,17 +31,36 @@ export function cuaForm(tab) {
   const unique=async l=>{const v=exposed(l);await v.waitFor({state:'visible'});if(await v.count()!==1)throw Error('Missing/ambiguous live control');return v;};
   const group=label=>exposed(pw.locator('div.css-gwrmef').filter({has:pw.getByText(label,{exact:true})}));
   async function selected(label) {
-    const rows=await group(label).evaluateAll(es=>es.map(e=>Array.from(e.querySelectorAll('button')).filter(b=>b.textContent!=='My Taste').map(b=>({text:b.textContent,selected:b.getAttribute('data-selected'),className:b.className,pressed:b.getAttribute('aria-pressed')}))));
-    if(rows.length!==1)throw Error('Missing/ambiguous choice '+label);
-    const active=[];
-    for(const b of rows[0]) {
-      let on=b.pressed ?? b.selected;
-      if(on===null) {
-        if(b.className.includes('hxc-btn-variant-standard-legacy'))on='true';
-        else if(b.className.includes('hxc-btn-variant-tertiary-legacy')&&b.className.includes('text-gray-400'))on='false';
-        else throw Error('Unreadable '+label+' selected state');
+    const row = await unique(group(label));
+    const choices = await exposed(row.getByRole('button')).evaluateAll(buttons =>
+      buttons.filter(button => button.textContent !== 'My Taste').map(button => ({
+        text: button.textContent,
+        pressed: button.getAttribute('aria-pressed'),
+        selected: button.getAttribute('data-selected'),
+        className: button.className,
+      }))
+    );
+    if (label === 'Vocal Gender' && !['Male', 'Female'].every(name =>
+      choices.filter(choice => choice.text === name).length === 1
+    )) throw Error('Missing or ambiguous Vocal Gender choices');
+
+    const active = [];
+    for (const choice of choices) {
+      const states = [choice.pressed, choice.selected].filter(value => value !== null);
+      let on;
+      if (states.length) {
+        if (states.some(value => value !== 'true' && value !== 'false') || new Set(states).size !== 1) {
+          throw Error('Unreadable '+label+' selected state');
+        }
+        on = states[0] === 'true';
+      } else {
+        const selectedClass = choice.className.includes('hxc-btn-variant-standard-legacy');
+        const unselectedClass = choice.className.includes('hxc-btn-variant-tertiary-legacy') &&
+          choice.className.includes('text-gray-400');
+        if (selectedClass === unselectedClass) throw Error('Unreadable '+label+' selected state');
+        on = selectedClass;
       }
-      if(on==='true')active.push(b.text);
+      if (on) active.push(choice.text);
     }
     if(active.length>1)throw Error('Multiple selected '+label);
     return active[0]??null;
