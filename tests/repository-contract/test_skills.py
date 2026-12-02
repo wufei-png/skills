@@ -11,7 +11,6 @@ from skill_contract import (
     SKILLS_ROOT,
     frontmatter,
     inspect_skill_tree,
-    load_yaml_mapping,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -28,7 +27,26 @@ class SkillRepositoryContractTest(unittest.TestCase):
         self.assertEqual(EXPECTED_SKILLS, set(tree.names))
         self.assertEqual([], tree.errors)
 
-    def test_entrypoints_and_metadata_match(self) -> None:
+    def test_both_catalogs_link_every_installable_skill(self) -> None:
+        expected = {
+            (path / "SKILL.md").relative_to(ROOT).as_posix()
+            for path in skill_directories()
+        }
+        for filename, heading in (
+            ("README.md", "Catalog"),
+            ("README_CN.md", "Skill 索引"),
+        ):
+            with self.subTest(filename=filename):
+                text = (ROOT / filename).read_text(encoding="utf-8")
+                _, marker, remainder = text.partition(f"\n## {heading}\n")
+                self.assertTrue(marker, f"Missing catalog heading in {filename}")
+                section = remainder.partition("\n## ")[0]
+                targets = re.findall(
+                    r"\]\((?:\./)?(skills/[^)#\s]+/SKILL\.md)(?:#[^)]*)?\)", section
+                )
+                self.assertEqual(set(targets), expected)
+
+    def test_entrypoint_descriptions_and_bundled_paths(self) -> None:
         for skill_dir in skill_directories():
             with self.subTest(skill=skill_dir.name):
                 text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
@@ -43,22 +61,6 @@ class SkillRepositoryContractTest(unittest.TestCase):
                     "Keep always-loaded descriptions concise",
                 )
                 self.assertIs(True, fields.get("disable-model-invocation"))
-
-                metadata_path = skill_dir / "agents" / "openai.yaml"
-                metadata = metadata_path.read_text(encoding="utf-8")
-                metadata_data = load_yaml_mapping(metadata, "agents/openai.yaml")
-                self.assertIsInstance(metadata_data.get("interface"), dict)
-                policy = metadata_data.get("policy")
-                self.assertIsInstance(policy, dict)
-                self.assertIs(False, policy.get("allow_implicit_invocation"))
-                interface: dict[str, str] = {}
-                for key in ("display_name", "short_description", "default_prompt"):
-                    match = re.search(rf"(?m)^  {key}: \"(.+)\"$", metadata)
-                    self.assertIsNotNone(match)
-                    interface[key] = match.group(1)
-                self.assertGreaterEqual(len(interface["short_description"]), 25)
-                self.assertLessEqual(len(interface["short_description"]), 64)
-                self.assertIn(f"${skill_dir.name}", interface["default_prompt"])
 
                 referenced_paths = re.findall(
                     r"`((?:\./)?(?:references|scripts)/[^`\s]+)`", text

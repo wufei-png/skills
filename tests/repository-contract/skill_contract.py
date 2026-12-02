@@ -189,6 +189,21 @@ def compare_sets(label: str, expected: set[str], actual: list[str]) -> list[str]
     return errors
 
 
+def check_interface(interface: Any, name: str) -> list[str]:
+    if not isinstance(interface, dict):
+        return ["agents/openai.yaml must contain an interface mapping"]
+    errors = []
+    for field in ("display_name", "short_description", "default_prompt"):
+        value = interface.get(field)
+        if not isinstance(value, str) or not value.strip():
+            errors.append(f"interface.{field} must be a non-empty string")
+        elif field == "short_description" and not 25 <= len(value) <= 64:
+            errors.append("interface.short_description must have 25 to 64 characters")
+        elif field == "default_prompt" and name not in re.findall(r"\$([\w-]+)", value):
+            errors.append(f"interface.default_prompt must mention ${name}")
+    return errors
+
+
 def inspect_skill_tree(skills_root: Path = SKILLS_ROOT) -> SkillTree:
     errors: list[str] = []
     names: list[str] = []
@@ -255,6 +270,10 @@ def inspect_skill_tree(skills_root: Path = SKILLS_ROOT) -> SkillTree:
                 except ContractError as error:
                     errors.append(f"{relative}: {error}")
                 else:
+                    errors.extend(
+                        f"{relative}: {error}"
+                        for error in check_interface(metadata.get("interface"), name)
+                    )
                     policy = metadata.get("policy")
                     if not isinstance(policy, dict):
                         errors.append(

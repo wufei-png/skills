@@ -141,6 +141,32 @@ class TreeFixture(unittest.TestCase):
 
 
 class SkillTreeContractTest(TreeFixture):
+    def test_interface_fields_are_read_from_the_yaml_mapping(self) -> None:
+        skill = self.add_skill("alpha")
+        path = skill / "agents/openai.yaml"
+        metadata = (
+            "interface:\n"
+            "  display_name: Alpha\n"
+            "  short_description: A short description of the skill.\n"
+            "  default_prompt: >-\n    Use $alpha for this task.\n"
+            "policy:\n  allow_implicit_invocation: false\n"
+        )
+        path.write_text(metadata, encoding="utf-8")
+        self.assertEqual([], inspect_skill_tree(self.skills).errors)
+
+        path.write_text(
+            metadata.replace("interface:", "interface: {}\nexample:"), encoding="utf-8"
+        )
+        errors = inspect_skill_tree(self.skills).errors
+        for field in ("display_name", "short_description", "default_prompt"):
+            self.assertTrue(
+                any(f"interface.{field}" in error for error in errors), errors
+            )
+
+        path.write_text(metadata.replace("$alpha ", "$alpha-extra "), encoding="utf-8")
+        errors = inspect_skill_tree(self.skills).errors
+        self.assertTrue(any("default_prompt" in error for error in errors), errors)
+
     def test_valid_tree_matches_expected_names(self) -> None:
         self.add_skill("alpha")
         tree = inspect_skill_tree(self.skills)
