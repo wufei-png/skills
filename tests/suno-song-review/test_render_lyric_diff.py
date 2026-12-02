@@ -5,10 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SCRIPT = (
-    Path(__file__).resolve().parents[2]
-    / "skills/creative/suno-song-review/scripts/render_lyric_diff.py"
-)
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPT = ROOT / "scripts/render_lyric_diff.py"
 PROPOSAL = {
     "id": "L2",
     "song": "门 <未关>",
@@ -29,6 +27,18 @@ class LyricDiffTest(unittest.TestCase):
             text=True,
             capture_output=True,
         )
+
+    def test_renderer_belongs_to_the_optional_project_prompt(self):
+        prompt = (ROOT / "docs/prompts/music-review.md").read_text(encoding="utf-8")
+        self.assertIn("](../../scripts/render_lyric_diff.py)", prompt)
+        for name in ("suno-song-review", "suno-take-review"):
+            with self.subTest(skill=name):
+                package = ROOT / "skills/creative" / name
+                self.assertFalse(any(package.rglob(SCRIPT.name)))
+                for entry in ("SKILL.md", "agents/openai.yaml"):
+                    self.assertNotIn(
+                        SCRIPT.name, (package / entry).read_text(encoding="utf-8")
+                    )
 
     def test_full_context_escaped_and_reviewable_as_plain_text(self):
         with tempfile.TemporaryDirectory() as directory:

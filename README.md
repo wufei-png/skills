@@ -83,12 +83,14 @@ Install the skills for the passes you use.
 | Pass | External skills |
 | --- | --- |
 | Review an arrangement | `mc-melody` and `mc-arrangement-arch`. Use `mc-vocal-direction` for delivery, or `mc-workflow` with `mc-render-compile` for a detailed arrangement spec. [Music Composition Skills](https://github.com/jtydhr88/music-composition-skills) |
-| Review lyrics | `lw-mandarin`, `lw-cantonese` or `lw-english` for the sung language. Use `lw-rhyme` for a rhyme scheme or `lw-song-intent` when drafting lyrics and music together. [Lyric Writing Skills](https://github.com/jtydhr88/lyric-writing-skills) |
+| Review lyrics | Choose the guide for the sung language when available, including `lw-mandarin`, `lw-cantonese`, `lw-english`, `lw-japanese` and `lw-korean`. Use `lw-rhyme` for rhyme schemes or `lw-song-intent` when drafting. [Lyric Writing Skills](https://github.com/jtydhr88/lyric-writing-skills) |
 | Draft a song or rewrite a hook | [`suno-songwriter`](https://github.com/regiellis/suno-songwriter-agent-skill) |
 | Review Suno settings | [`suno-style-prompt-builder`](https://github.com/zarlor/suno-band-manager/tree/v5.0.0/src/skills/suno-style-prompt-builder) |
-| Review a recorded take | [`suno-feedback-elicitor`](https://github.com/zarlor/suno-band-manager/tree/v5.0.0/src/skills/suno-feedback-elicitor). Add the Builder for prompt or control changes. Use this collection's `suno-song-review` for arrangement, lyrics and source edits. |
+| Review a recorded take | [`suno-feedback-elicitor`](https://github.com/zarlor/suno-band-manager/tree/v5.0.0/src/skills/suno-feedback-elicitor). Add the Builder for prompt or control changes. Use this collection's `suno-song-review` if the passage needs arrangement or lyric work. |
 
-Feedback Elicitor v5.0.0 declares both `suno-style-prompt-builder` and `suno-band-profile-manager` as package dependencies. Take review runs Feedback with `--no-write` and keeps the listening notes in the project. [Upstream manifest](https://github.com/zarlor/suno-band-manager/blob/v5.0.0/src/skills/suno-feedback-elicitor/bmod.toml)
+Feedback Elicitor v5.0.0 declares `suno-style-prompt-builder` and `suno-band-profile-manager` as package dependencies. Take review uses `--no-write` for diagnosis. [Upstream manifest](https://github.com/zarlor/suno-band-manager/blob/v5.0.0/src/skills/suno-feedback-elicitor/bmod.toml)
+
+For a songbook that uses batch approvals and a lyric diff report, use the [optional project prompt](./docs/prompts/music-review.md).
 
 ## Validate
 
@@ -136,7 +138,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`image-quality-control`](./skills/creative/image-quality-control/SKILL.md) — Review generated or edited raster artwork for distracting detail and drift while preserving intended style. Usable independently of `reference-image-prompt`.
 - [`game-experience-review`](./skills/creative/game-experience-review/SKILL.md) — Review, plan playtests, or compare builds with three fresh, read-only perspectives by default. Use code to analyze player-visible choices and recommend testable improvements; reserve blind exercises for explicit requests. Requires a fresh-context subagent mechanism.
 - [`suno-music-explorer`](./skills/creative/suno-music-explorer/SKILL.md) — Explore blank or bounded Suno directions through capped hypotheses, real listening, and human final selection. Requires `suno-create`.
-- [`suno-song-review`](./skills/creative/suno-song-review/SKILL.md) reviews songs before generation, applies configuration edits and sends lyric changes for approval. [Dependencies](#suno-review-dependencies)
+- [`suno-song-review`](./skills/creative/suno-song-review/SKILL.md) prepares or reviews arrangements, lyrics and Suno settings before generation. [Dependencies](#suno-review-dependencies)
 - [`suno-take-review`](./skills/creative/suno-take-review/SKILL.md) compares takes and prepares a focused revision from listening notes. [Dependencies](#suno-review-dependencies)
 - [`suno-create`](./skills/creative/suno-create/SKILL.md) — Use an authenticated CUA tab, an isolated Playwright profile, or Computer Use to verify the complete package before an authorized Create; otherwise prepare a manual handoff.
 - [`suno-studio-download`](./skills/creative/suno-studio-download/SKILL.md) — Download selected songs as Studio WAVs, checking account counters after each song; requires `paperfoot/suno-cli`.

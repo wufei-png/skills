@@ -1,12 +1,31 @@
 # 歌词与配置复核
 
-安装[歌曲复核](../../skills/creative/suno-song-review/SKILL.md)后，可直接输入 `$suno-song-review 复核 <审核入口>`。默认把有明确收益的配置写回，新唱词进入红绿 HTML。只看歌词时输入 `$suno-song-review 歌词专项 <曲目范围>`，希望所有改动都先送审时加上 `全部先审`。生成后可用[试听迭代](../../skills/creative/suno-take-review/SKILL.md)，输入 `$suno-take-review 比较 <候选或试听记录>`。
+生成前可用 `$suno-song-review 复核 <歌曲或配置>`，生成后可用 `$suno-take-review 比较 <候选或试听记录>`。[歌曲复核](../../skills/creative/suno-song-review/SKILL.md) · [试听迭代](../../skills/creative/suno-take-review/SKILL.md)
+
+## 批次审核模板（按需选用）
+
+项目采用配置直接写回、唱词集中送审时，复制下面的提示词，或在当次请求中明确引用本节。
 
 ```text
-复核 <曲目范围和现行配置>，沿用已通过的修改与保留决定。检查押韵、可唱性、氛围、段落起伏和配器留白，保留有效的停顿、省略和跳接。核对主备风格、排除项和关键参数是否符合歌曲意图。
-只提出有明确收益的修改。标明建议依据的配置、歌词或试听观察，试听结论附版本和时间点。用 HTML 差异或 Git diff 展示原文、改文、上下文和理由。
-[可选] 复核后，用 $grilling 推进仍需决定的创意取舍。
-等我确认后，将获准改动写回上述配置。复审时只提出有新增依据或收益的建议。
+用 $suno-song-review 逐首复核 <曲目范围或审核入口>。以现行配置为底稿，先读本批研究和复核记录。已通过的改动按获批原文写回对应版本，底稿有冲突时标出。已否决的改动有新依据再提。
+
+检查主备 Styles、Exclude、控件、hook、段落起伏与配器留白。歌词重点看押韵、可唱性和氛围，保留有效的停顿、省略与跳接。基于配置推测的效果留待试听。允许整首零改动。
+
+有明确收益的配置直接写回。新唱词及依赖这些唱词的配置先送我审核。把提案集中到一份红绿 Git 风格 HTML，沿用提案编号，附曲目、段落、原句与改句的完整上下文、理由、取舍和试听点。写回后按项目方式重建并校验，汇总已审首数、零改动首数、已写回项和待审编号。
 ```
 
-决策流程见 [grilling](../../skills/productivity/grilling/SKILL.md)。生成阶段的模板见 [Suno 授权生成与续跑](./suno-create.md)。
+只做歌词专项时，可把范围改为“仅复核押韵和可唱性”。配置也要先审时，把写回条款替换为“所有改动先送审，等我确认后再写回”。
+
+生成 HTML 时可沿用项目已有工具，或在本仓库根目录运行以下命令。用 `--help` 查看提案字段。[独立报告脚本](../../scripts/render_lyric_diff.py)
+
+```sh
+python3 scripts/render_lyric_diff.py review.html < proposals.json
+```
+
+## 多轮试听记录（按需选用）
+
+```text
+用 $suno-take-review 比较 <候选与试听记录>。把保留版本、失败的尝试和本轮要检验的一项改动记到 <项目试听记录>。下一轮对比同一段，由我试听定稿。
+```
+
+需要讨论创意取舍时可使用 [grilling](../../skills/productivity/grilling/SKILL.md)。提交生成的模板见 [Suno 授权生成与续跑](./suno-create.md)。

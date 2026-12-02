@@ -22,7 +22,7 @@ python3 -m unittest discover -s tests/suno-music-explorer -p 'test_*.py' -v
 python3 -m unittest discover -s tests/suno-studio-download -p 'test_*.py' -v
 node --test tests/suno-create/*.test.mjs
 python3 -m pip install --disable-pip-version-check ruff==0.16.5
-ruff check skills tests
+ruff check skills scripts tests
 ruff format --check .
 git diff --check
 ```
@@ -37,7 +37,7 @@ Use kebab-case for skill directories and keep the frontmatter `name` identical t
 
 Assume the model already knows common domain knowledge and practices. Keep only instructions that change behavior for the task: its workflow, decisions, safety limits, tool contracts, and output requirements. Arrange sections in task order and avoid duplicated rules or unnecessary mandatory steps and reads. Use short, familiar wording; avoid repeating general advice or inventing terms. Put rarely needed details in `references/` and read them only when relevant; put repeated, fragile operations in `scripts/`.
 
-Python targets 3.11; skill scripts use the standard library, and contract tests use the pinned PyYAML dependency. Ruff 0.16.5 enforces lint and formatting for `skills` and `tests`; test fixtures under `tests/**/fixtures/**` are excluded from lint but still formatted, and archived documents under `docs/archive/` are excluded from formatting.
+Python targets 3.11; skill scripts use the standard library, and contract tests use the pinned PyYAML dependency. Ruff 0.16.5 checks `skills`, `scripts` and `tests`. Test fixtures under `tests/**/fixtures/**` are excluded from lint but still formatted, and archived documents under `docs/archive/` are excluded from formatting.
 
 ## Testing Guidelines
 

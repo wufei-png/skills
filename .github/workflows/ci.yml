@@ -47,14 +47,14 @@ jobs:
         run: python3 -m unittest discover -s tests/opencode-session-toolkit -p 'test_*.py' -v
       - name: Test Suno music explorer ledger
         run: python3 -m unittest discover -s tests/suno-music-explorer -p 'test_*.py' -v
-      - name: Test lyric review HTML
+      - name: Test optional lyric review report
         run: python3 -m unittest discover -s tests/suno-song-review -p 'test_*.py' -v
       - name: Test Suno Studio downloads
         run: python3 -m unittest discover -s tests/suno-studio-download -p 'test_*.py' -v
       - name: Install Ruff
         run: python3 -m pip install --disable-pip-version-check ruff==0.16.5
       - name: Lint Python
-        run: ruff check skills tests
+        run: ruff check skills scripts tests
       - name: Check Python formatting
         run: ruff format --check .
 

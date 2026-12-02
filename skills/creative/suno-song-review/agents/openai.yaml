@@ -1,7 +1,7 @@
 interface:
   display_name: "Suno 歌曲复核"
   short_description: "Review Suno arrangements, lyrics and controls"
-  default_prompt: "用 $suno-song-review 逐首复核当前选定的歌曲或批次。配置有明确收益就写回，新歌词集中到红绿 HTML 差异供我审核。"
+  default_prompt: "用 $suno-song-review 复核这首歌的编曲、歌词或 Suno 配置，给出音乐上的判断和建议。"
 
 policy:
   allow_implicit_invocation: false

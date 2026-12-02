@@ -1,16 +1,16 @@
 ---
 name: suno-take-review
-description: Compare generated Suno takes against their source package and listening notes. Preserve the strongest performance, diagnose a specific passage and prepare a testable next revision.
+description: Assess a generated Suno take or compare takes using audio, listener feedback and available generation settings.
 disable-model-invocation: true
 ---
 
 # Suno take review
 
-Match each take to its generation settings and earlier listening notes. Tie what was heard to a take ID and a timestamp or lyric. If nobody has heard the passage, ask one focused listening question and wait before ranking takes.
+Start with the audio or listener's notes and the intended sound. Identify the take and passage behind a finding. Use the settings that produced the take when available. If only prompts or measurements are available, identify what to listen for and leave the performance judgment open.
 
-Use [`suno-feedback-elicitor`](https://github.com/zarlor/suno-band-manager/tree/v5.0.0/src/skills/suno-feedback-elicitor) with `--headless:adjustments --no-write` to diagnose the feedback. Preserve what the listener liked. Assess a section repair for an isolated defect in a strong performance. Revisit the source settings when a problem recurs. Keep the take as it stands if it meets the goal.
+Use [`suno-feedback-elicitor`](https://github.com/zarlor/suno-band-manager/tree/v5.0.0/src/skills/suno-feedback-elicitor) with `--headless:adjustments --no-write` for diagnosis. An isolated defect in a strong take may suit a section repair. If the same problem recurs, inspect the arrangement or generation settings.
 
-- For Styles, Exclude or sliders, give [`suno-style-prompt-builder`](https://github.com/zarlor/suno-band-manager/tree/v5.0.0/src/skills/suno-style-prompt-builder) the current package and `adjustment_recommendations`. Use `--headless:refine` and validate the revision.
-- For arrangement or lyric work, use this collection's `suno-song-review` on the affected passage. Follow its approval rules when writing changes back to the project.
+- For Styles, Exclude or sliders, pass the current package and `adjustment_recommendations` to [`suno-style-prompt-builder`](https://github.com/zarlor/suno-band-manager/tree/v5.0.0/src/skills/suno-style-prompt-builder) in `--headless:refine` mode and validate the revision.
+- For a change to the underlying music or lyrics, use this collection's `suno-song-review` on the affected passage.
 
-Record the retained take, failed attempts and one change to test at the same passage next round. Note the tradeoff. The listener makes the final choice. Keep read-only notes in chat. A Create, upload or live edit needs separate authorization.
+Compare the passages that matter to the listener. Identify what is worth keeping and what a proposed revision should improve. Execute a live edit, upload or Create only when authorized.

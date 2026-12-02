@@ -1,7 +1,7 @@
 interface:
   display_name: "Suno 试听迭代"
   short_description: "Compare Suno takes and plan focused revisions"
-  default_prompt: "用 $suno-take-review 对照当前歌曲的生成配置、候选和试听反馈，指出值得保留的版本与表现，给出下一轮最值得检验的改动。"
+  default_prompt: "用 $suno-take-review 根据音频或试听反馈评估成品，指出值得保留或调整的地方。"
 
 policy:
   allow_implicit_invocation: false
