@@ -30,13 +30,13 @@ Validate the cases:
 python3 tests/docmate/evals/run_forward_tests.py
 ```
 
-Generate blind prompts for a fresh agent:
+Generate prompts in a fresh directory and give each run only its prompt, the named skill, and its bundled references. The prompt filename and response ID are stable opaque identifiers. Keep the golden cases and earlier responses with the grader.
 
 ```bash
 python3 tests/docmate/evals/run_forward_tests.py --write-prompts /tmp/docmate-prompts
 ```
 
-Grade JSONL responses from that run:
+Grade one JSONL response per case. The grader also accepts descriptive IDs from earlier runs.
 
 ```bash
 python3 tests/docmate/evals/run_forward_tests.py --responses /tmp/docmate-responses.jsonl

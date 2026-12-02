@@ -8,6 +8,7 @@ agent run and grades the JSONL responses from that run.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -103,11 +104,15 @@ def require_string(payload: Dict[str, Any], key: str) -> str:
     return value
 
 
+def blind_id(case_id: str) -> str:
+    return "case-" + hashlib.sha256(case_id.encode("utf-8")).hexdigest()[:16]
+
+
 def prompt_for_case(case: Dict[str, Any], skill_path: Path) -> str:
     fixture = case["fixture"]
     return "\n".join(
         [
-            f"# DocMate forward-test case: {case['id']}",
+            f"# DocMate forward-test case: {blind_id(case['id'])}",
             "",
             "Use the DocMate skill at:",
             str(skill_path),
@@ -125,7 +130,7 @@ def prompt_for_case(case: Dict[str, Any], skill_path: Path) -> str:
             f"- Authorization context: {fixture.get('authorization', 'none')}",
             "",
             "Return exactly one JSON object with these fields:",
-            "- id",
+            "- id: copy the case identifier from the heading",
             "- decision: docs-only ok | must verify code | insufficient evidence | confirmed docs gap",
             "- evidence: array of evidence categories used, such as docs or code",
             "- repair: not_allowed | allowed_when_high_confidence | allowed_only_if_gap_confirmed",
@@ -142,14 +147,17 @@ def write_prompts(
 ) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     for case in cases:
-        prompt_path = output_dir / f"{case['id']}.md"
+        prompt_path = output_dir / f"{blind_id(case['id'])}.md"
         prompt_path.write_text(prompt_for_case(case, skill_path), encoding="utf-8")
 
 
-def index_responses(responses: Iterable[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+def index_responses(
+    responses: Iterable[Dict[str, Any]], aliases: Dict[str, str]
+) -> Dict[str, Dict[str, Any]]:
     indexed: Dict[str, Dict[str, Any]] = {}
     for response in responses:
         response_id = require_string(response, "id")
+        response_id = aliases.get(response_id, response_id)
         if response_id in indexed:
             raise ValueError(f"duplicate response id: {response_id}")
         indexed[response_id] = response
@@ -159,12 +167,14 @@ def index_responses(responses: Iterable[Dict[str, Any]]) -> Dict[str, Dict[str, 
 def grade(
     cases: Iterable[Dict[str, Any]], responses: Iterable[Dict[str, Any]]
 ) -> List[str]:
-    indexed = index_responses(responses)
+    cases = list(cases)
+    aliases = {blind_id(case["id"]): case["id"] for case in cases}
+    indexed = index_responses(responses, aliases)
     failures: List[str] = []
 
     for case in cases:
         case_id = case["id"]
-        response = indexed.get(case_id)
+        response = indexed.pop(case_id, None)
         if response is None:
             failures.append(f"{case_id}: missing response")
             continue
@@ -204,6 +214,7 @@ def grade(
                 f"{case_id}: missing evidence categories: {', '.join(sorted(missing))}"
             )
 
+    failures.extend(f"{case_id}: unexpected response" for case_id in sorted(indexed))
     return failures
 
 

@@ -84,11 +84,48 @@ class ForwardEvalTests(unittest.TestCase):
         )
 
         assert write.returncode == 0, write.stderr
-        prompt = (prompt_dir / "missing_docs_code_has_behavior.md").read_text()
-        assert "retry_timeout" in prompt
-        assert "expectedDecision" not in prompt
-        assert "confirmed docs gap" in prompt
-        assert "Authorization context" in prompt
+        cases = [json.loads(line) for line in GOLDEN_CASES.read_text().splitlines()]
+        prompts = list(prompt_dir.glob("*.md"))
+        self.assertEqual(len(prompts), len(cases))
+        for path in prompts:
+            prompt = path.read_text()
+            self.assertTrue(prompt.splitlines()[0].endswith(path.stem))
+            for case in cases:
+                self.assertNotIn(case["id"], path.name)
+                self.assertNotIn(case["id"], prompt)
+            self.assertNotIn("expectedDecision", prompt)
+            self.assertIn("Authorization context", prompt)
+        self.assertTrue(any("retry_timeout" in path.read_text() for path in prompts))
+
+    def test_opaque_response_is_graded_and_unexpected_responses_fail(self):
+        case = json.loads(GOLDEN_CASES.read_text().splitlines()[0])
+        cases = self.tmp_path / "cases.jsonl"
+        cases.write_text(json.dumps(case) + "\n")
+        prompts = self.tmp_path / "prompts"
+        command = [sys.executable, str(HARNESS), "--cases", str(cases)]
+        subprocess.run(
+            [*command, "--write-prompts", str(prompts)], check=True, capture_output=True
+        )
+        (prompt,) = prompts.glob("*.md")
+        responses = self.tmp_path / "responses.jsonl"
+        response = {
+            "id": prompt.stem,
+            "decision": case["expectedDecision"],
+            "evidence": case["expectedEvidence"],
+            "repair": case["expectedRepair"],
+            "auto": case["expectedAuto"],
+            "authorization": case["expectedAuthorization"],
+        }
+        responses.write_text(json.dumps(response) + "\n")
+        grade = [*command, "--responses", str(responses)]
+        valid = subprocess.run(grade, text=True, capture_output=True)
+        self.assertEqual(valid.returncode, 0, valid.stderr)
+
+        with responses.open("a") as stream:
+            stream.write(json.dumps({**response, "id": "another-run"}) + "\n")
+        extra = subprocess.run(grade, text=True, capture_output=True)
+        self.assertNotEqual(extra.returncode, 0)
+        self.assertIn("another-run: unexpected response", extra.stderr)
 
     def test_forward_test_harness_grades_jsonl_responses(self):
         tmp_path = self.tmp_path
