@@ -82,7 +82,7 @@ npx skills@latest add wufei-png/skills \
 
 保持 `disable-model-invocation: true` 与 `policy.allow_implicit_invocation: false` 成对存在。前者是 Agent Skills 基础规范之外的宿主扩展；OpenAI 的 `quick_validate.py` 和 Agent Skills 的[参考校验器](https://github.com/agentskills/agentskills/tree/main/skills-ref)都不接受它，因此不作为这个跨宿主目录的通过门禁。
 
-`tests/**/cases.json` 是人工评估协议。CI 只检查 manifest、fixture、skill 结构和确定性脚本，不运行 AI/provider 评估 runner。
+`tests/**/cases.json` 定义人工评估用例。CI 检查清单、夹具、skill 结构和确定性脚本。评估行为改动时，给新旧版本同一份提示词，各自在中性命名的独立目录中使用相同的夹具。用例名和评分标准由评估者保管，再对照实际回复、工具动作和文件。可使用[提示词改动评估模板](./docs/prompts/evaluate-prompt-change.md)。
 
 ## Skill 索引
 

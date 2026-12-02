@@ -82,7 +82,7 @@ See [Build, Test, and Development Commands](./AGENTS.md#build-test-and-developme
 
 Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocation: false`. The frontmatter field is a host extension outside the Agent Skills base specification; OpenAI's `quick_validate.py` and the Agent Skills [reference validator](https://github.com/agentskills/agentskills/tree/main/skills-ref) reject it, so neither is a pass/fail gate for this cross-host catalog.
 
-The `tests/**/cases.json` files are manual evaluation protocols. CI checks their manifests, fixtures, skill structure, and deterministic scripts; it does not run an AI/provider evaluation runner.
+`tests/**/cases.json` defines manual evaluations. CI checks their manifests, fixtures, skill structure, and deterministic scripts. For a behavior change, give the old and new versions the same prompt and a fresh, neutrally named copy of the fixture. Keep the case name and grading criteria with the evaluator. Compare the resulting answers, tool actions, and files. See the [comparison prompt (Chinese)](./docs/prompts/evaluate-prompt-change.md).
 
 ## Catalog
 
