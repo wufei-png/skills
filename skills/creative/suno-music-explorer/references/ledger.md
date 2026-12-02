@@ -52,7 +52,7 @@ python3 <skill-directory>/scripts/ledger.py record \
   --next-action "audition identity A candidates"
 ```
 
-Use one writer per ledger. Pass non-decreasing cumulative totals and validate the ledger before resuming.
+Use one writer per ledger. Pass non-decreasing cumulative totals and validate the ledger before resuming. Version 1 stores `grant.credit_limit` and `spent.credits` explicitly. A null limit means the user supplied no credit cap. Null spend means the cost is unknown. Under a credit cap, reconcile previous attempts with their receipts before authorizing further spend.
 
 ```bash
 python3 <skill-directory>/scripts/ledger.py validate \

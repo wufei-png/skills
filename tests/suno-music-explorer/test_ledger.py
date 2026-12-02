@@ -80,6 +80,20 @@ class ResolveLedgerTest(unittest.TestCase):
             self.assertEqual("unresolved", result["status"])
             self.assertEqual("multiple workspace roots", result["reason"])
 
+    def test_workspace_outside_start_resumes_existing_runs(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            workspace = root / "project"
+            run = workspace / ".suno-explorer/runs/prior.json"
+            run.parent.mkdir(parents=True)
+            run.write_text("{}", encoding="utf-8")
+
+            result = ledger.resolve_ledger(root, None, [str(workspace)])
+
+            self.assertEqual("existing", result["status"])
+            self.assertFalse(result["requires_confirmation"])
+            self.assertEqual([str(run)], result["runs"])
+
 
 class LedgerStateTest(unittest.TestCase):
     def test_explicit_unlimited_create_grant_still_enforces_credit_cap(self) -> None:
@@ -137,6 +151,53 @@ class LedgerStateTest(unittest.TestCase):
             del data["grant"]["create_limit"]
             with self.assertRaisesRegex(ledger.LedgerError, "must be explicit"):
                 ledger.validate_ledger(data)
+
+    def test_invalid_saved_credit_state_cannot_be_overwritten_on_resume(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            parser = ledger.parser()
+            init = parser.parse_args(
+                [
+                    "init",
+                    "--ledger-dir",
+                    temp,
+                    "--session-id",
+                    "prior",
+                    "--create-limit",
+                    "3",
+                    "--credit-limit",
+                    "30",
+                ]
+            )
+            run = ledger.command_init(init)
+            path = Path(run["file"])
+            record = parser.parse_args(
+                [
+                    "record",
+                    "--file",
+                    str(path),
+                    "--event-json",
+                    '{"kind":"submission","summary":"confirmed"}',
+                    "--credits-spent",
+                    "10",
+                ]
+            )
+            for section, field in (
+                ("grant", "credit_limit"),
+                ("spent", "credits"),
+                ("spent", "creates"),
+            ):
+                for missing in (True, False):
+                    with self.subTest(field=field, missing=missing):
+                        data = json.loads(json.dumps(run["ledger"]))
+                        if missing:
+                            del data[section][field]
+                        else:
+                            data[section][field] = True
+                        original = json.dumps(data)
+                        path.write_text(original, encoding="utf-8")
+                        with self.assertRaises(ledger.LedgerError):
+                            ledger.command_record(record)
+                        self.assertEqual(original, path.read_text(encoding="utf-8"))
 
     def test_init_requires_confirmation_for_new_directory(self) -> None:
         with tempfile.TemporaryDirectory() as temp:

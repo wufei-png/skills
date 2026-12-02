@@ -71,42 +71,34 @@ def run_files(ledger_dir: Path) -> list[str]:
     return [str(path.resolve()) for path in sorted(runs_dir.glob("*.json"))]
 
 
+def ledger_location(candidate: Path, source: str) -> dict[str, Any]:
+    if candidate.exists() and not candidate.is_dir():
+        raise LedgerError(f"ledger path is not a directory: {candidate}")
+    existing = candidate.is_dir()
+    return {
+        "status": "existing" if existing else "proposed",
+        "ledger_dir": str(candidate),
+        "source": source,
+        "requires_confirmation": not existing,
+        "runs": run_files(candidate) if existing else [],
+    }
+
+
 def resolve_ledger(
     start: Path,
     user_path: str | None,
     workspace_roots: list[str],
 ) -> dict[str, Any]:
     if user_path:
-        candidate = resolved(user_path)
-        if candidate.exists() and not candidate.is_dir():
-            raise LedgerError(f"ledger path is not a directory: {candidate}")
-        return {
-            "status": "existing" if candidate.is_dir() else "proposed",
-            "ledger_dir": str(candidate),
-            "source": "user",
-            "requires_confirmation": not candidate.is_dir(),
-            "runs": run_files(candidate) if candidate.is_dir() else [],
-        }
+        return ledger_location(resolved(user_path), "user")
 
     existing = nearest_existing_ledger(resolved(start))
     if existing:
-        return {
-            "status": "existing",
-            "ledger_dir": str(existing),
-            "source": "ancestor",
-            "requires_confirmation": False,
-            "runs": run_files(existing),
-        }
+        return ledger_location(existing, "ancestor")
 
     roots = sorted({resolved(root) for root in workspace_roots})
     if len(roots) == 1:
-        candidate = roots[0] / ".suno-explorer"
-        return {
-            "status": "proposed",
-            "ledger_dir": str(candidate),
-            "source": "workspace",
-            "requires_confirmation": True,
-        }
+        return ledger_location(roots[0] / ".suno-explorer", "workspace")
 
     return {
         "status": "unresolved",
@@ -135,9 +127,13 @@ def validate_ledger(data: Any) -> dict[str, Any]:
     if not isinstance(data, dict):
         raise LedgerError("ledger must be a JSON object")
     ensure_no_sensitive_keys(data)
-    if data.get("schema_version") != SCHEMA_VERSION:
+    if (
+        type(data.get("schema_version")) is not int
+        or data["schema_version"] != SCHEMA_VERSION
+    ):
         raise LedgerError(f"schema_version must be {SCHEMA_VERSION}")
-    if not SESSION_ID.fullmatch(str(data.get("session_id", ""))):
+    session_id = data.get("session_id")
+    if not isinstance(session_id, str) or not SESSION_ID.fullmatch(session_id):
         raise LedgerError("invalid session_id")
 
     grant = data.get("grant")
@@ -150,37 +146,42 @@ def validate_ledger(data: Any) -> dict[str, Any]:
         )
     create_limit = grant["create_limit"]
     creates_spent = spent.get("creates")
-    if create_limit is not None and (
-        not isinstance(create_limit, int) or create_limit < 2
-    ):
+    if create_limit is not None and (type(create_limit) is not int or create_limit < 2):
         raise LedgerError(
             "grant.create_limit must be an integer of at least 2 or null (unlimited)"
         )
-    if not isinstance(creates_spent, int) or creates_spent < 0:
+    if type(creates_spent) is not int or creates_spent < 0:
         raise LedgerError("spent.creates must be a non-negative integer")
     if create_limit is not None and creates_spent > create_limit:
         raise LedgerError("spent.creates must be within the Create grant")
 
-    credit_limit = grant.get("credit_limit")
-    credits_spent = spent.get("credits")
+    if "credit_limit" not in grant or "credits" not in spent:
+        raise LedgerError(
+            "grant.credit_limit and spent.credits must be explicit integers or null"
+        )
+    credit_limit = grant["credit_limit"]
+    credits_spent = spent["credits"]
     if credit_limit is not None and (
-        not isinstance(credit_limit, int) or credit_limit <= 0
+        type(credit_limit) is not int or credit_limit <= 0
     ):
         raise LedgerError("grant.credit_limit must be a positive integer or null")
     if credits_spent is not None and (
-        not isinstance(credits_spent, int) or credits_spent < 0
+        type(credits_spent) is not int or credits_spent < 0
     ):
         raise LedgerError("spent.credits must be a non-negative integer or null")
     if credit_limit is not None and credits_spent is not None:
         if credits_spent > credit_limit:
             raise LedgerError("spent.credits exceeds the credit grant")
 
-    if data.get("phase") not in PHASES:
+    phase = data.get("phase")
+    if not isinstance(phase, str) or phase not in PHASES:
         raise LedgerError(f"phase must be one of {sorted(PHASES)}")
     if not isinstance(data.get("events"), list):
         raise LedgerError("events must be a list")
     decision = data.get("decision")
-    if decision is not None and decision not in DECISIONS:
+    if decision is not None and (
+        not isinstance(decision, str) or decision not in DECISIONS
+    ):
         raise LedgerError(f"decision must be null or one of {sorted(DECISIONS)}")
     if not isinstance(data.get("next_action"), str):
         raise LedgerError("next_action must be a string")
