@@ -17,6 +17,7 @@ python3 -m unittest discover -s tests/docmate -p 'test_*.py' -v
 python3 -m unittest discover -s tests/docs-context-curator -p 'test_*.py' -v
 python3 -m unittest discover -s tests/codex-native-scheduler -p 'test_*.py' -v
 python3 -m unittest discover -s tests/codex-session-recovery -p 'test_*.py' -v
+python3 -m unittest discover -s tests/codex-chat-dispatch -p 'test_*.py' -v
 python3 -m unittest discover -s tests/opencode-session-toolkit -p 'test_*.py' -v
 python3 -m unittest discover -s tests/suno-music-explorer -p 'test_*.py' -v
 python3 -m unittest discover -s tests/suno-studio-download -p 'test_*.py' -v

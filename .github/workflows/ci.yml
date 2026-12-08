@@ -43,6 +43,8 @@ jobs:
         run: node --test tests/suno-create/*.test.mjs
       - name: Test Codex session recovery
         run: python3 -m unittest discover -s tests/codex-session-recovery -p 'test_*.py' -v
+      - name: Test Codex chat dispatch
+        run: python3 -m unittest discover -s tests/codex-chat-dispatch -p 'test_*.py' -v
       - name: Test OpenCode session toolkit
         run: python3 -m unittest discover -s tests/opencode-session-toolkit -p 'test_*.py' -v
       - name: Test Suno music explorer ledger

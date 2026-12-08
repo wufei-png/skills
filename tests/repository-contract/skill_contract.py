@@ -22,6 +22,7 @@ SKILLS_ROOT = ROOT / "skills"
 EXPECTED_CATEGORIES = ("creative", "engineering", "productivity")
 EXPECTED_SKILLS = {
     "ai-image-orders",
+    "codex-chat-dispatch",
     "codex-native-scheduler",
     "consensus-change-review",
     "consensus-gated-grilling",

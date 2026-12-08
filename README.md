@@ -39,6 +39,7 @@ Copy a Chinese prompt for engineering, games, or music from the [bilingual index
 - Need Godot screenshots or motion keyframes without desktop windows? Use `godot-silent-review` with an existing compatible project-local Web capture runner; the Uncounted profile is documented.
 - Need player and critic perspectives on a game? Use `game-experience-review` for independent experience review, focused playtest planning, or build comparison using existing project evidence.
 - Need to locate prior local history? Use `codex-session-recovery` for Codex JSONL or `opencode-session-toolkit` for OpenCode SQLite sessions.
+- Need to send a message to Codex Desktop and verify delivery? Use `codex-chat-dispatch`.
 - Need to report findings from this chat to an existing Codex task? Use `codex-thread-report`.
 - Need to prepare a user-facing artifact for delivery? Use `sanitize-artifacts` to remove prompt and production residue while preserving audience requirements.
 - Need selected skills to require explicit invocation in supported hosts? Use `skill-manual-only` to set and verify their host-specific metadata.
@@ -110,6 +111,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`consensus-gated-grilling`](./skills/productivity/consensus-gated-grilling/SKILL.md) — Resolve decisions with bounded subagent consensus before asking each question.
 - [`codex-session-recovery`](./skills/productivity/codex-session-recovery/SKILL.md) — Find local Codex sessions read-only and produce CLI-first recovery steps.
 - [`codex-native-scheduler`](./skills/productivity/codex-native-scheduler/SKILL.md) — Schedule prompts for a Codex chat on macOS or Linux, with optional self-pause. Also manages unattended Codex CLI jobs.
+- [`codex-chat-dispatch`](./skills/productivity/codex-chat-dispatch/SKILL.md) — Send messages to Codex Desktop and verify the destination, delivery, and effective settings.
 - [`codex-thread-report`](./skills/productivity/codex-thread-report/SKILL.md) — Summarize relevant findings for an existing Codex thread and send them on explicit request.
 - [`opencode-session-toolkit`](./skills/productivity/opencode-session-toolkit/SKILL.md) — Inspect, search, diagnose, and export local sessions in the legacy OpenCode SQLite schema.
 - [`sanitize-artifacts`](./skills/productivity/sanitize-artifacts/SKILL.md) — Remove prompt, conversation, and production residue from selected deliverables without hiding material audience information.

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Codex Chat Dispatch"
+  short_description: "Send messages to Codex Desktop and verify delivery."
+  default_prompt: "Use $codex-chat-dispatch to send my instructions to the selected Codex Desktop destination and verify delivery."
+
+policy:
+  allow_implicit_invocation: false
