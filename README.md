@@ -33,6 +33,7 @@ Copy a Chinese prompt for engineering, games, or music from the [bilingual index
 - Need bounded subagent consensus without changing the base workflow? Use the matching `consensus-*` variant.
 - Need an authorized code change in verified stages? Use `implement-in-stages`; use `review-gated-implementation` when each stage also needs the delegated review gate.
 - Need to make sense of unexplained working-tree changes? Use `worktree-triage` to assess them and, when requested, commit verified batches locally.
+- Need to turn contribution research into a ranked plan and prompts for new sessions? Use `plan-upstream-contributions`.
 - Need to prepare or publish a GitHub PR? Use `create-github-pr` for repository conventions, a reviewer-facing description, and verification.
 - Need a read-only audit? Use `review-tests` for tests or `improve-code-comments` for comments and docstrings; use `review-loop` for a bounded review-and-fix loop.
 - Need focused current docs and discoverable history? Use `docs-context-curator` to organize reading paths, archive historical material, and check migration references without adopting a documentation framework.
@@ -120,6 +121,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 ### Engineering
 
 - [`worktree-triage`](./skills/engineering/worktree-triage/SKILL.md) — Infer why uncommitted changes exist, recommend what to keep, fix, or discard, and commit verified batches when authorized.
+- [`plan-upstream-contributions`](./skills/engineering/plan-upstream-contributions/SKILL.md) — Check contribution candidates against current upstream work, prioritize them, and write prompts for follow-up sessions.
 - [`create-github-pr`](./skills/engineering/create-github-pr/SKILL.md) — Prepare a GitHub PR from committed changes with evidence and repository-specific conventions, and publish it when requested.
 - [`godot-silent-review`](./skills/engineering/godot-silent-review/SKILL.md) — Inspect Godot Web screenshots and motion keyframes without desktop windows; requires a compatible project-local runner and documents the Uncounted profile.
 - [`docmate`](./skills/engineering/docmate/SKILL.md) — Answer questions across configured documentation repositories, verify implementation details, and prepare authorized doc repairs. [Install or upgrade](./skills/engineering/docmate/references/setup.md).

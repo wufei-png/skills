@@ -40,6 +40,7 @@ EXPECTED_SKILLS = {
     "implement-in-stages",
     "improve-code-comments",
     "opencode-session-toolkit",
+    "plan-upstream-contributions",
     "reference-image-prompt",
     "review-gated-grilling",
     "review-gated-implementation",

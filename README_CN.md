@@ -33,6 +33,7 @@ Codex 定时任务的安装与已有任务升级见[安装指南](./skills/produ
 - 需要不改变基础流程、增加有上限的 subagent 共识协商？使用对应的 `consensus-*` 变体。
 - 需要将已授权的代码变更分阶段并验证交付？使用 `implement-in-stages`；如果每个阶段还需要委托审查门，使用 `review-gated-implementation`。
 - 工作区有来源不明的改动？用 `worktree-triage` 判断去留，并在明确要求时将可验证的改动分批提交到本地。
+- 想把贡献调研整理成推进索引和新会话提示词？用 `plan-upstream-contributions`。
 - 要准备或发布 GitHub PR？用 `create-github-pr` 按目标仓库规范撰写正文并提供验证证据。
 - 需要只读审查？测试用 `review-tests`，注释和 docstring 用 `improve-code-comments`；需要有轮次上限的审查修复循环时用 `review-loop`。
 - 需要让当前文档更聚焦、历史仍可查找？使用 `docs-context-curator` 整理阅读入口、归档历史资料并检查迁移引用，无需引入文档框架。
@@ -120,6 +121,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 ### Engineering
 
 - [`worktree-triage`](./skills/engineering/worktree-triage/SKILL.md) — 推断未提交改动的用途，建议保留、补齐或丢弃，并在授权后提交已验证的批次。
+- [`plan-upstream-contributions`](./skills/engineering/plan-upstream-contributions/SKILL.md) — 对照上游进展核对候选贡献，排出推进顺序，并为后续会话编写提示词。
 - [`create-github-pr`](./skills/engineering/create-github-pr/SKILL.md) — 按目标仓库规范从已提交改动准备 GitHub PR 和验证证据，并在明确要求时发布。
 - [`godot-silent-review`](./skills/engineering/godot-silent-review/SKILL.md) — 静默检查 Godot Web 截图和动作关键帧；需要项目已有兼容的后台脚本，附 Uncounted 参考配置。
 - [`docmate`](./skills/engineering/docmate/SKILL.md) — 基于已配置的仓库回答文档问题，核对实现细节，并按授权修复文档。[安装与升级](./skills/engineering/docmate/references/setup.md)。
