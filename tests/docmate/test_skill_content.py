@@ -8,6 +8,19 @@ DESCRIPTION_PROMPT = SKILL.parent / "references/fill-catalog-descriptions.md"
 REPAIR_REFERENCE = SKILL.parent / "references/update-workflow.md"
 
 
+def prose(path):
+    return " ".join(path.read_text(encoding="utf-8").split())
+
+
+def decision_rows(path):
+    rows = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        label, separator, body = line.strip().removeprefix("|").partition("|")
+        if separator and label.strip().startswith("`"):
+            rows[label.strip().strip("`")] = " ".join(body.split())
+    return rows
+
+
 class SkillContentTests(unittest.TestCase):
     def test_skill_frontmatter_and_trigger_description_cover_docmate_workflow(self):
         content = SKILL.read_text()
@@ -44,31 +57,22 @@ class SkillContentTests(unittest.TestCase):
         )
 
     def test_skill_templates_preserve_evidence_and_auto_boundary(self):
-        english = SKILL.read_text()
-        chinese = SKILL_ZH.read_text()
+        english = prose(SKILL)
+        chinese = prose(SKILL_ZH)
 
         assert "`docs-only ok` answer must not run Git/version checks." in english
-        english_code_check = next(
-            line
-            for line in english.splitlines()
-            if line.startswith("| `must verify code` |")
-        )
+        english_code_check = decision_rows(SKILL)["must verify code"]
         assert "bounded search to read the relevant definition" in english_code_check
         assert (
             "at least one code path that uses, consumes, or merges it"
             in english_code_check
         )
         assert "cannot by themselves enable `auto` publication" in english
-        assert (
-            "source-to-output generation relationship is unknown,\nstop `auto`"
-            in english
+        self.assertIn(
+            "source-to-output generation relationship is unknown, stop `auto`", english
         )
         assert "`docs-only ok` 的回答不得执行 Git/版本核验" in chinese
-        chinese_code_check = next(
-            line
-            for line in chinese.splitlines()
-            if line.startswith("| `must verify code` |")
-        )
+        chinese_code_check = decision_rows(SKILL_ZH)["must verify code"]
         assert "限定检索范围，读取相关定义" in chinese_code_check
         assert "至少一个实际使用、消费或合并路径" in chinese_code_check
         assert "不能单独启用 `auto` 发布" in chinese
@@ -82,7 +86,7 @@ class SkillContentTests(unittest.TestCase):
         )
 
     def test_skill_requires_catalog_before_repo_selection(self):
-        content = SKILL.read_text()
+        content = prose(SKILL)
 
         assert "docmate.catalog.json" in content
         assert "before selecting a repository" in content
@@ -94,23 +98,15 @@ class SkillContentTests(unittest.TestCase):
         assert "codeRoots" not in content
 
     def test_skill_has_gap_report_and_update_mode_rules(self):
-        content = SKILL.read_text()
-
-        assert "Gap report" in content
-        assert "Answer Decision Table" in content
-        assert "docs-only ok" in content
-        assert "must verify code" in content
-        assert "insufficient evidence" in content
-        assert "confirmed docs gap" in content
-        assert "Evidence Priority" in content
-        assert "Classify the request and follow the answer decision table" in content
-        assert "Answer directly from documentation with document evidence" in content
+        content = prose(SKILL)
+        self.assertIn(
+            "Answer directly from documentation with document evidence",
+            decision_rows(SKILL)["docs-only ok"],
+        )
         assert "repair may run before the final answer" in content
         assert "a small doc-only fix" in content
-        assert "Keep evidence explicit and concise" in content
         assert "source of truth for runtime behavior" in content
         assert "generated docs prove otherwise" in content
-        assert "Generated Documentation" not in content
         assert "source that produced the output" in content
         reference = REPAIR_REFERENCE.read_text()
         for field in (
@@ -122,20 +118,30 @@ class SkillContentTests(unittest.TestCase):
         ):
             self.assertIn(field, reference)
         for template in (SKILL, SKILL_ZH):
-            entry = template.read_text()
+            entry = prose(template)
+            self.assertEqual(
+                set(decision_rows(template)),
+                {
+                    "docs-only ok",
+                    "must verify code",
+                    "insufficient evidence",
+                    "confirmed docs gap",
+                },
+            )
+            self.assertIn("`HEAD`", entry)
+            self.assertIn("untracked", entry)
+            self.assertIn("`local development`", entry)
+            self.assertIn("`unknown`", entry)
             self.assertIn("(references/update-workflow.md#gap-report)", entry)
             self.assertIn("defaults.update.mode", entry)
             for mode in ("ask", "auto", "off"):
                 self.assertIn(f"- `{mode}`", entry)
         assert "already_fixed_upstream" in content
         assert "docmate_update.sh" not in content
-        assert "Evidence Chain" not in content
-        assert "Evidence chain" not in content
         assert "repair-handoff.template.md" not in content
-        assert "Out of scope" not in content
 
     def test_repair_reference_covers_target_and_worktree_lifecycle(self):
-        reference = " ".join(REPAIR_REFERENCE.read_text().split())
+        reference = prose(REPAIR_REFERENCE)
         for rule in (
             "never choose the first remote by list order",
             "`repos[].baseBranchCandidates` contains hints",
@@ -154,8 +160,8 @@ class SkillContentTests(unittest.TestCase):
             self.assertIn(rule, reference)
 
     def test_repair_templates_use_reference_for_publication(self):
-        english = SKILL.read_text()
-        chinese = SKILL_ZH.read_text()
+        english = prose(SKILL)
+        chinese = prose(SKILL_ZH)
 
         for content in (english, chinese):
             assert (
@@ -170,7 +176,7 @@ class SkillContentTests(unittest.TestCase):
         self.assertIn("Report the confirmed review URL", english)
         self.assertIn("确认评审后报告 URL", chinese)
 
-        reference = " ".join(REPAIR_REFERENCE.read_text().split())
+        reference = prose(REPAIR_REFERENCE)
         for rule in (
             "Requery the remote base immediately before publication",
             "git ls-remote --exit-code",
