@@ -1,12 +1,12 @@
 ---
 name: codex-chat-dispatch
-description: Send user-authorized messages to Codex Desktop chats through App Server and verify delivery, project placement, and effective settings.
+description: Send an authorized message to a new or existing Codex Desktop chat and verify delivery, project and effective settings.
 disable-model-invocation: true
 ---
 
 # Codex Chat Dispatch
 
-Use the App Server behind the selected Codex Desktop host. Connect locally or through authorized SSH. [App Server request sequence](references/app-server.md)
+Follow the [App Server request sequence](references/app-server.md) on the selected host, locally or over authorized SSH.
 
 1. Resolve the destination with `list_projects` or `list_threads`. Use the user's message or the material they identify. Preserve the supplied content and formatting unless they request an edit.
 2. Create or load the requested chat. Use its configured settings for unspecified options, and change permissions only on explicit request. Check the requested settings before sending. Link to the requested project with `move_thread_to_project` when needed.

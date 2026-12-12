@@ -1,6 +1,6 @@
 interface:
   display_name: "Consensus-Gated Grilling"
-  short_description: "Bounded subagent consensus for consequential decisions"
+  short_description: "Resolve reviewer disputes before asking questions"
   default_prompt: "Use $consensus-gated-grilling to resolve this decision with bounded subagent consensus."
 
 policy:

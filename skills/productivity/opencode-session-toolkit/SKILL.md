@@ -1,6 +1,6 @@
 ---
 name: opencode-session-toolkit
-description: Inspect, search, diagnose, and safely export local OpenCode SQLite sessions, including transcripts, project history, and live schema information.
+description: Search, inspect or export local sessions from the legacy OpenCode SQLite schema and diagnose compatibility.
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,7 @@ Run the bundled read-only CLI from this skill's directory:
 ./scripts/opencode_sessions.py --help
 ```
 
-The CLI queries the legacy OpenCode session schema. Run `doctor` before the first query or after an OpenCode upgrade. Check `<command> --help` for unfamiliar options and prefer JSON when another tool consumes stdout.
+Run `doctor` before the first query or after an OpenCode upgrade to check legacy schema support. Check `<command> --help` for unfamiliar options and prefer JSON when another tool consumes stdout.
 
 | Need                          | Command           |
 | ----------------------------- | ----------------- |

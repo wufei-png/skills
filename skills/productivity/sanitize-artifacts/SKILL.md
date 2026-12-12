@@ -1,6 +1,6 @@
 ---
 name: sanitize-artifacts
-description: Prepare selected user-facing artifacts for delivery by removing prompt, conversation, and production residue while preserving facts, necessary constraints, attribution, and intended behavior.
+description: Remove production notes and chat residue from selected deliverables while preserving audience needs, attribution and behavior.
 disable-model-invocation: true
 ---
 
@@ -22,7 +22,7 @@ Classify each candidate item by its value to the audience:
 2. **Production guidance:** apply it through the artifact's structure, wording, defaults, and examples without exposing the instruction itself.
 3. **Production residue:** remove prompt text, conversation history, intermediate reasoning, corrective feedback, avoided approaches, tool narration, scaffolding, and examples that were supplied only to communicate intent.
 
-Remove phrases such as "as requested", "the prompt says", or "unlike the previous version" when they only explain the production process. Do not copy a prompt example into the artifact unless the audience needs that example.
+Remove phrases like "as requested" or "the prompt says" when they only describe production.
 
 Preserve assumptions, compatibility limits, safety or legal warnings, citations, copyright and license notices, attribution, provenance, required disclosures, accessibility content, and anything else the audience needs for correct or safe use. Keep purely internal implementation or production constraints out of the deliverable. Remove only clearly accidental credentials or personal or confidential data that the audience does not need. When intent is uncertain, preserve it and report the uncertainty or ask for confirmation.
 
@@ -38,6 +38,4 @@ Preserve assumptions, compatibility limits, safety or legal warnings, citations,
 
 For text returned in chat, put the revised artifact first. Add a change summary only when the user asks for one.
 
-For files, save the deliverable in the requested location. Otherwise, update the selected text source or create the delivery copy required for safe format-specific cleanup. Report changed paths and checks outside the artifact.
-
-Report the scope of format-specific inspection outside the artifact, including the surfaces checked and any surface the available tools could not inspect. Do not claim an exhaustive security or privacy scan.
+For files, save to the requested location. Otherwise update the selected text source or create the delivery copy needed for safe cleanup. Outside the artifact, report changed paths, checks run, surfaces inspected and any surface the available tools could not inspect. Do not claim an exhaustive security or privacy scan.

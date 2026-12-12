@@ -1,6 +1,6 @@
 ---
 name: consensus-gated-grilling
-description: Resolve decisions through dependency-ordered questions with bounded subagent consensus.
+description: Have independent reviewers challenge proposed questions and resolve material disagreements before asking the user.
 disable-model-invocation: true
 ---
 
@@ -8,11 +8,11 @@ disable-model-invocation: true
 
 Work through the decision tree in dependency order.
 
-Resolve factual questions from available context or tools. Choose an option directly when the established constraints clearly favor it. Ask only about genuine tradeoffs. Explain when each viable option fits. Recommend one when established priorities support it. Otherwise, let the user choose.
+Resolve facts from available context or tools. Decide what the constraints already settle. Ask only about genuine tradeoffs. Explain when each viable option fits. Recommend one when established priorities support it. Otherwise, let the user choose.
 
 Batch closely related questions whose prerequisites are settled and whose answers do not depend on one another. Ask one ready question if no batch fits. Respect any per-turn limit the user sets. Wait for answers before choosing the next round.
 
-Reopen a settled decision when new information invalidates its assumptions.
+Revisit decisions when new evidence invalidates their assumptions.
 
 Before each candidate question or permitted batch:
 

@@ -1,6 +1,6 @@
 ---
 name: codex-native-scheduler
-description: Schedule prompts for an existing Codex chat on macOS or Linux, or schedule unattended Codex CLI runs. Use when asked to create, change, inspect, or stop a native scheduled job.
+description: Create, inspect, update or stop native schedules for Codex chats and unattended CLI runs on macOS or Linux.
 disable-model-invocation: true
 ---
 
