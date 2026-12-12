@@ -6,13 +6,29 @@ disable-model-invocation: true
 
 # Suno song review
 
-Start with the song's intent and the material available, whether a brief, lyrics or a Suno package. Review the elements the caller asks about.
+Start with the song's intent and the requested scope. Work from the brief, manuscript or current settings. A lyric-only pass can stay with the affected passage.
 
-| External skills | When to use them |
+## Music and words
+
+- Identify the figure a listener could hum or tap, who plays or sings it and when it first matters. Decide what a return, a change or an absence should achieve. Try register, rhythm, dynamics or silence before adding another layer.
+- For vocals, [review the hook and the densest passage in the sung language](references/lyrics.md). Preserve the speaker's voice and the line that makes the section work. Try a change in phrasing or accompaniment before rewriting a strong line.
+- For instrumentals, describe the first gesture and how a player could execute it. A loop can hold attention through timbre or shifting emphasis. Check what the ending leaves in the ear. For wordless or mixed voices, specify their musical role and handoffs.
+
+## Generation settings
+
+Read the actual generation fields in isolation. Can you identify the focal gesture, its performer and the key change without the song notes? Put missing musical direction into Styles. Lead with sound, groove and focal voice or player. Describe concrete entrances, changes and the ending. Replace artist references with musical traits.
+
+Check each exclusion against a plausible unwanted reading of Styles and protect the intended sound. Choose controls for the balance of exploration and fidelity the track needs. Check model support, vocal language, instrumental flags and references against the available adapter. If local checks fail, name the unverified fields.
+
+When comparing songs, swap their Styles mentally. If they still fit equally well, check the hooks, dramatic turns and endings for shared habits. A deliberate family resemblance can stay.
+
+## Specialist help
+
+| Need | Optional skill |
 | --- | --- |
-| [Music Composition Skills](https://github.com/jtydhr88/music-composition-skills) | Use `mc-melody` and `mc-arrangement-arch` for a hook or instrumental motif, contrast between sections and space in the arrangement. Try `mc-vocal-direction` when phrasing could solve a line. For a detailed arrangement, pass the `mc-workflow` spec to `mc-render-compile`. |
-| [Lyric Writing Skills](https://github.com/jtydhr88/lyric-writing-skills) | Choose the available `lw-*` guide for each passage's sung language. Check how the words fit the rhythm, including stress, diction and room to breathe. Use `lw-rhyme` for rhyme schemes or `lw-song-intent` for the speaker and emotional turn. |
-| [`suno-style-prompt-builder`](https://github.com/zarlor/suno-band-manager/tree/v5.0.0/src/skills/suno-style-prompt-builder) | Refine and validate Styles, Exclude and controls for the actual model and account. When comparing variants, identify the musical choice that should sound different. |
-| [`suno-songwriter`](https://github.com/regiellis/suno-songwriter-agent-skill) | Draft a song from a brief or rework a passage. |
+| Melody, space or phrasing | [Music Composition Skills](https://github.com/jtydhr88/music-composition-skills) offers `mc-melody`, `mc-arrangement-arch` and `mc-vocal-direction`. For a detailed arrangement, pass the `mc-workflow` spec to `mc-render-compile`. |
+| Language, rhyme or intent | Use [Lyric Writing Skills](https://github.com/jtydhr88/lyric-writing-skills) for the language of each passage, `lw-rhyme` for sound patterns or `lw-song-intent` for the speaker and emotional turn. |
+| Draft or rewrite | Use [`suno-songwriter`](https://github.com/regiellis/suno-songwriter-agent-skill) for a draft or hook rewrite. |
+| Settings | Use [`suno-style-prompt-builder`](https://github.com/zarlor/suno-band-manager/tree/v5.0.0/src/skills/suno-style-prompt-builder) for Styles, Exclude and controls. Set `include_wild_card=false` when the brief calls for a single final version. |
 
-For a review, recommend changes with a musical reason and a cue the listener can check on a render. A passage that already works can stand. For a draft or revision, deliver the requested material. Apply edits to source files or submit a Suno Create only when authorized.
+Deliver the requested draft or review. For each meaningful change, explain the musical benefit, what might be lost and where to listen for the result. A passage can stand as written. Keep listening predictions separate from heard results. Apply edits to source files or submit a Suno Create only when authorized.
