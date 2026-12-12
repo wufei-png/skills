@@ -137,7 +137,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`consensus-review-loop`](./skills/engineering/consensus-review-loop/SKILL.md) — Run the review loop with bounded subagent consensus for disputed findings.
 - [`delegated-change-review`](./skills/engineering/delegated-change-review/SKILL.md) — Run one independent review, verify findings and fix accepted issues. Also used by `review-gated-implementation`.
 - [`consensus-change-review`](./skills/engineering/consensus-change-review/SKILL.md) — Run one independent review and resolve disagreements with the reviewer before applying fixes.
-- [`review-gated-implementation`](./skills/engineering/review-gated-implementation/SKILL.md) — Execute an authorized change as dependency-ordered stages, reviewing and committing each after its checks pass.
+- [`review-gated-implementation`](./skills/engineering/review-gated-implementation/SKILL.md) — Check, review and commit each authorized stage, then review the complete change.
 - [`implement-in-stages`](./skills/engineering/implement-in-stages/SKILL.md) — Execute an authorized change as dependency-ordered stages, committing each after its checks pass.
 
 ### Creative

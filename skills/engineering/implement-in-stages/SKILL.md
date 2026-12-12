@@ -1,12 +1,10 @@
 ---
 name: implement-in-stages
-description: Implement an authorized change in dependency order, checking and committing each independently valid stage.
+description: Implement an authorized change in dependency order, verifying and committing each stage locally.
 disable-model-invocation: true
 ---
 
 # Implement in Stages
-
-Implement an already-authorized change as a sequence of small commits.
 
 ## Plan
 
@@ -14,13 +12,7 @@ Use the user's stage limit when provided; otherwise use at most 10 stages. If a 
 
 Consult the `karpathy-guidelines` skill when available.
 
-Split the change into dependency-ordered stages. Each stage must:
-
-- depend only on earlier stages;
-- deliver one meaningful, independently checkable result;
-- have acceptance criteria that do not depend on future stages;
-- verify the stage contract rather than implementation details;
-- be worth one clean commit that leaves the repository valid.
+Order stages by dependency. Each stage must deliver one meaningful, independently checkable result using only earlier stages. Define acceptance criteria that verify the stage contract rather than implementation details. Each stage should justify one commit that leaves the repository valid.
 
 Prefer vertical slices. Prove uncertain integration paths early. For wide or compatibility-sensitive changes, add the new form, migrate callers in safe batches, then remove the old form.
 
@@ -36,9 +28,7 @@ If implementation evidence invalidates the plan, revise only unfinished stages.
 
 ## Execute
 
-Work one stage at a time in the current tree. Never stage or commit unrelated pre-existing changes.
-
-If the index contains other work, isolate the stage diff and preserve those staged changes.
+Work one stage at a time in the current tree. Isolate the stage diff from any other staged work. Never stage or commit unrelated pre-existing changes.
 
 For each stage:
 

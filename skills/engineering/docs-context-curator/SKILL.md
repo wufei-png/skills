@@ -1,12 +1,12 @@
 ---
 name: docs-context-curator
-description: Organize current and historical project documentation so humans and agents read relevant material by default while history remains discoverable. Use for stale docs, archive organization, documentation sprawl, or noisy reading paths.
+description: Organize project docs so current guidance is easy to find and historical evidence remains searchable. Check references when moving material.
 disable-model-invocation: true
 ---
 
 # Docs Context Curator
 
-Make the default reading path useful for today's work and keep history available through targeted lookup. Improve the existing documentation system in place. Do not introduce a task system, per-document metadata requirement, freshness lock, or mandatory search service.
+Work within the existing documentation system. Avoid new tracking systems, required per-document metadata, freshness locks or mandatory search services.
 
 ## Establish Scope
 
@@ -38,7 +38,7 @@ For bundle handling, a minimal index example, and clean-checkout checks, read `r
 
 ## Optional Mechanical Checks
 
-Prefer existing project tools and simple `rg`/Git commands. Use the bundled, read-only `scripts/doc_checks.py` when repeated inventory, reference lookup, static link checking, or move-conflict checking warrants it. Resolve its location from this skill directory. Use `--help`; read `references/checks.md` for its interface and coverage. The workflow does not require rereading the script source each run; inspect it when debugging, auditing, or project policy requires it.
+Prefer project tools, `rg` and Git. For repeated inventory, reference, link or move checks, use this skill's read-only `scripts/doc_checks.py`. See `--help` for options and `references/checks.md` for coverage. Inspect the source only for debugging, audits or project requirements.
 
 Pass explicit scopes and exclusions. Keep results bounded, and request the next page or source excerpt only when needed. Use project-native checks or a task-local temporary script for unsupported formats. Do not modify the installed shared skill to accommodate one repository.
 
@@ -46,5 +46,5 @@ Pass explicit scopes and exclusions. Keep results bounded, and request the next 
 
 - Check repaired references and actual fixture consumers with the narrowest relevant project checks. Validate generated documentation from its source. Current docs must work in a clean checkout; describe ignored build products with paths and reproducible steps instead of live links.
 - Check the diff for lost rules, altered historical claims, accidental deletions, unrelated edits, and remaining stale entry pointers. Confirm a second pass needs no additional change without new evidence.
-- Exercise both reading paths: an ordinary task reaches the relevant current authority without history; an explicit history question reaches its record through the index. Script success alone does not prove agent behavior or token savings. Use representative fresh sessions when measuring those outcomes and report anything unperformed.
-- Report changed paths, important disposition decisions, checks actually run, and uncovered consumers or formats. Do not claim universal reference coverage or a measured context reduction from file or line counts.
+- Exercise both paths. Ordinary tasks should reach current guidance without history. Historical questions should reach the original record through the index. Use fresh representative sessions to measure agent behavior or token savings. File counts and script results alone cannot establish either.
+- Report changes, important decisions, checks run, untested paths and uncovered consumers or formats.

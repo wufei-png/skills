@@ -137,7 +137,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`consensus-review-loop`](./skills/engineering/consensus-review-loop/SKILL.md) — 为有争议的 finding 增加有上限的 subagent 共识协商。
 - [`delegated-change-review`](./skills/engineering/delegated-change-review/SKILL.md) — 独立审查一次改动，核实并修复采纳项。也供 `review-gated-implementation` 调用。
 - [`consensus-change-review`](./skills/engineering/consensus-change-review/SKILL.md) — 发起一次独立审查，修复前与评审者就有争议的意见核对证据。
-- [`review-gated-implementation`](./skills/engineering/review-gated-implementation/SKILL.md) — 将已授权变更拆成依赖有序的阶段，每阶段检查通过后审查并提交。
+- [`review-gated-implementation`](./skills/engineering/review-gated-implementation/SKILL.md) — 逐阶段验证、独立审查并提交已授权的改动，最后复核整体。
 - [`implement-in-stages`](./skills/engineering/implement-in-stages/SKILL.md) — 将已授权变更拆成依赖有序的阶段，每阶段检查通过后提交。
 
 ### Creative

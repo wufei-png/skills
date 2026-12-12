@@ -6,18 +6,18 @@ disable-model-invocation: true
 
 # Worktree Triage
 
-Default to read-only inspection that leaves files, the index, and refs untouched. If the user asks to complete the work directly, carry out the supported, verifiable batches in the same turn. Respect any narrower scope the user gives.
+By default leave files, the index and refs untouched. When asked to execute, complete the verifiable batches within the authorized scope in this turn.
 
 ## Inspect the working tree
 
 - Identify the repository, worktree, branch, and HEAD. Check for conflicts or an in-progress Git operation before planning writes.
 - Prefix inspection with `git --no-optional-locks -c diff.autoRefreshIndex=false` to keep the index untouched. Inventory paths with `status --short --branch --untracked-files=all`. When ignored files matter, use scoped `status --short --ignored=matching -- <paths>` and confirm rules with `check-ignore -v`.
 - Use paths and metadata only for files suspected to contain secrets. For other relevant paths, inspect staged and unstaged diffs separately with `--no-ext-diff --no-textconv`, and read relevant untracked files directly.
-- Use the affected code, callers, tests, docs, and relevant Git history to establish what the changes do and why they might exist. Consult available handoffs or session records when they can resolve a question. Continue from repository evidence when the original session is missing.
+- Infer intent from the code, callers, tests, docs and history. Use handoffs or past sessions to resolve gaps when available.
 
 ## Decide what belongs together
 
-Group files or diff hunks by purpose. Keep a fix with the tests, documentation, or lockfile changes it needs. For each group, identify the observed effect, likely intent, supporting or conflicting evidence, and the smallest meaningful check. Compare with the applicable branch or contract when the change may be obsolete or already integrated.
+Group files or hunks by purpose, keeping fixes with their tests, docs and lockfile changes. For each group give its effect, likely intent, evidence for or against it, and the smallest meaningful check. Compare potentially obsolete or integrated work with the relevant branch or contract.
 
 Recommend committing each group as is, committing it after a minimal repair, discarding it, or leaving it in place. A batch is ready when its purpose and current value are supported, its boundaries are clear, and it can be verified independently of pending changes. Leave uncertain changes in place, including staged content. In read-only mode, report the assessment and proposed checks.
 

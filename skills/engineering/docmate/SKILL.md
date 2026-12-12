@@ -44,14 +44,11 @@ do not use it to enable `auto`.
 
 ## Answer Workflow
 
-1. Work from the selected repository `path`.
-2. Discover documentation in that repository before answering. Prefer obvious documentation entry points such as README files, `docs/`, documentation site content, runbooks, and links referenced by those files.
-3. Keep evidence explicit and concise. Cite the document and code evidence used; cite external sources only when requested or necessary. Omit unused categories unless their absence matters. Label inference that combines sources.
-4. Classify the request and follow the answer decision table.
+1. Start at the selected repository `path`. Find documentation through READMEs, `docs/`, the docs site, runbooks and their links.
+2. Keep evidence explicit and concise. Cite the document and code evidence used; cite external sources only when requested or necessary. Omit unused categories unless their absence matters. Label inference that combines sources.
+3. Classify the request and follow the answer decision table.
 
 ## Answer Decision Table
-
-Use this decision table before answering:
 
 | Decision | When to use it | Required action |
 | --- | --- | --- |
