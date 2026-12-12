@@ -46,6 +46,18 @@ class SkillRepositoryContractTest(unittest.TestCase):
                 )
                 self.assertEqual(set(targets), expected)
 
+    def test_catalogs_and_prompts_link_the_usage_guide(self) -> None:
+        guide = ROOT / "docs/usage-guide.md"
+        self.assertTrue(guide.is_file())
+        for page in (
+            ROOT / "README.md",
+            ROOT / "README_CN.md",
+            ROOT / "docs/prompts/README.md",
+        ):
+            with self.subTest(page=page):
+                links = re.findall(r"\]\(([^)#]+usage-guide\.md)\)", page.read_text())
+                self.assertIn(guide, [(page.parent / link).resolve() for link in links])
+
     def test_delegated_workflows_share_the_same_reviewer_brief(self) -> None:
         briefs = {}
         for name in (

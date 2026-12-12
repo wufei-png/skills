@@ -28,26 +28,19 @@ Codex 定时任务的安装与已有任务升级见[安装指南](./skills/produ
 
 ## 选择工作流
 
-- 某个解释没看懂，需要重新讲清楚？使用 `wait-what` 补上背景，并使用清楚、一致的术语。
-- 需要在行动前收敛一个有实质影响的取舍？使用 `grilling`；如果每个问题都需要全新的只读第二意见，使用 `review-gated-grilling`。
-- 需要不改变基础流程、增加有上限的 subagent 共识协商？使用对应的 `consensus-*` 变体。
-- 需要将已授权的代码变更分阶段并验证交付？使用 `implement-in-stages`；如果每个阶段还需要委托审查门，使用 `review-gated-implementation`。
-- 工作区有来源不明的改动？用 `worktree-triage` 判断去留，并在明确要求时将可验证的改动分批提交到本地。
-- 想把贡献调研整理成推进索引和新会话提示词？用 `plan-upstream-contributions`。
-- 要准备或发布 GitHub PR？用 `create-github-pr` 按目标仓库规范撰写正文并提供验证证据。
-- 需要审查测试？`review-tests` 默认直接修复已确认的问题。只想看意见时，请明确要求只读审查。
-- 审查注释和 docstring 用 `improve-code-comments`，需要有轮次上限的审查修复循环时用 `review-loop`。
-- 需要让当前文档更聚焦、历史仍可查找？使用 `docs-context-curator` 整理阅读入口、归档历史资料并检查迁移引用，无需引入文档框架。
-- 需要静默检查 Godot 截图或动作关键帧？使用 `godot-silent-review`，需要项目已有兼容的 Web 后台出图脚本；已提供 Uncounted 的参考配置。
-- 需要从玩家和评论者视角评审游戏？使用 `game-experience-review`，利用项目现有证据进行独立体验评审、定向试玩规划或版本比较。
-- 需要定位本地历史？Codex JSONL 用 `codex-session-recovery`，OpenCode SQLite 会话用 `opencode-session-toolkit`。
-- 需要向 Codex Desktop 下发消息并核验送达？使用 `codex-chat-dispatch`。
-- 需要将本会话的调查结论回报给现有 Codex 会话？使用 `codex-thread-report`。
-- 需要准备面向用户交付的成品？使用 `sanitize-artifacts` 清除提示词及生产过程残留，同时保留受众需要的信息。
-- 需要指定的 skill 在支持的宿主中只能显式调用？使用 `skill-manual-only` 设置并核验对应的宿主配置。
-- 需要根据参考图片编写提示词？使用 `reference-image-prompt`，并可按需结合图片进行验证和迭代。
-- 需要按材质检查生成作品的视觉质量？独立使用 `image-quality-control` 审查图片并规划针对性修改。
-- 需要在有上限的预算内探索 Suno 音乐？使用 `suno-music-explorer`；提交已授权的 Create 或串行批次时使用 `suno-create`，下载选定整曲 WAV 时使用 `suno-studio-download`。
+[中文使用指南](./docs/usage-guide.md) 按日常任务说明如何选用、组合以及何时停止。全部可安装项见 [Skill 索引](#skill-索引)。
+
+| 任务 | 从这里开始 |
+| --- | --- |
+| 决策和实施 | 真实取舍用 `grilling`。已授权分阶段本地提交时用 `implement-in-stages`。每阶段和最终整体都需要审查时用 `review-gated-implementation`。 |
+| 精简或审查改动 | `code-simplifier` 保持行为不变。需要一次独立审查并修复采纳项时用 `delegated-change-review`，需要复审时用 `review-loop`。 |
+| 复核收到的意见 | `review-feedback` 逐条核实评论或报告，获准后才改文件。 |
+| 检查测试 | `review-tests` 默认修复已确认的问题。只要意见时写明只读。精简全套测试需明确提出。 |
+| 贡献开源项目 | `plan-upstream-contributions` 筛选任务、生成提示词。`create-github-pr` 在本地准备 PR，按要求发布。 |
+| 整理和交接工作 | `worktree-triage` 处理来源不明的改动，`codex-session-recovery` 找回历史，`codex-thread-report` 整理交接内容，`codex-chat-dispatch` 下发并核验。 |
+| 评审创作 | 游戏体验用 `game-experience-review`，图片用 `image-quality-control`，歌曲生成前用 `suno-song-review`，试听后用 `suno-take-review`。 |
+
+### 配套 Skill
 
 目录声明需要配套 skill 时，应将配对工作流一起安装。
 

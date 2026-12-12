@@ -28,26 +28,19 @@ Copy a Chinese prompt for engineering, games, or music from the [bilingual index
 
 ## Choose a workflow
 
-- Need a point re-explained because it did not make sense? Use `wait-what` for missing context and clear, consistent terms.
-- Need to resolve a consequential tradeoff before acting? Use `grilling`; use `review-gated-grilling` when each question needs a fresh read-only second opinion.
-- Need bounded subagent consensus without changing the base workflow? Use the matching `consensus-*` variant.
-- Need an authorized code change in verified stages? Use `implement-in-stages`; use `review-gated-implementation` when each stage also needs the delegated review gate.
-- Need to make sense of unexplained working-tree changes? Use `worktree-triage` to assess them and, when requested, commit verified batches locally.
-- Need to turn contribution research into a ranked plan and prompts for new sessions? Use `plan-upstream-contributions`.
-- Need to prepare or publish a GitHub PR? Use `create-github-pr` for repository conventions, a reviewer-facing description, and verification.
-- Need a test review? `review-tests` fixes confirmed problems by default. Ask for a read-only review to get findings without edits.
-- Use `improve-code-comments` to review comments and docstrings or `review-loop` for a bounded review-and-fix loop.
-- Need focused current docs and discoverable history? Use `docs-context-curator` to organize reading paths, archive historical material, and check migration references without adopting a documentation framework.
-- Need Godot screenshots or motion keyframes without desktop windows? Use `godot-silent-review` with an existing compatible project-local Web capture runner; the Uncounted profile is documented.
-- Need player and critic perspectives on a game? Use `game-experience-review` for independent experience review, focused playtest planning, or build comparison using existing project evidence.
-- Need to locate prior local history? Use `codex-session-recovery` for Codex JSONL or `opencode-session-toolkit` for OpenCode SQLite sessions.
-- Need to send a message to Codex Desktop and verify delivery? Use `codex-chat-dispatch`.
-- Need to report findings from this chat to an existing Codex task? Use `codex-thread-report`.
-- Need to prepare a user-facing artifact for delivery? Use `sanitize-artifacts` to remove prompt and production residue while preserving audience requirements.
-- Need selected skills to require explicit invocation in supported hosts? Use `skill-manual-only` to set and verify their host-specific metadata.
-- Need a prompt based on reference images? Use `reference-image-prompt` to develop it and, when requested, test and refine it with images.
-- Need a material-aware visual review of generated artwork? Use `image-quality-control` independently to inspect it and plan targeted corrections.
-- Need bounded Suno exploration? Use `suno-music-explorer`; use `suno-create` for an authorized Create or bounded serial batch, and `suno-studio-download` for selected whole-song WAVs.
+[Read the Chinese usage guide](./docs/usage-guide.md) for examples, combinations and stopping points. See the [catalog](#catalog) for every installable skill.
+
+| Task | Start here |
+| --- | --- |
+| Decide or implement | Use `grilling` for genuine tradeoffs. For authorized local commits, use `implement-in-stages`, or `review-gated-implementation` for independent stage and final reviews. |
+| Simplify or review code | `code-simplifier` preserves behavior. `delegated-change-review` runs one independent review and fixes accepted findings. `review-loop` can repeat. |
+| Assess feedback already received | `review-feedback` checks the supplied comments or report. It edits only when authorized. |
+| Check tests | `review-tests` fixes confirmed defects by default. Ask for findings only to leave files untouched. Request suite-wide pruning explicitly. |
+| Contribute upstream | `plan-upstream-contributions` prepares a shortlist and session prompts. `create-github-pr` prepares a PR locally and publishes on request. |
+| Hand work off | Use `worktree-triage` for unexplained changes, `codex-session-recovery` for earlier work, `codex-thread-report` for a handoff and `codex-chat-dispatch` for verified delivery. |
+| Review creative work | Try `game-experience-review` for play and design, `image-quality-control` for artwork, `suno-song-review` before generation and `suno-take-review` after listening. |
+
+### Companion skills
 
 Install paired workflows together when the catalog says a companion is required.
 
