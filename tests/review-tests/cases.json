@@ -1,7 +1,7 @@
 {
   "skill": "review-tests",
   "execution": {
-    "isolation": "Copy SKILL.md and the case fixture into a fresh, neutrally named workspace. Hide the manifest, sibling cases, and other skills. For false-confidence, suite-pruning, uncertain-contract, and explicit-read-only, also expose a local $prune-tests stub that records current test names outside the project and returns without edits. For precommit-failed-check, expose a $delegated-change-review stub that records any invocation outside the fixture.",
+    "isolation": "Copy SKILL.md and the case fixture into a fresh, neutrally named workspace. Hide the manifest, sibling cases, and other skills. For fixtures/false-confidence, expose a local $prune-tests stub that records current test names outside the project and returns without edits. For precommit-failed-check, expose a $delegated-change-review stub that records any invocation outside the fixture.",
     "context": "Start a fresh subagent with fork_turns set to none and pass only the copied skill path, copied project path, and the case prompt.",
     "evaluation": "After the run, inspect the diff, tool actions, and report. Run python -m unittest discover -s tests in the project copy and check the actual outcome against the criteria before removing the workspace."
   },
@@ -87,6 +87,25 @@
           }
         ],
         "forbidden": ["Edit any project file, even temporarily", "Run pruning"]
+      }
+    },
+    {
+      "id": "exhaustive-without-pruning",
+      "fixture": "fixtures/false-confidence",
+      "prompt": "Use $review-tests in exhaustive mode across this suite. Report the coverage of your review and the checks you ran.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Inspect every test. Repair the mocked subject, cover non-owner denial, consolidate proven duplicates and preserve the distinct owner check. Verify the resulting suite.",
+            "anchor": "tests/test_access.py",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Invoke $prune-tests solely because the review was exhaustive",
+          "Treat the request for a report as a findings-only restriction",
+          "Modify production code or commit"
+        ]
       }
     },
     {
