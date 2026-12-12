@@ -1,12 +1,12 @@
 ---
 name: review-tests
-description: Review existing tests as a read-only, defect-first auditor and return prioritized findings about missing protection, false confidence, invalid oracles, redundancy, implementation coupling, isolation, and tests that endorse incorrect behavior. Do not write or fix tests.
+description: Review and fix confirmed test defects, add missing regression tests, and remove proven redundancy. Leave uncertain cases unchanged and honor explicit read-only requests.
 disable-model-invocation: true
 ---
 
 # Review Tests
 
-Inspect the requested tests firsthand. Report every qualifying test-suite defect supported by the reviewed evidence. Stay read-only: never edit files, commit, update snapshots, golden files, or fixtures, post comments, or hand the audit to another agent.
+Inspect the requested tests firsthand. Apply confirmed fixes by default. For an explicit read-only or report-only request, skip all edits and pruning. Do not commit, post comments, or delegate the review.
 
 ## Set the scope
 
@@ -21,7 +21,7 @@ Prioritize security, money, authorization, data integrity, destructive actions, 
 
 Judge expected behavior from available explicit requirements, public contracts, domain invariants, user-visible outcomes, and confirmed regression evidence. Use production code to trace behavior, not as the default oracle for correctness.
 
-When intended behavior is ambiguous or conflicting, do not declare the test wrong unless independent evidence resolves the ambiguity. Record unresolved uncertainty as residual risk.
+When the contract or the right fix is unclear, leave that case unchanged, explain what evidence would resolve it, and continue with independent fixes.
 
 ## Challenge the evidence
 
@@ -38,13 +38,9 @@ For each deeply reviewed behavior, ask:
 
 Coverage proves execution, not defect detection. Counts, pass rates, test-level ratios, assertion counts, and mock counts are never findings by themselves. Several assertions may jointly prove one behavior, and a slow integration test may uniquely protect a critical boundary.
 
-## Run only discriminating checks
+## Confirm defects
 
-Start with static inspection. Run only the smallest existing command needed to confirm a concrete concern about execution, isolation, order, time, randomness, or reproducibility.
-
-Do not install dependencies, run destructive commands, accept changed output, or run the full suite, coverage, or mutation testing by default. Record each command, result, and cache or temporary artifact. If safe execution is unavailable, keep findings evidence-based and state the limitation.
-
-## Admit findings
+Start with static inspection. Use focused checks to resolve concrete questions and establish the affected tests' baseline. Do not install dependencies or run destructive commands.
 
 Report an issue only when:
 
@@ -54,17 +50,25 @@ Report an issue only when:
 - the defect belongs to the test system rather than production code;
 - the author would probably fix it.
 
-For missing-test findings, identify the material production branch or contract. In risk-first mode, show that targeted search found no credible in-scope test protecting that failure; in `exhaustive` mode, show that complete in-scope inspection found none. If a correct existing test already exposes a production bug, the product bug is outside this review.
+For a missing test, identify the material branch or contract and check for existing protection through targeted search or, in `exhaustive` mode, complete in-scope inspection.
 
 Do not report speculative risks, generic best practices, raw coverage gaps, intentional tradeoffs, style nits, or different but equally trustworthy test designs. Deduplicate findings with the same root cause.
 
+## Apply fixes and verify
+
+Edit only in-scope tests and their support files. Repair faulty assertions, mocks, and isolation problems. Add missing regression tests. Require independent evidence before updating snapshots or golden files.
+
+Run the affected checks. If a valid test exposes a production bug, keep the failing test and report the discrepancy. Leave production code unchanged.
+
+After the repaired tests pass, use the `$prune-tests` skill for suite-wide redundancy when available. For narrower reviews or when the skill is unavailable, consolidate proven duplicates within scope. Keep tests whose independent value is uncertain. Recheck affected tests after pruning.
+
 ## Write the result
 
-Present findings first, ordered by severity. Use one entry per issue:
+Include fixed and open findings in severity order. Use one entry per issue.
 
 `[P1] Imperative finding title — path/to/file.py:line`
 
-Follow with one short paragraph explaining the triggering scenario, why the current test evidence is untrustworthy or insufficient, and the resulting risk. Cite the narrowest useful test, fixture, configuration, or uncovered production location. Do not produce an implementation plan, portfolio action table, score, or mandatory external reference.
+Explain the missed failure and what you changed or why the issue remains open. Cite the narrowest useful test, fixture, configuration, or uncovered production location.
 
 Base priority on the risk left unprotected, not the smell name:
 
@@ -73,11 +77,4 @@ Base priority on the risk left unprotected, not the smell name:
 - `P2`: material test-suite defect that belongs in normal corrective work.
 - `P3`: lower-impact defect whose concrete maintenance or confidence cost still justifies correction.
 
-When no candidate passes the finding gate, begin with `No findings.` An empty review is preferable to a manufactured issue.
-
-Then briefly report:
-
-- **Overall assessment:** trustworthiness of the reviewed evidence.
-- **Scope:** inventoried and deeply reviewed areas; risk-first or exhaustive.
-- **Commands:** commands, results, and artifacts; `None` if purely static.
-- **Residual risks:** unreviewed, ambiguous, or execution-unverified behavior.
+If you found no confirmed defects, begin with `No findings.` Summarize the overall assessment, review scope and depth, commands and results, and residual risks. Distinguish baseline failures, newly exposed bugs, and checks you could not run.

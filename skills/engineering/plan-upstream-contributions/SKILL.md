@@ -28,6 +28,6 @@ Write a Markdown index with one linked, standalone Markdown prompt per planned s
 
 Use the [implementation prompt template](references/implementation-prompt.md) as a starting point. Start each prompt with the outcome. Include the repository and base, evidence or reproduction steps, scope, observable acceptance checks, and applicable review and submission requirements. Use paths that the receiving session can access, and include essential fixtures or reproduction details inline when needed. For delayed work, refresh the affected upstream status before dispatch.
 
-Choose one code review method per implementation prompt. Use self-review for straightforward changes and independent review for complex ones. Add read-only test review when substantial new coverage is expected. Name the applicable skills if available. Put case-specific checks in acceptance.
+Choose one code review method per implementation prompt. Use self-review for straightforward changes and independent review for complex ones. When substantial new coverage is expected, include `$review-tests` for the tests affected by the contribution. Name the applicable skills if available. Put case-specific checks in acceptance.
 
 Verify the links and check that each prompt can be used on its own. Remove chat residue and private details the recipient does not need. Keep the evidence, constraints, and attribution needed to act.

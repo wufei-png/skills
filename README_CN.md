@@ -35,7 +35,8 @@ Codex 定时任务的安装与已有任务升级见[安装指南](./skills/produ
 - 工作区有来源不明的改动？用 `worktree-triage` 判断去留，并在明确要求时将可验证的改动分批提交到本地。
 - 想把贡献调研整理成推进索引和新会话提示词？用 `plan-upstream-contributions`。
 - 要准备或发布 GitHub PR？用 `create-github-pr` 按目标仓库规范撰写正文并提供验证证据。
-- 需要只读审查？测试用 `review-tests`，注释和 docstring 用 `improve-code-comments`；需要有轮次上限的审查修复循环时用 `review-loop`。
+- 需要审查测试？`review-tests` 默认直接修复已确认的问题。只想看意见时，请明确要求只读审查。
+- 审查注释和 docstring 用 `improve-code-comments`，需要有轮次上限的审查修复循环时用 `review-loop`。
 - 需要让当前文档更聚焦、历史仍可查找？使用 `docs-context-curator` 整理阅读入口、归档历史资料并检查迁移引用，无需引入文档框架。
 - 需要静默检查 Godot 截图或动作关键帧？使用 `godot-silent-review`，需要项目已有兼容的 Web 后台出图脚本；已提供 Uncounted 的参考配置。
 - 需要从玩家和评论者视角评审游戏？使用 `game-experience-review`，利用项目现有证据进行独立体验评审、定向试玩规划或版本比较。
@@ -129,7 +130,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`docmate`](./skills/engineering/docmate/SKILL.md) — 基于已配置的仓库回答文档问题，核对实现细节，并按授权修复文档。[安装与升级](./skills/engineering/docmate/references/setup.md)。
 - [`docs-context-curator`](./skills/engineering/docs-context-curator/SKILL.md) — 整理当前文档与可检索历史，按需使用只读检查，保留现行规则并修复必要的迁移引用。
 - [`improve-code-comments`](./skills/engineering/improve-code-comments/SKILL.md) — 在不修改可执行代码的前提下审查和改进注释与 docstring。
-- [`review-tests`](./skills/engineering/review-tests/SKILL.md) — 以只读方式审查项目测试套件，返回按优先级排序、有证据支持的缺陷。
+- [`review-tests`](./skills/engineering/review-tests/SKILL.md) — 修复已确认的测试缺陷，补充缺失的回归测试，保留拿不准的用例。精简全套测试时，优先使用已安装的 [`prune-tests`](https://github.com/sorrycc/skills/tree/master/skills/prune-tests)。
 - [`review-loop`](./skills/engineering/review-loop/SKILL.md) — 使用全新、只读审查子 Agent 运行有轮次上限的审查与修复循环。
 - [`consensus-review-loop`](./skills/engineering/consensus-review-loop/SKILL.md) — 为有争议的 finding 增加有上限的 subagent 共识协商。
 - [`delegated-change-review`](./skills/engineering/delegated-change-review/SKILL.md) — 为 `review-gated-implementation` 提供单轮委托审查门。

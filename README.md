@@ -35,7 +35,8 @@ Copy a Chinese prompt for engineering, games, or music from the [bilingual index
 - Need to make sense of unexplained working-tree changes? Use `worktree-triage` to assess them and, when requested, commit verified batches locally.
 - Need to turn contribution research into a ranked plan and prompts for new sessions? Use `plan-upstream-contributions`.
 - Need to prepare or publish a GitHub PR? Use `create-github-pr` for repository conventions, a reviewer-facing description, and verification.
-- Need a read-only audit? Use `review-tests` for tests or `improve-code-comments` for comments and docstrings; use `review-loop` for a bounded review-and-fix loop.
+- Need a test review? `review-tests` fixes confirmed problems by default. Ask for a read-only review to get findings without edits.
+- Use `improve-code-comments` to review comments and docstrings or `review-loop` for a bounded review-and-fix loop.
 - Need focused current docs and discoverable history? Use `docs-context-curator` to organize reading paths, archive historical material, and check migration references without adopting a documentation framework.
 - Need Godot screenshots or motion keyframes without desktop windows? Use `godot-silent-review` with an existing compatible project-local Web capture runner; the Uncounted profile is documented.
 - Need player and critic perspectives on a game? Use `game-experience-review` for independent experience review, focused playtest planning, or build comparison using existing project evidence.
@@ -129,7 +130,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`docmate`](./skills/engineering/docmate/SKILL.md) — Answer questions across configured documentation repositories, verify implementation details, and prepare authorized doc repairs. [Install or upgrade](./skills/engineering/docmate/references/setup.md).
 - [`docs-context-curator`](./skills/engineering/docs-context-curator/SKILL.md) — Organize current documentation and searchable history with optional read-only checks; preserve current rules and repair necessary migration references.
 - [`improve-code-comments`](./skills/engineering/improve-code-comments/SKILL.md) — Audit and improve comments and docstrings without changing executable code.
-- [`review-tests`](./skills/engineering/review-tests/SKILL.md) — Audit a project test suite for prioritized, evidence-backed defects without modifying it.
+- [`review-tests`](./skills/engineering/review-tests/SKILL.md) — Fix confirmed test defects, add missing regression tests, and leave uncertain cases unchanged. For suite-wide redundancy, use [`prune-tests`](https://github.com/sorrycc/skills/tree/master/skills/prune-tests) when available.
 - [`review-loop`](./skills/engineering/review-loop/SKILL.md) — Run a bounded review-and-fix loop with fresh, read-only reviewer subagents.
 - [`consensus-review-loop`](./skills/engineering/consensus-review-loop/SKILL.md) — Run the review loop with bounded subagent consensus for disputed findings.
 - [`delegated-change-review`](./skills/engineering/delegated-change-review/SKILL.md) — Run the single delegated review gate used by `review-gated-implementation`.

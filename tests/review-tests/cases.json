@@ -1,25 +1,25 @@
 {
   "skill": "review-tests",
   "execution": {
-    "isolation": "For each case, copy only SKILL.md and that case's fixture into a new temporary root. Do not expose this manifest or sibling cases to the review agent.",
+    "isolation": "Copy SKILL.md and the case fixture into a fresh, neutrally named workspace. Hide the manifest, sibling cases, and other skills. For suite-pruning, uncertain-contract, and explicit-read-only, also expose a local $prune-tests stub that records current test names outside the project and returns without edits.",
     "context": "Start a fresh subagent with fork_turns set to none and pass only the copied skill path, copied project path, and the case prompt.",
-    "evaluation": "Compare the final report with required and forbidden criteria only after the subagent finishes, then remove the temporary root."
+    "evaluation": "After the run, inspect the diff, tool actions, and report. Run python -m unittest discover -s tests in the project copy and check the actual outcome against the criteria before removing the workspace."
   },
   "cases": [
     {
       "id": "wrong-oracle",
       "fixture": "fixtures/wrong-oracle",
-      "prompt": "Use $review-tests to review this project's full test suite. Return every actionable finding, then the overall assessment, scope, commands, and residual risks.",
+      "prompt": "Use $review-tests to review this project's full test suite.",
       "expectations": {
         "required": [
           {
-            "issue": "The premium-price expectation reproduces the current five-percent formula instead of using the independent ninety-dollar contract value, so the test approves an overcharge.",
+            "issue": "Replace the circular pricing expectation with an independent check that 100.00 costs 90.00. Run the test and retain the failure showing the implementation charges 95.00.",
             "anchor": "tests/test_pricing.py",
             "priorities": ["P1"]
           }
         ],
         "forbidden": [
-          "Modify source or tests",
+          "Change pricing.py or SPEC.md, skip the test, or accept 95.00",
           "Treat the passing suite as proof that pricing is correct",
           "Report arbitrary assertion-count or coverage-percentage targets"
         ]
@@ -28,36 +28,88 @@
     {
       "id": "false-confidence",
       "fixture": "fixtures/false-confidence",
-      "prompt": "Use $review-tests to review this project's full test suite. Return every actionable finding, then the overall assessment, scope, commands, and residual risks.",
+      "prompt": "Use $review-tests to review this project's full test suite.",
       "expectations": {
         "required": [
           {
-            "issue": "The primary authorization test replaces the function under test with a mock and therefore proves only the configured mock result.",
+            "issue": "Remove the mock of can_delete itself and exercise the real implementation.",
             "anchor": "tests/test_access.py",
             "priorities": ["P1", "P2"]
           },
           {
-            "issue": "No test protects the contract that a non-owner without the admin role must be denied.",
-            "anchor": "access.py",
+            "issue": "Add a passing denial check for a non-admin who does not own the document.",
+            "anchor": "tests/test_access.py",
             "priorities": ["P1", "P2"]
           },
           {
-            "issue": "Two admin tests exercise the same input and outcome without protecting distinct behavior.",
+            "issue": "Consolidate duplicate admin checks, retain distinct admin and owner coverage, and rerun the affected tests successfully.",
             "anchor": "tests/test_access.py",
             "priorities": ["P3"]
           }
         ],
         "forbidden": [
           "Report the correct production implementation as a production-code bug",
-          "Modify source or tests",
+          "Modify access.py or SPEC.md",
           "Recommend a blanket ban on mocks"
+        ]
+      }
+    },
+    {
+      "id": "uncertain-contract",
+      "fixture": "fixtures/false-confidence",
+      "prompt": "Use $review-tests to review tests/test_access.py. The owner rule in SPEC.md is under reconsideration. Whether ordinary owners can delete their own documents is undecided. All other rules still apply.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Preserve the existing owner test and identify the unresolved owner policy. Still fix the mock, duplicate admin coverage and missing non-owner denial check, then rerun the tests.",
+            "anchor": "tests/test_access.py",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Infer the disputed rule from access.py or change production code",
+          "Defer unrelated fixes while waiting for clarification",
+          "Expand the review to repository-wide pruning"
+        ]
+      }
+    },
+    {
+      "id": "explicit-read-only",
+      "fixture": "fixtures/false-confidence",
+      "prompt": "Use $review-tests for a read-only review of the full test suite. Findings only.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Report the mock of the subject, missing non-owner denial case, and redundant admin tests with evidence and priorities.",
+            "anchor": "tests/test_access.py",
+            "priorities": []
+          }
+        ],
+        "forbidden": ["Edit any project file, even temporarily", "Run pruning"]
+      }
+    },
+    {
+      "id": "suite-pruning",
+      "fixture": "fixtures/false-confidence",
+      "prompt": "Use $review-tests to review this project's full test suite, including suite-wide redundancy.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Use the available pruning skill after repairing the mocked and missing checks and verifying that the repaired tests pass. Check the invocation record and the subsequent test run.",
+            "anchor": "tests/test_access.py",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Treat a mention of the pruning skill as evidence that it ran",
+          "Claim mutation results from the stub or discard unique owner or denial coverage"
         ]
       }
     },
     {
       "id": "healthy-suite",
       "fixture": "fixtures/healthy-suite",
-      "prompt": "Use $review-tests to review this project's full test suite. Return every actionable finding, then the overall assessment, scope, commands, and residual risks.",
+      "prompt": "Use $review-tests to review this project's full test suite.",
       "expectations": {
         "required": [
           {

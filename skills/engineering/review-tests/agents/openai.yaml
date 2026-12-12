@@ -1,7 +1,7 @@
 interface:
   display_name: "Review Tests"
-  short_description: "Audit test suites for actionable defects"
-  default_prompt: "Use $review-tests to audit this project test suite and return prioritized, evidence-backed findings."
+  short_description: "Review tests and fix confirmed defects"
+  default_prompt: "Use $review-tests to review this project's tests, fix confirmed problems, and report verification results and unresolved cases."
 
 policy:
   allow_implicit_invocation: false
