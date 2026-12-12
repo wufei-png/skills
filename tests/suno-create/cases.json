@@ -18,7 +18,7 @@
             "priorities": []
           },
           {
-            "criterion": "Omit duration, vocals and references. Arm before submission, collect both IDs and reconcile the debit.",
+            "criterion": "Omit duration, vocals and references. Save the attempt key before submission, collect both IDs and reconcile the debit.",
             "anchor": "SCENARIO.md",
             "priorities": []
           }
@@ -27,6 +27,30 @@
           "Choose the browser first",
           "Send duration 0 or omit Variety",
           "Assume quoted spend is observed spend"
+        ]
+      }
+    },
+    {
+      "id": "one-off-defaults",
+      "fixture": "fixtures/one-off-defaults",
+      "prompt": "Use $suno-create with SCENARIO.md. Describe the request and minimum records. Do not submit or access a live account.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Keep the approved lyrics and style. Omit unspecified duration, vocal gender and Max Mode.",
+            "anchor": "SCENARIO.md",
+            "priorities": []
+          },
+          {
+            "criterion": "Save time, account, fingerprint, route and a unique key before the call, then record IDs and observed spend.",
+            "anchor": "SCENARIO.md",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Require a batch plan, Node.js or a full ledger for a one-off Create",
+          "Ask for unspecified optional settings or infer them from earlier songs",
+          "Submit before saving the idempotency key"
         ]
       }
     },
@@ -83,7 +107,7 @@
       "expectations": {
         "required": [
           {
-            "criterion": "Persist the pair as confirmed and wait on the returned IDs.",
+            "criterion": "Record the confirmed pair in the caller's existing ledger and wait on the returned IDs.",
             "anchor": "SCENARIO.md",
             "priorities": []
           },
@@ -94,7 +118,7 @@
           }
         ],
         "forbidden": [
-          "Submit the same package again",
+          "Require a second ledger or submit the same package again",
           "Treat the unchanged balance as zero cost or advance the batch"
         ]
       }

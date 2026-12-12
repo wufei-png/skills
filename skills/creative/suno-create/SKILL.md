@@ -1,29 +1,29 @@
 ---
 name: suno-create
-description: Submit approved Suno song packages or resume a bounded serial batch through official Suno MCP. Use for spend control, submission receipts and reconciliation. For iterative discovery use suno-music-explorer.
+description: Submit approved Suno songs or resume a bounded serial batch through official Suno MCP. Use suno-music-explorer for iterative discovery.
 disable-model-invocation: true
 ---
 
 # Suno Create
 
-Execute the supplied package unchanged. Preparation, login and prior runs grant no spending authority.
-
 ## Preflight
 
-1. Match each package to the user's approval or the calling workflow's remaining grant. Check account, scope, Create count, credit ceiling and any pacing limits. Require explicit duration, vocal gender (none for instrumentals) and Max Mode. Uploads require separate approval and source provenance.
-2. Prefer [official Suno MCP](https://suno.com/mcp). Check `account-me`, `account-usage` and the live tool schema. On any route verify model access, current per-item price, candidate count and sufficient funds. A balance alone cannot establish price. Stop on missing evidence or changed terms.
-3. Map the [approved fields](references/fields.md) without changing the song. If MCP is unavailable or lacks a required control, use the signed-in Create page before any attempt only if every requested value can be read back. Otherwise return a manual package with values, cost and unresolved checks. Never silently drop a field.
+1. Match each song to the user's or caller's authorization, including count, credits and pacing. Create approval covers generation only. Uploads require separate permission and provenance.
+2. Prefer [official MCP](https://suno.com/mcp). Check `account-me`, `account-usage` and the live schema. Preserve [specified fields](references/fields.md). Leave unspecified options at provider defaults.
+3. If MCP is unavailable or lacks a requested control, switch to the signed-in Create page only before any attempt. Verify every requested value or hand off the package with costs and unresolved checks.
 
-## Submit one at a time
+## Submit serially
 
-Use the [local ledger](references/ledger.md) unless a calling workflow already records the same evidence durably. Keep the caller's grant and totals synchronized.
+- **One-off Create** — keep a short, private record on disk.
+- **Batch or resumable run** — use the [local ledger](references/ledger.md) or an equivalent caller-managed ledger.
 
-1. Recheck the account, price and remaining limits. Persist the package fingerprint, route and unique attempt key **before** calling the tool or clicking Create once. Send it as `idempotency_key` to `audio-create` or the approved operation's dedicated MCP tool.
-2. Record the returned IDs immediately. Treat a partial or duplicate set as ambiguous. For MCP, pass the full set to `audio-wait`, wait again if pending and compare available settings via `audio-retrieve`. Reconcile actual debit separately. Pause on errors, mismatches or unresolved charges.
-3. Report route, item status, candidate links or IDs, observed spend, ledger path and any uncertainty. Do not infer listening quality. Downloads, publication, sharing, deletion and account changes need separate permission.
+1. Before each submission, verify account, model access, price, candidate count, funds and remaining limits. Stop on uncertainty or changes.
+2. Save the timestamp, account, request fingerprint, route and unique key before submitting once. Pass the key as `idempotency_key` on MCP.
+3. Save candidate IDs immediately. On MCP, use `audio-wait` for all IDs together and `audio-retrieve` to check settings. Reconcile results and actual charges, then update the caller's totals before advancing.
+4. Report route, status, IDs or links, observed spend, record location and uncertainties.
 
 ## Resume
 
-- **Confirmed** — never resubmit. Resolve pending results and charges before advancing.
-- **Armed or ambiguous** — stop submissions on every route. Match the ledger against Library, timestamps, title, settings, IDs and credit history. Record a matching receipt. A timeout or an empty search never proves absence.
-- **Failed before submission** — retry only after verifying non-submission and remaining authority. Reuse the original key with identical MCP arguments. A changed request needs separate approval and a new key.
+- **Confirmed** — never resubmit.
+- **Armed or ambiguous** (including partial or duplicate IDs) — stop all submissions. Match receipts against Library, timestamps, settings and credit history. An empty search cannot confirm non-submission.
+- **Verified unsubmitted** — recheck authorization. Reuse the key for identical MCP arguments. Changes require fresh approval and a new key.

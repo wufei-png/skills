@@ -1,7 +1,7 @@
 interface:
   display_name: "Suno Create"
-  short_description: "Run authorized Suno MCP batches and reconcile spending"
-  default_prompt: "Use $suno-create to verify the approved packages and limits, submit serially through official Suno MCP, and reconcile each receipt before continuing."
+  short_description: "Submit approved Suno songs and resume batches"
+  default_prompt: "Use $suno-create to submit the approved songs through official Suno MCP within the authorized limits and reconcile each receipt."
 
 policy:
   allow_implicit_invocation: false
