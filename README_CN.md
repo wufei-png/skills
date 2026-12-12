@@ -107,7 +107,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`review-gated-grilling`](./skills/productivity/review-gated-grilling/SKILL.md) — 每次提问前由全新、只读的 subagent 审核候选问题。
 - [`consensus-gated-grilling`](./skills/productivity/consensus-gated-grilling/SKILL.md) — 每次提问前通过有上限的 subagent 共识协商收敛决策。
 - [`codex-session-recovery`](./skills/productivity/codex-session-recovery/SKILL.md) — 只读查找本地 Codex 会话，并生成 CLI 优先的恢复步骤。
-- [`codex-native-scheduler`](./skills/productivity/codex-native-scheduler/SKILL.md) — 在 macOS 或 Linux 定时向 Codex 会话发送提示词，会话可按条件自行暂停任务。也管理独立的 Codex CLI 后台任务。
+- [`codex-native-scheduler`](./skills/productivity/codex-native-scheduler/SKILL.md) — 在 macOS、Linux 或 Windows 上调度 CLI 任务。macOS 和 Linux 还支持向已有会话投递提示词，会话可按条件自行暂停任务。
 - [`codex-chat-dispatch`](./skills/productivity/codex-chat-dispatch/SKILL.md) — 向 Codex Desktop 下发消息，核验目标、送达状态和实际生效的设置。
 - [`codex-thread-report`](./skills/productivity/codex-thread-report/SKILL.md) — 为现有 Codex 会话整理相关结论，并在明确要求时发送。
 - [`opencode-session-toolkit`](./skills/productivity/opencode-session-toolkit/SKILL.md) — 检查、搜索、诊断及导出旧版 OpenCode SQLite 结构中的本地会话。

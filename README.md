@@ -107,7 +107,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`review-gated-grilling`](./skills/productivity/review-gated-grilling/SKILL.md) — Review each candidate question with fresh, read-only subagents before asking it.
 - [`consensus-gated-grilling`](./skills/productivity/consensus-gated-grilling/SKILL.md) — Resolve decisions with bounded subagent consensus before asking each question.
 - [`codex-session-recovery`](./skills/productivity/codex-session-recovery/SKILL.md) — Find local Codex sessions read-only and produce CLI-first recovery steps.
-- [`codex-native-scheduler`](./skills/productivity/codex-native-scheduler/SKILL.md) — Schedule prompts for a Codex chat on macOS or Linux, with optional self-pause. Also manages unattended Codex CLI jobs.
+- [`codex-native-scheduler`](./skills/productivity/codex-native-scheduler/SKILL.md) — Schedule CLI jobs on macOS, Linux or Windows. Queue prompts in existing chats on macOS or Linux, with optional self-pause.
 - [`codex-chat-dispatch`](./skills/productivity/codex-chat-dispatch/SKILL.md) — Send messages to Codex Desktop and verify the destination, delivery, and effective settings.
 - [`codex-thread-report`](./skills/productivity/codex-thread-report/SKILL.md) — Summarize relevant findings for an existing Codex thread and send them on explicit request.
 - [`opencode-session-toolkit`](./skills/productivity/opencode-session-toolkit/SKILL.md) — Inspect, search, diagnose, and export local sessions in the legacy OpenCode SQLite schema.

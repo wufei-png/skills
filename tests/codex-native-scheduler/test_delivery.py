@@ -105,6 +105,34 @@ class QueueDeliveryTests(unittest.TestCase):
         ):
             return trigger_job(self.store, job_id)
 
+    def test_windows_backend_supports_cli_jobs_but_rejects_chat_queue(self) -> None:
+        with mock.patch(
+            "codex_scheduler.jobs.selected_backend", return_value="task-scheduler"
+        ):
+            with self.assertRaisesRegex(SchedulerError, "launchd or systemd"):
+                self.create()
+            self.assertEqual(self.store.list_jobs(), [])
+            self.backend.register.assert_not_called()
+
+            for mode in ("new_each_run", "resume_fixed"):
+                with self.subTest(mode=mode):
+                    created = self.invoke(
+                        "create",
+                        "--cwd",
+                        str(self.root),
+                        "--session-mode",
+                        mode,
+                        "--at",
+                        "1h",
+                        "--prompt",
+                        PROMPT,
+                        "--allow-dirty",
+                    )
+                    saved = self.store.load_job(created["id"])
+                    self.assertEqual(saved["session_mode"], mode)
+                    self.assertEqual(saved["backend"], "task-scheduler")
+            self.assertEqual(self.backend.register.call_count, 2)
+
     def test_fixed_prompt_waits_for_ack_and_owning_thread_pauses(self) -> None:
         job_id = self.create("--stop-when", "The checks pass")
         first = self.tick(job_id, 0)

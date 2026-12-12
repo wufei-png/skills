@@ -1,6 +1,6 @@
 ---
 name: codex-native-scheduler
-description: Create, inspect, update or stop native schedules for Codex chats and unattended CLI runs on macOS or Linux.
+description: Manage scheduled Codex CLI runs on macOS, Linux or Windows. Queue prompts in existing chats on macOS or Linux.
 disable-model-invocation: true
 ---
 
@@ -11,7 +11,7 @@ Run this skill's `scripts/codex-schedule` with Python 3.11+. See
 
 ## Choose a mode
 
-- `queue_existing` sends to a chat on its macOS or Linux host. It uses
+- `queue_existing` sends to a chat via launchd (macOS) or systemd (Linux). It uses
   `CODEX_THREAD_ID` by default. Pass `--session-id UUID` to name the target.
   Use `--state-dir PATH` before the subcommand if the chat needs a
   writable state directory.

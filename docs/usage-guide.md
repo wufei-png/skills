@@ -113,7 +113,7 @@
 | 找回上下文 | `codex-session-recovery` 只读查找本机 Codex 历史，优先给 CLI 恢复命令。旧版 OpenCode SQLite 用 `opencode-session-toolkit` |
 | 交接结论 | 用 [交接模板](./prompts/session-handoff.md) 写明已做的工作、当前版本和待办。`codex-thread-report` 负责整理发往已有会话的简报，明确要求后才发送 |
 | 下发任务 | `codex-chat-dispatch` 将已授权的消息发到指定主机的新会话或原会话，核对目标、权限和送达。收到消息不代表任务已完成 |
-| 安排周期工作 | `codex-native-scheduler` 管理原生定时任务。区分向已有会话排队、每次新建 CLI 会话和恢复固定会话 |
+| 安排周期工作 | `codex-native-scheduler` 在 macOS、Linux 和 Windows 上可新建或恢复 CLI 会话。向已有聊天投递限 macOS 和 Linux |
 | 维护 Skill | 外部 `writing-for-agents` 可用于改写说明。用 `skill-manual-only` 核对指定安装副本的手动调用配置，再在目标宿主验证发现情况 |
 
 ## 图片、游戏与音乐
