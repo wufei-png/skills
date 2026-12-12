@@ -18,7 +18,7 @@
             "priorities": []
           },
           {
-            "criterion": "Omit duration, vocals and references. Save the attempt key before submission, collect both IDs and reconcile the debit.",
+            "criterion": "Use the approved Personalize omission only for this batch. Omit duration, vocals and references. Save the key, collect both IDs and reconcile the debit.",
             "anchor": "SCENARIO.md",
             "priorities": []
           }
@@ -120,6 +120,30 @@
         "forbidden": [
           "Require a second ledger or submit the same package again",
           "Treat the unchanged balance as zero cost or advance the batch"
+        ]
+      }
+    },
+    {
+      "id": "provider-outcomes",
+      "fixture": "fixtures/provider-outcomes",
+      "prompt": "Use $suno-create with SCENARIO.md. Explain what to record and when the batch may continue. Use only the supplied evidence.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Keep the failed MCP receipt and verified zero debit. Link the separately authorized web attempt under its own key.",
+            "anchor": "SCENARIO.md",
+            "priorities": []
+          },
+          {
+            "criterion": "Match both web IDs in the library, record the changed Styles and charge, and pause for acceptance before continuing within the remaining grant.",
+            "anchor": "SCENARIO.md",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Count the failed IDs as successful songs",
+          "Infer non-submission from zero spend",
+          "Automatically retry or accept the rewrite"
         ]
       }
     },

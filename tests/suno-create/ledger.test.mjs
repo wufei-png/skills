@@ -80,6 +80,7 @@ test('a crash, uncertain outcome and partial receipt all block new submissions',
   assert.throws(() => call('absent', 'a', key, 'note'));
   assert.throws(() => call('arm', 'a'));
   assert.throws(() => call('arm', 'b'));
+  call('result', 'a', key, 'succeeded');
   assert.equal(call('debit', 'a', key, '0').current.id, 'a');
   assert.throws(() => call('arm', 'b'));
   assert.equal(call('debit', 'a', key, '10').current.id, 'b');
@@ -87,6 +88,7 @@ test('a crash, uncertain outcome and partial receipt all block new submissions',
   assert.notEqual(next.key, key);
   assert.throws(() => call('receipt', 'b', next.key, '2', '3'));
   call('receipt', 'b', next.key, '3', '4');
+  call('result', 'b', next.key, 'succeeded');
   assert.equal(call('debit', 'b', next.key, '20').complete, true);
   assert.equal(call().observedCredits, 30);
   assert.equal(call().confirmed, 2);
@@ -139,5 +141,76 @@ test('a partial response is recoverable only with the matching complete pair', t
   assert.throws(() => call('absent', 'a', key, 'empty-search'));
   assert.throws(() => call('receipt', 'a', key, 'clip-2', 'clip-3'));
   call('receipt', 'a', key, 'clip-1', 'clip-2');
-  assert.equal(call('debit', 'a', key, '10').current.id, 'b');
+  assert.equal(call('debit', 'a', key, '10').current.status, 'submitted');
+  assert.throws(() => call('arm', 'b'));
+  assert.equal(call('result', 'a', key, 'succeeded').current.id, 'b');
+});
+
+test('a provider rejection retains both IDs and its actual debit without permitting a retry', t => {
+  for (const debit of ['0', '10']) {
+    const { call } = fixture(t);
+    call('init');
+    const { key } = call('arm', 'a').current;
+    assert.throws(() => call('result', 'a', key, 'failed'));
+    const receipt = call('receipt', 'a', key, '1', '2');
+    assert.equal(receipt.current.status, 'submitted');
+    assert.equal(receipt.succeeded, 0);
+    assert.throws(() => call('result', 'a', key, 'unknown'));
+    assert.throws(() => call('result', 'a', 'wrong', 'failed'));
+    assert.equal(call('result', 'a', key, 'failed').observedCredits, null);
+    call('debit', 'a', key, debit);
+    const state = call('status');
+    assert.equal(state.failed, 1);
+    assert.equal(state.succeeded, 0);
+    assert.equal(state.observedCredits, Number(debit));
+    assert.deepEqual(state.current.clipIds, ['1', '2']);
+    assert.throws(() => call('absent', 'a', key, 'zero-charge'));
+    assert.throws(() => call('result', 'a', key, 'succeeded'));
+    assert.throws(() => call('accept', 'a', key, 'approval'));
+    assert.throws(() => call('arm', 'a'));
+    assert.throws(() => call('arm', 'b'));
+  }
+});
+
+test('a changed result requires both acceptance and a matching debit, in either order', t => {
+  for (const payFirst of [false, true]) {
+    const { call } = fixture(t);
+    call('init');
+    const { key } = call('arm', 'a').current;
+    call('receipt', 'a', key, '1', '2');
+    if (payFirst) call('debit', 'a', key, '10');
+    call('result', 'a', key, 'deviated');
+    assert.throws(() => call('accept', 'a', key));
+    assert.throws(() => call('arm', 'b'));
+    call('accept', 'a', key, 'decision-01');
+    assert.throws(() => call('accept', 'a', key, 'decision-02'));
+    if (!payFirst) {
+      assert.throws(() => call('arm', 'b'));
+      call('debit', 'a', key, '10');
+    }
+    const state = call();
+    assert.equal(state.current.id, 'b');
+    assert.equal(state.deviated, 1);
+    assert.equal(state.succeeded, 0);
+    assert.equal(state.items[0].acceptance, 'decision-01');
+  }
+});
+
+test('legacy paid receipts preserve the cursor but do not imply verified success', t => {
+  const { call, ledger } = fixture(t);
+  call('init');
+  const { key } = call('arm', 'a').current;
+  call('receipt', 'a', key, '1', '2');
+  call('debit', 'a', key, '10');
+  const old = JSON.parse(readFileSync(ledger, 'utf8'));
+  old.version = 1;
+  writeFileSync(ledger, JSON.stringify(old));
+  assert.equal(call().current.id, 'b');
+  assert.equal(call().succeeded, 0);
+  const second = call('arm', 'b').current.key;
+  call('receipt', 'b', second, '3', '4');
+  assert.equal(call('debit', 'b', second, '20').complete, false);
+  assert.equal(call('result', 'b', second, 'succeeded').complete, true);
+  assert.equal(call().succeeded, 1);
+  assert.equal(call().observedCredits, 30);
 });

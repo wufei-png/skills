@@ -32,14 +32,16 @@ function validate(plan) {
 }
 
 // Replaying the journal also verifies the order and identity of prior attempts.
-function replay(plan, events) {
+function replay(plan, { events, legacyEvents = 0 }) {
+  check(Number.isSafeInteger(legacyEvents) && legacyEvents >= 0 && legacyEvents <= events.length,
+    'Invalid legacy event count');
   const items = plan.items.map(({ id, credits, candidates, tool, args }) => ({
     id, credits, candidates, tool, fingerprint: hash({ tool, args }), status: 'pending',
   }));
   let index = 0;
   const keys = new Set();
   const clips = new Set();
-  for (const { action, id, key, values, at } of events) {
+  for (const [position, { action, id, key, values, at }] of events.entries()) {
     const item = items[index];
     check(item && id === item.id && token(key) && Array.isArray(values) &&
       Number.isFinite(Date.parse(at)), 'Invalid event or out-of-order item');
@@ -63,21 +65,35 @@ function replay(plan, events) {
         new Set(values).size === values.length && values.every(clip => !clips.has(clip)) &&
         (item.reportedIds ?? []).every(clip => values.includes(clip)), 'Missing, duplicate or unexpected clip IDs');
       for (const clip of values) clips.add(clip);
-      Object.assign(item, { status: 'confirmed', clipIds: values, confirmedAt: at });
+      Object.assign(item, { status: 'submitted', clipIds: values, confirmedAt: at });
+    } else if (action === 'result') {
+      check(position >= legacyEvents && item.status === 'submitted' && values.length === 1 &&
+        ['succeeded', 'failed', 'deviated'].includes(values[0]), 'Expected a submitted item and one outcome');
+      item.status = values[0];
+    } else if (action === 'accept') {
+      check(item.status === 'deviated' && !item.acceptance && values.length === 1 && token(values[0]),
+        'Supply the approval reference for a deviation');
+      item.acceptance = values[0];
     } else if (action === 'debit') {
-      check(item.status === 'confirmed' && values.length === 1 && /^(0|[1-9]\d*)$/.test(values[0]) &&
+      check(item.clipIds && values.length === 1 && /^(0|[1-9]\d*)$/.test(values[0]) &&
         Number.isSafeInteger(Number(values[0])), 'Expected a confirmed receipt and observed debit');
       item.debit = Number(values[0]);
-      if (item.debit === item.credits) index++;
+      // Version 1 advanced on price alone. Preserve its cursor without inferring an outcome.
+      if (position < legacyEvents && item.debit === item.credits) item.status = 'confirmed';
     } else {
       throw new Error('Unknown ledger action');
     }
+    const accepted = item.status === 'succeeded' || item.acceptance || item.status === 'confirmed';
+    if (accepted && item.debit === item.credits) index++;
   }
   const current = items[index];
-  const outstanding = current && ['armed', 'ambiguous', 'confirmed'].includes(current.status);
+  const outstanding = current && (current.clipIds !== undefined || ['armed', 'ambiguous'].includes(current.status));
   return {
     items, current, complete: !current,
-    confirmed: items.filter(i => i.status === 'confirmed').length,
+    confirmed: items.filter(i => i.clipIds).length,
+    succeeded: items.filter(i => i.status === 'succeeded').length,
+    failed: items.filter(i => i.status === 'failed').length,
+    deviated: items.filter(i => i.status === 'deviated').length,
     observedCredits: outstanding && current.debit === undefined
       ? null : items.reduce((n, i) => n + (i.debit ?? 0), 0),
   };
@@ -102,13 +118,16 @@ export function run(planPath, ledgerPath, action = 'status', ...args) {
     let journal;
     if (action === 'init') {
       check(!existsSync(ledgerPath) && !args.length, 'Ledger already exists or extra arguments');
-      journal = { version: 1, planHash, events: [] };
+      journal = { version: 2, planHash, events: [] };
     } else {
       journal = read(ledgerPath);
-      check(journal.version === 1 && journal.planHash === planHash && Array.isArray(journal.events),
+      check([1, 2].includes(journal.version) && journal.planHash === planHash && Array.isArray(journal.events),
         'Plan, account, limits or ledger format changed');
+      if (journal.version === 1) {
+        journal = { version: 2, planHash, events: journal.events, legacyEvents: journal.events.length };
+      }
     }
-    const before = replay(plan, journal.events);
+    const before = replay(plan, journal);
     if (!write) {
       check(!args.length, 'Unexpected status arguments');
       return before;
@@ -118,7 +137,7 @@ export function run(planPath, ledgerPath, action = 'status', ...args) {
       const key = action === 'arm' ? before.current?.key ?? randomUUID() : values.shift();
       journal.events.push({ action, id, key, values, at: new Date().toISOString() });
     }
-    const state = replay(plan, journal.events);
+    const { items, ...state } = replay(plan, journal);
     writeFileSync(fd, JSON.stringify(journal) + '\n');
     fsyncSync(fd);
     renameSync(tmp, ledgerPath);
@@ -127,8 +146,7 @@ export function run(planPath, ledgerPath, action = 'status', ...args) {
       const dir = openSync(dirname(ledgerPath), 'r');
       try { fsyncSync(dir); } finally { closeSync(dir); }
     }
-    return { complete: state.complete, confirmed: state.confirmed, observedCredits: state.observedCredits,
-      current: state.current, planHash };
+    return { ...state, planHash };
   } finally {
     if (write) {
       closeSync(fd);
@@ -141,7 +159,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.ar
   try {
     const result = run(...process.argv.slice(2));
     console.log(JSON.stringify(result));
-    if (result.current?.status === 'confirmed' && result.current.debit !== undefined) process.exitCode = 2;
+    const { current } = result;
+    if (current?.debit !== undefined && current.debit !== current.credits) process.exitCode = 2;
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
