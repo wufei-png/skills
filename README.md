@@ -143,7 +143,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`suno-song-review`](./skills/creative/suno-song-review/SKILL.md) prepares or reviews arrangements, lyrics and Suno settings before generation. [Dependencies](#suno-review-dependencies)
 - [`suno-take-review`](./skills/creative/suno-take-review/SKILL.md) compares takes and prepares a focused revision from listening notes. [Dependencies](#suno-review-dependencies)
 - [`suno-create`](./skills/creative/suno-create/SKILL.md) — Submit approved songs through official Suno MCP, track batch limits and receipts, and reconcile interrupted attempts. Verify unsupported settings on the web or hand off.
-- [`suno-studio-download`](./skills/creative/suno-studio-download/SKILL.md) — Download selected songs as Studio WAVs, checking account counters after each song; requires `paperfoot/suno-cli`.
+- [`suno-studio-download`](./skills/creative/suno-studio-download/SKILL.md) — Download selected Studio WAVs with per-song counter checks. Resume named batches and reuse verified files.
 
 ## Paired variants
 

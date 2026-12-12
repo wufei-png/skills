@@ -1,5 +1,6 @@
 import json
 import os
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -218,6 +219,124 @@ class DownloadWorkflowTests(unittest.TestCase):
         self.assertIn("URL", events[-1]["error"])
         self.assertNotIn("secret", result.stdout)
         self.assertEqual(calls, [])
+
+    def test_frozen_batch_pause_resume_and_incremental_selection(self):
+        result, events, _ = self.run_helper(
+            [snapshot(), snapshot()], "--batch", "first", "--max-new", "1", ID1, ID2
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(events[-1]["status"], "paused")
+        self.assertEqual(events[-1]["remaining"], 1)
+        self.assertEqual(len(events[1]["sha256"]), 64)
+        result, events, calls = self.run_helper(
+            [snapshot()] * 3, "--resume", "first", "https://suno.com/song/" + ID1, ID2
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(
+            [e["status"] for e in events],
+            ["verified-existing", "downloading", "downloaded"],
+        )
+        self.assertEqual(
+            [c[1] for c in calls if c[0] == "download" and "--help" not in c], [ID2]
+        )
+        third = "33333333-3333-4333-8333-333333333333"
+        result, events, calls = self.run_helper(
+            [snapshot()] * 3, "--batch", "next", ID2, ID1, third
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(
+            [c[1] for c in calls if c[0] == "download" and "--help" not in c], [third]
+        )
+        self.assertEqual(len(list(self.output.glob("*.wav"))), 3)
+
+    def expect_no_download(self, initial, *args):
+        result, events, calls = self.run_helper([initial], *args)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertFalse(any(c[0] == "download" and "--help" not in c for c in calls))
+        return events[-1]["error"]
+
+    def test_resume_requires_snapshot_selection_counters_and_file_integrity(self):
+        self.expect_no_download(snapshot(), "--resume", "unknown", ID1)
+        self.assertFalse(self.output.exists())
+        _, events, _ = self.run_helper(
+            [snapshot()] * 2, "--batch", "set", "--max-new", "1", ID1, ID2
+        )
+        self.assertIn(
+            "already exists",
+            self.expect_no_download(snapshot(), "--batch", "set", ID1, ID2),
+        )
+        self.assertIn(
+            "Selection",
+            self.expect_no_download(snapshot(), "--resume", "set", ID2, ID1),
+        )
+        self.assertIn(
+            "Counters",
+            self.expect_no_download(snapshot(credits=90), "--resume", "set", ID1, ID2),
+        )
+        saved = Path(events[1]["path"])
+        saved.write_bytes(b"changed")
+        self.assertIn(
+            "changed WAV",
+            self.expect_no_download(snapshot(), "--resume", "set", ID1, ID2),
+        )
+        saved.unlink()
+        self.assertIn(
+            "Missing", self.expect_no_download(snapshot(), "--batch", "later", ID2, ID1)
+        )
+
+    def test_stopped_attempt_cannot_be_retried_even_with_another_batch(self):
+        result, events, _ = self.run_helper(
+            [snapshot(), None], "--batch", "old", ID1, ID2
+        )
+        self.assertEqual(result.returncode, 1)
+        self.assertTrue(Path(events[-1]["path"]).is_file())
+        self.assertIn(
+            "Unresolved",
+            self.expect_no_download(snapshot(), "--resume", "old", ID1, ID2),
+        )
+        self.assertIn(
+            "Unresolved",
+            self.expect_no_download(snapshot(), "--batch", "other", ID2, ID1),
+        )
+
+    def test_unfinished_reservation_blocks_resubmission(self):
+        self.run_helper([snapshot()] * 2, "--batch", "old", "--max-new", "1", ID1, ID2)
+        db = sqlite3.connect(self.output / ".suno-studio.sqlite3")
+        try:
+            with db:
+                db.execute(
+                    "INSERT INTO downloads VALUES (?, 'old','pending','{}')", (ID2,)
+                )
+        finally:
+            db.close()
+        self.assertIn(
+            "Unresolved",
+            self.expect_no_download(snapshot(), "--resume", "old", ID1, ID2),
+        )
+
+    def test_offline_status_checks_file_hashes_and_preserves_snapshot_order(self):
+        result, _, calls = self.run_helper([], "--status", "absent")
+        self.assertEqual((result.returncode, calls), (1, []))
+        self.assertFalse(self.output.exists())
+        _, events, _ = self.run_helper(
+            [snapshot()] * 2, "--batch", "set", "--max-new", "1", ID1, ID2
+        )
+        path = Path(events[1]["path"])
+        for matches in (True, False):
+            if not matches:
+                path.write_bytes(b"changed")
+            result, status, calls = self.run_helper([], "--status", "set")
+            self.assertEqual((result.returncode, calls), (0, []))
+            saved, waiting = status[0]["items"]
+            self.assertEqual((saved["id"], saved["file_matches"]), (ID1, matches))
+            self.assertEqual(waiting, {"id": ID2, "status": "unattempted"})
+
+    def test_all_existing_selection_downloads_nothing(self):
+        self.run_helper([snapshot()] * 2, "--batch", "old", ID1)
+        result, events, calls = self.run_helper([snapshot()], "--resume", "old", ID1)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual([e["status"] for e in events], ["verified-existing"])
+        self.assertEqual([c[0] for c in calls], ["download", "credits"])
 
 
 if __name__ == "__main__":

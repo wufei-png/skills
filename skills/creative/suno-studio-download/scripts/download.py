@@ -5,6 +5,7 @@ import argparse
 import json
 import os
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -12,9 +13,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from uuid import UUID
 
-
-class Stop(Exception):
-    pass
+from batch import Stop, batch_status, open_batch, sha256
 
 
 def song_id(value):
@@ -36,7 +35,7 @@ def song_id(value):
     try:
         return str(UUID(value))
     except (ValueError, AttributeError):
-        raise Stop(f"Invalid song ID: {value}") from None
+        raise Stop("Invalid song ID") from None
 
 
 def cli(*args, timeout=60):
@@ -168,6 +167,57 @@ def emit(value):
     print(json.dumps(value, ensure_ascii=False), flush=True)
 
 
+def download(clip_id, staging, output, before, journal):
+    record = {
+        "id": clip_id,
+        "source": "studio",
+        "format": "wav",
+        "counters_before": before,
+    }
+    try:
+        result = cli(
+            "download",
+            clip_id,
+            "--format",
+            "wav",
+            "--source",
+            "studio",
+            "--output",
+            str(staging),
+            timeout=900,
+        )
+        paths = result.get("downloaded")
+        if not isinstance(paths, list) or len(paths) != 1 or result.get("failed") != []:
+            raise Stop("CLI did not confirm exactly one downloaded file")
+        source = Path(paths[0]).resolve(strict=True)
+        if source.parent != staging.resolve():
+            raise Stop("CLI returned a file outside the staging directory")
+        record["validation"] = validate_wav(source)
+        if journal:
+            record["sha256"] = sha256(source)
+        record["path"] = str(publish(source, output))
+    except (Stop, OSError, TypeError, ValueError) as error:
+        record["error"] = str(error)
+    try:
+        after = account()
+        record["counters_after"] = after
+        if after != before:
+            record["counter_change"] = True
+            record.setdefault(
+                "error", "Account counters changed; cause is not established"
+            )
+    except Stop as error:
+        record["error"] = (
+            f"{record.get('error', '')} Post-download counter check failed: {error}".strip()
+        )
+    if "path" in record or not any(staging.iterdir()):
+        shutil.rmtree(staging)
+    else:
+        record["staging_directory"] = str(staging)
+    record["status"] = "stopped" if "error" in record else "downloaded"
+    return record
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("songs", nargs="*", help="selected Suno song URLs or UUIDs")
@@ -179,12 +229,46 @@ def main():
         action="store_true",
         help="check Studio access and counters without downloading",
     )
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--batch",
+        metavar="NAME",
+        help="freeze a new named selection in the output directory",
+    )
+    mode.add_argument(
+        "--resume",
+        metavar="NAME",
+        help="resume an existing selection with the same ordered IDs",
+    )
+    mode.add_argument(
+        "--status",
+        metavar="NAME",
+        help="inspect a saved selection and file hashes offline",
+    )
+    parser.add_argument(
+        "--max-new",
+        type=int,
+        help="pause after this many new downloads in this invocation",
+    )
     args = parser.parse_args()
+    name = args.batch if args.batch is not None else args.resume
+    if name is not None and (not name.strip() or args.check):
+        parser.error("supply a nonempty batch name with a song selection")
+    if args.max_new is not None and (args.max_new < 1 or name is None):
+        parser.error("--max-new requires a batch and a positive limit")
     if args.check and args.songs:
         parser.error("--check does not accept song IDs")
-    if not args.check and not args.songs:
+    if args.status is not None and (
+        not args.status.strip() or args.songs or args.check
+    ):
+        parser.error("--status takes a batch name and no song IDs or --check")
+    if not args.check and args.status is None and not args.songs:
         parser.error("provide at least one explicitly selected song ID or URL")
     try:
+        output = Path(args.output).expanduser().resolve()
+        if args.status is not None:
+            emit(batch_status(output, args.status))
+            return 0
         ids = [song_id(value) for value in args.songs]
         if len(set(ids)) != len(ids):
             raise Stop("The requested song list contains duplicate IDs")
@@ -200,74 +284,47 @@ def main():
                 }
             )
             return 0
-        output = Path(args.output).expanduser().resolve()
+        if args.resume and not output.is_dir():
+            raise Stop("Missing output directory for resume")
         output.mkdir(parents=True, exist_ok=True)
-        for index, clip_id in enumerate(ids):
-            if index:
-                next_before = account()
-                if next_before != before:
+        with open_batch(output, name, args.resume is not None) as journal:
+            reused = []
+            if journal:
+                ids, reused = journal.prepare(ids, before, args.resume is not None)
+                for previous in reused:
+                    emit(previous)
+            for index, clip_id in enumerate(ids):
+                if args.max_new is not None and index >= args.max_new:
+                    emit(
+                        {
+                            "status": "paused",
+                            "batch": name,
+                            "remaining": len(ids) - index,
+                        }
+                    )
+                    return 0
+                if (index or reused) and account() != before:
                     raise Stop(
                         "Counters changed between downloads; no further song was attempted"
                     )
-                before = next_before
-            emit({"status": "downloading", "id": clip_id, "counters_before": before})
-            staging = Path(tempfile.mkdtemp(prefix=".suno-studio-", dir=output))
-            record = {
-                "id": clip_id,
-                "source": "studio",
-                "format": "wav",
-                "counters_before": before,
-            }
-            try:
-                result = cli(
-                    "download",
-                    clip_id,
-                    "--format",
-                    "wav",
-                    "--source",
-                    "studio",
-                    "--output",
-                    str(staging),
-                    timeout=900,
+                staging = Path(tempfile.mkdtemp(prefix=".suno-studio-", dir=output))
+                if journal:
+                    try:
+                        journal.reserve(clip_id, staging, before)
+                    except (Stop, sqlite3.Error):
+                        staging.rmdir()
+                        raise
+                emit(
+                    {"status": "downloading", "id": clip_id, "counters_before": before}
                 )
-                paths = result.get("downloaded")
-                if (
-                    not isinstance(paths, list)
-                    or len(paths) != 1
-                    or result.get("failed") != []
-                ):
-                    raise Stop("CLI did not confirm exactly one downloaded file")
-                source = Path(paths[0]).resolve(strict=True)
-                if source.parent != staging.resolve():
-                    raise Stop("CLI returned a file outside the staging directory")
-                record["validation"] = validate_wav(source)
-                record["path"] = str(publish(source, output))
-            except (Stop, OSError, TypeError) as error:
-                record["error"] = str(error)
-            try:
-                after = account()
-                record["counters_after"] = after
-                if after != before:
-                    record["counter_change"] = True
-                    record.setdefault(
-                        "error", "Account counters changed; cause is not established"
-                    )
-            except Stop as error:
-                record["error"] = (
-                    f"{record.get('error', '')} Post-download counter check failed: {error}".strip()
-                )
-                after = None
-            if "path" in record or not any(staging.iterdir()):
-                shutil.rmtree(staging)
-            else:
-                record["staging_directory"] = str(staging)
-            record["status"] = "stopped" if "error" in record else "downloaded"
-            emit(record)
-            if "error" in record:
-                return 1
-            before = after
+                record = download(clip_id, staging, output, before, journal)
+                if journal:
+                    journal.finish(record)
+                emit(record)
+                if "error" in record:
+                    return 1
         return 0
-    except (Stop, OSError) as error:
+    except (Stop, OSError, sqlite3.Error, ValueError, KeyError, TypeError) as error:
         emit({"status": "stopped", "error": str(error)})
         return 1
 

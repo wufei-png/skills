@@ -22,6 +22,8 @@ Download explicitly selected song IDs or `https://suno.com/song/<id>` links as w
    python3 "$SUNO_SKILL_DIR/scripts/download.py" 'SONG_ID_OR_URL'
    ```
 
+4. For multiple sessions or incremental selections, use [named batches](references/batches.md). Keep the same output directory and ordered IDs on resume. A bare invocation keeps the original one-off behavior.
+
 The helper uses `--source studio --format wav`, processes songs serially, checks counters before and after each completed attempt, and preserves existing files. It stops on a failed download, unreadable counters, or any observed counter change. Do not switch to a Library or automatic route, or retry an uncertain attempt. If interrupted, inspect any staging directory and re-read counters before proceeding.
 
 Counter updates can be delayed or reflect concurrent activity; unchanged counters do not guarantee that a download is free. Report each song's saved path, observed counters, validation, and any uncertainty. Do not claim listening or audio quality verification without listening.
