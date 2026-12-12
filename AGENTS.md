@@ -22,6 +22,7 @@ python3 -m unittest discover -s tests/codex-chat-dispatch -p 'test_*.py' -v
 python3 -m unittest discover -s tests/opencode-session-toolkit -p 'test_*.py' -v
 python3 -m unittest discover -s tests/suno-music-explorer -p 'test_*.py' -v
 python3 -m unittest discover -s tests/suno-song-review -p 'test_*.py' -v
+python3 -m unittest discover -s tests/suno-preference-analysis -p 'test_*.py' -v
 python3 -m unittest discover -s tests/suno-studio-download -p 'test_*.py' -v
 node --test tests/suno-create/*.test.mjs
 python3 -m pip install --disable-pip-version-check ruff==0.16.5

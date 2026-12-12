@@ -1,0 +1,7 @@
+interface:
+  display_name: "Suno 偏好分析"
+  short_description: "Compare Suno feedback and clip-linked settings"
+  default_prompt: "用 $suno-preference-analysis 分析我的本地点赞、试听反馈和生成记录，说明证据覆盖范围，给出下一轮值得尝试的方向。"
+
+policy:
+  allow_implicit_invocation: false

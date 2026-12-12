@@ -139,6 +139,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`reference-image-prompt`](./skills/creative/reference-image-prompt/SKILL.md) — 根据参考图片编写提示词，并可按需使用生成或已有的图片验证和迭代。需要详细视觉质检时可单独使用 `image-quality-control`。
 - [`image-quality-control`](./skills/creative/image-quality-control/SKILL.md) — 检查生成或编辑后的位图作品，处理干扰细节和视觉漂移，同时保留预期风格。可独立于 `reference-image-prompt` 使用。
 - [`game-experience-review`](./skills/creative/game-experience-review/SKILL.md) — 默认使用三名全新、只读评审者，进行体验评审、试玩规划或版本比较。允许读代码分析玩家当时可见的选择，提出可复测的改进；盲测仅在明确要求时启用。需要支持全新上下文的子 Agent 机制。
+- [`suno-preference-analysis`](./skills/creative/suno-preference-analysis/SKILL.md) — 按 Clip ID 对照本地点赞、试听反馈和提交参数，区分已知偏好与待验证的创作方向。
 - [`suno-music-explorer`](./skills/creative/suno-music-explorer/SKILL.md) — 通过有上限的假设、实际试听及用户最终选择，探索空白或带边界的 Suno 音乐方向；需要 `suno-create`。
 - [`suno-song-review`](./skills/creative/suno-song-review/SKILL.md) 在生成前起草或复核编曲、歌词和 Suno 配置。[外部依赖](#suno-复核依赖)
 - [`suno-take-review`](./skills/creative/suno-take-review/SKILL.md) 按试听反馈比较候选，保留好表演，确定下一轮要改的地方。[外部依赖](#suno-复核依赖)

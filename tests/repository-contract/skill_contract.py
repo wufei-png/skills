@@ -52,6 +52,7 @@ EXPECTED_SKILLS = {
     "skill-manual-only",
     "suno-create",
     "suno-music-explorer",
+    "suno-preference-analysis",
     "suno-song-review",
     "suno-studio-download",
     "suno-take-review",
