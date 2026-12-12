@@ -1,16 +1,16 @@
 ---
 name: suno-music-explorer
-description: Explore Suno music from a blank canvas or bounded brief through budget-capped hypotheses, real listening, and human final selection. Use for iterative exploration, not one-off Creates or work beginning from an existing clip or upload.
+description: Explore musical directions from a blank or bounded brief through authorized Suno trials, listening and human selection. Requires suno-create.
 disable-model-invocation: true
 ---
 
 # Suno Music Explorer
 
-Find the strongest supported musical direction within a bounded Suno budget. Audio is the evidence; prompt elegance and generation count are not. Use `$suno-create` for every submission and install both skills.
+Use `$suno-create` for every submission and install both skills. Judge the music by listening.
 
 ## Scope
 
-Start from either a blank canvas or a brief containing a few hard boundaries. Treat everything else as explorable preference. In blank-canvas mode, invent the search space instead of asking for genre, BPM, instruments, mood, lyrics, or references.
+Keep the brief's hard constraints and explore the remaining choices. For a blank brief, propose directions without first asking for genre, BPM, instruments, mood, lyrics or references.
 
 Do not use this skill for a one-off Create, form filling, or exploration that begins from an existing clip, uploaded audio, Cover, or Extend.
 
@@ -18,11 +18,10 @@ Do not use this skill for a one-off Create, form filling, or exploration that be
 
 Before any Create:
 
-1. Separate non-negotiable constraints from soft preferences.
-2. Obtain a maximum Create count or an explicit unlimited-Create grant and, if the user provides one, a credit cap. A vague request such as “go explore” is not an unlimited spending grant. An unlimited Create count does not remove an existing credit cap or the listening and stopping rules.
-3. Treat each cap as a ceiling, never a quota. Stop early when the evidence or a safety condition calls for it.
-4. If the limit is one Create, route to `$suno-create`. Two Creates permit only simplified exploration. Three is the minimum for a targeted variant.
-5. Resolve the persistent ledger as described in [references/ledger.md](references/ledger.md). Confirm before creating a new `.suno-explorer/` directory.
+1. Obtain a maximum Create count or an explicit unlimited-Create grant and, if the user provides one, a credit cap. A vague request such as “go explore” is not an unlimited spending grant. An unlimited Create count does not remove an existing credit cap or the listening and stopping rules.
+2. Treat each cap as a ceiling, never a quota. Stop early when the evidence or a safety condition calls for it.
+3. If the limit is one Create, route to `$suno-create`. Two Creates permit only simplified exploration. Three is the minimum for a targeted variant.
+4. Resolve the persistent ledger as described in [references/ledger.md](references/ledger.md). Confirm before creating a new `.suno-explorer/` directory.
 
 The grant authorizes sequential submissions within its remaining limits. It does not authorize retries after ambiguous outcomes, spending beyond a changed provider price, or unrelated account actions.
 
@@ -50,11 +49,9 @@ After three total Creates, the strongest candidate is only a `provisional leader
 
 Stop when the cap is reached, two purposeful mutation rounds fail to improve the leader, the remaining defects are not worth another Create, or the user stops. A user who actually listened and explicitly chose a result creates a `human-selected final`. Otherwise report only `best-so-far`.
 
-The agent may recommend a final based on listening evidence, but it cannot replace the user's final auditory judgment.
-
 ## Submission and recovery
 
-Give `$suno-create` the current package, remaining grant, ledger path, and hypothesis. Submit one Create at a time. After each attempt, record the submission state before deciding what happens next.
+Give `$suno-create` the package, remaining grant, ledger path and hypothesis for one Create at a time. Record each attempt and reconcile its receipts and spend before advancing. Use the same ledger when it supports the required recovery records.
 
 An ambiguous submission pauses exploration. Reconcile the Suno library and ledger; never switch transport and resubmit the same package unless non-submission is confirmed and the grant still covers it.
 

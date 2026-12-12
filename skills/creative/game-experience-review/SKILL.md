@@ -1,6 +1,6 @@
 ---
 name: game-experience-review
-description: Review game experience through independent, code-informed player and critic perspectives, plan focused playtests, or compare builds with testable improvements.
+description: Review player experience, plan a playtest or compare builds using independent, code-informed perspectives and existing project evidence.
 disable-model-invocation: true
 ---
 
@@ -22,7 +22,7 @@ Resolve the target, audience, intended experience, and question from the request
 
 ## Inspect relevant evidence
 
-Every lens may read relevant code, content, tests, and documentation. Use material entry points and a task scope, not a fixed file whitelist; follow related implementation and evidence as needed. Trace player-visible information, available actions, rules, feedback, and consequences. Distinguish what the reviewer learns from source from what a player can know at that moment. Reading code supports informed analysis, not a claim of an unspoiled first encounter.
+Unless a blind exercise is requested, each reviewer may follow relevant code, content, tests and docs from the supplied entry points within scope. Trace what the player sees, can do and learns from feedback and consequences. Distinguish rules inferred from source from what the player could know at that moment.
 
 Reuse authorized project capture/replay tools and their dependency, window, save-isolation, and output rules. Missing support limits claims; it does not authorize building adapters or installing dependencies. Inspect actual material, not just passing assertions. State whether a claim comes from source, rendered frames, recorded motion, interaction, audio, or human sessions, and limit it accordingly. Code and static images cannot establish control feel; scripted success cannot establish natural discovery; agent behavior is not human response.
 
@@ -41,11 +41,11 @@ Use three complementary, read-only reviewers by default; honor a requested count
 
 Read `references/reviewer-packet.md`, fill its fields, and put the complete brief in each dispatch prompt; do not rely on skill inheritance. Start fresh contexts (`fork_turns: "none"` where supported), without parent history, proposed findings, or other reviewer reports. Role names alone do not establish independence. If isolation or a reviewer is unavailable, disclose incomplete independent coverage.
 
-Only for a requested blind exercise, restrict access and record expectations before revealing code, solutions, or later outcomes. If this cannot be maintained, label the result retrospective analysis. Normal player-perspective review remains code-informed.
+For a requested blind exercise, restrict access and record expectations before revealing code, solutions or later outcomes. If the reviewer already knows them, label the analysis retrospective.
 
 ## Synthesize
 
-Verify cited observations and investigate causes rather than automatically adopting a player's proposed fix. Merge common causes; preserve disagreement and effective choices. Separate observations from interpretations, risks, preferences, and hypotheses. Prioritize experience impact and evidence confidence separately; several agents are not several player samples. Do not resolve taste by voting or treat deliberate uncertainty as a defect. No supported issue is a valid result.
+Verify observations and their causes before accepting a proposed fix. Merge shared causes, preserving disagreements and effective choices. Separate evidence from interpretations, preferences and hypotheses. Rank impact and confidence separately. Reviewers do not count as player samples or votes on taste. Deliberate uncertainty can work well. Report no issues when the evidence supports none.
 
 Return a concise result in the user's language, with scope, versions, perspectives, evidence, and limits:
 

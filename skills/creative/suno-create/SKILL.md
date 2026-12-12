@@ -1,6 +1,6 @@
 ---
 name: suno-create
-description: Submit approved Suno songs or resume a bounded serial batch through official Suno MCP. Use suno-music-explorer for iterative discovery.
+description: Submit approved Suno songs or resume a serial batch with receipt and spend checks. Prefer official Suno MCP.
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: suno-song-review
-description: Prepare or review a Suno song's arrangement, lyrics and generation settings before rendering.
+description: Draft or review a Suno song's arrangement, lyrics and generation settings before creating audio.
 disable-model-invocation: true
 ---
 

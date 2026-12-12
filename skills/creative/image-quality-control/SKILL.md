@@ -1,16 +1,16 @@
 ---
 name: image-quality-control
-description: Review and refine AI-generated or edited raster artwork, controlling distracting detail while preserving the intended style and important features.
+description: Inspect raster artwork for distracting detail and style drift. Apply targeted corrections only when requested.
 disable-model-invocation: true
 ---
 
 # Image Quality Control
 
-Review generated or edited raster artwork against the user's visual intent. For requested generation or edits, use the host's imagegen skill or tool and the target project's guidance. Reviewing an existing image does not authorize generation or editing. If requested generation or visual inspection is unavailable, say so without claiming results.
+Review alone does not authorize generation or edits. For requested changes, use the host's imagegen skill or tool and the project's guidance. Say when generation or inspection is unavailable.
 
 ## Establish the visual intent
 
-1. Read relevant available style guidance, selected references, prompts, and feedback. Use the reference the user selected; do not silently substitute a cleaner but aesthetically different revision.
+1. Check the style guidance, prompts and feedback. Use the exact references the user selected, even if another version looks cleaner.
 2. Separate medium and style from subject and scene. Identify focal features, quiet areas, meaningful highlights, and intentional grain or broken paint.
 3. Label every input as a style reference, edit target, or supporting input.
 
@@ -20,7 +20,7 @@ Review generated or edited raster artwork against the user's visual intent. For 
 - Describe the desired surface and highlight organization positively before adding concise avoidance instructions. Use broad tonal masses where the style calls for them; keep expressive detail where it serves the image.
 - Apply constraints to the relevant material or region. Do not attach the same scratch, grain, sparkle, or paper-gap treatment to every surface.
 - Treat stroke width, mark count, and fine texture as separate choices when adjusting brushwork. Use the [brush-width template](references/material-prompts.md#brush-width-adjustment) for width changes.
-- Preserve requested stylistic texture, stars, catchlights, foam, or other intentional bright marks. Visual cleanliness must serve the artwork rather than determine its style.
+- Preserve intentional texture and highlights such as stars, catchlights and foam.
 - For a new scene in a selected style, start from its selected reference rather than chaining unrelated previous variations. For an explicit local correction, attach that exact version as the edit target.
 
 ## Review and correct

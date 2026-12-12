@@ -1,6 +1,6 @@
 ---
 name: suno-studio-download
-description: Download selected Suno songs as Studio WAVs with per-song account counter checks. Use only when explicitly invoked.
+description: On explicit request, download selected whole songs as Suno Studio WAVs and stop if account counters change.
 disable-model-invocation: true
 ---
 
