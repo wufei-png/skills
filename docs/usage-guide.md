@@ -4,18 +4,38 @@
 
 [安装和完整目录](../README_CN.md) · [可复制的任务提示词](./prompts/README.md)
 
-## 先说清本次做到哪一步
+[默认行为](#默认会改文件或提交吗) · [组合与替代](#哪些组合可以省掉) · [评审次数](#3-选择一次审查或多轮审查) · [跨会话](#跨会话和多机协作) · [创作](#图片游戏与音乐)
 
-用 `$名称` 显式选择 Skill，给出目标、范围和完成条件。尤其要区分“只看意见”“允许改文件”“本地提交”和“对外发布”。已给出的授权可以直接沿用。
+## 默认会改文件或提交吗
 
-| 手头的任务 | 选哪个 | 默认做到哪里 |
+用 `$名称` 显式选择入口，说明范围、验收条件和最后一步。下表按常规调用列出可执行的动作。已经给出的授权可以直接沿用。
+
+| 手头的任务 | 入口 | 文件改动 | 本地提交 |
+| --- | --- | --- | --- |
+| 找出本次改动的缺陷，只要意见 | [只读评审模板](./prompts/review-changes.md) 或宿主的 `review-agent` | 无 | 无 |
+| 复核已收到的意见 | `review-feedback` | 默认给建议，已授权时修复采纳项 | 需另有授权 |
+| 检查测试 | `review-tests` | 默认修复测试和辅助文件，生产代码保持原样 | 无 |
+| 简化刚写的代码 | `code-simplifier` | 默认就地精简，保留可观察行为 | 需另有授权 |
+| 审查后修复 | `delegated-change-review`、`review-loop` 及其共识变体 | 评审者只读，主 Agent 负责修复和复验 | 默认无 |
+| 研判已有改动 | `worktree-triage` | 默认先给去留建议 | 明确要求后才分批提交 |
+| 分阶段实施 | `implement-in-stages` 或 `review-gated-implementation` | 实施已授权的变更 | 每阶段验证后提交，选用前确认允许本地提交 |
+| 准备 PR | `create-github-pr` | 从已有提交起草标题、正文和验证说明 | 默认不改提交历史 |
+
+推送、发布 Draft 或正式 PR、发送回复、解决讨论是不同动作。只允许本地处理时，在提示词里写清“只交付本地差异”或“允许本地提交，停在推送前”。
+
+## 哪些组合可以省掉
+
+| 已选择 | 通常可以省掉 | 判断依据 |
 | --- | --- | --- |
-| 收到几条评审意见 | `review-feedback` | 逐条裁决，给修复或回复建议。获准再改 |
-| 想找出本次改动的缺陷，只要报告 | [只读评审模板](./prompts/review-changes.md) | 报告证据，不改文件 |
-| 想要一次独立审查并修复 | `delegated-change-review` | 评审者只读，主 Agent 核实、修复采纳项并复验 |
-| 刚写的代码太绕 | `code-simplifier` | 就地简化并验证，保留外部行为 |
-| 测试可能没保护住真实行为 | `review-tests` | 默认修复确认的测试问题，不改生产代码。只要建议需写“只读” |
-| 需要准备 PR | `create-github-pr` | 先在本地准备。发布 Draft 也需要明确要求 |
+| `delegated-change-review` | 单独再跑 `review-agent` 或 `tidy` | 明确需要另一份独立意见时，说明要验证的不同问题 |
+| `review-loop` | 每轮再调用 `delegated-change-review` | 只有需要处理争议时才换成 `consensus-review-loop` |
+| `consensus-change-review`、`consensus-review-loop`、`consensus-gated-grilling` | 再跑对应的 `delegated-change-review`、`review-loop`、`review-gated-grilling` | 共识版已含基础流程，遇到实质分歧才交换证据 |
+| `review-gated-implementation` | 手动追加每阶段审查或结尾再跑一轮 `review-loop` | 需安装配套的 `delegated-change-review`，由流程调用。另有专项验收时再补 |
+| `review-feedback` | 收到一条评论就重审整个分支 | 想发现评论之外的问题时另选完整审查 |
+| `code-simplifier` | 为同一份改动再跑 `antfu-simplify` | 要收窄 PR 时直接说明，入口会读取移除验证方法 |
+| `suno-music-explorer` | 再用 `suno-create` 提交相同歌曲 | 需安装配套的 `suno-create`。回执不明确时先核对记录 |
+
+**举例。** 想要一次独立审查，写“用 $delegated-change-review 检查本次改动并复验采纳项”即可。若明确要两份独立意见，可分别指定“检查并发下的行为”和“检查测试能否检出原问题”。写清人数、各自范围和谁负责修复。
 
 ## 从开源调研到 PR 跟进
 
@@ -29,20 +49,36 @@
 
 小修复可以直接走正常入口，记录同一输入在基线和候选上的结果，加一个不应改变的对照。比如修复“清空队列后新输入消失”，既要检查清空操作尚未完成时的新输入，也要确认另一个会话不受影响。
 
-- 日常可读性问题用 `code-simplifier`。明确提出“收窄 PR”时，才逐项尝试移除新参数、包装层或依赖，并验证保留理由。没有覆盖失败路径的绿灯不足以证明兜底可以删。
+- 日常可读性问题用 `code-simplifier`。需要收窄 PR 或验证改动的必要性时，再逐项尝试移除新参数、包装层或依赖。测试没有覆盖失败路径时，即使都通过，也不足以证明兜底可以删。
 - 综合检查可单独选用外部 `tidy`，说清只报告还是允许修正。系统清理死代码、重复逻辑或掩盖错误的兜底时，可另选外部 `ai-slop-cleaner`。同一个目标选其中一套即可。
-- 检查测试时给出范围。修复断言后暴露生产缺陷，`review-tests` 会保留能复现问题的测试并报告。即使审查全套，也只在已核实的行为内合并重复。明确要求精简全套且受影响测试通过后，才使用可用的外部 `prune-tests`。
+- 用 `review-tests` 时，审查范围、是否允许改文件、是否精简全套可以分别指定。修复断言后如果暴露生产缺陷，保留有效的失败测试并报告。
+
+| 直接可用的测试指令 | 执行结果 |
+| --- | --- |
+| 用 `$review-tests` 只读审核 tests/，只给意见。 | 不修改，不精简 |
+| 用 `$review-tests` 逐条审核全套测试（exhaustive）。 | 修复确认的问题、补回归、合并已证实重复的用例。不会自动调用 `prune-tests` |
+| 用 `$review-tests` 修复测试，然后精简整个测试套件。 | 受影响的测试通过后，才调用可用的外部 `prune-tests`。不可用时说明缺口，限于已证实的重复 |
 
 [实施与简化模板](./prompts/implement-and-verify.md) · [只读评审与反馈复核](./prompts/review-changes.md)
 
 ### 3. 选择一次审查或多轮审查
 
-| 需要 | 常规入口 | 需要评审者就争议交换证据时改用 |
-| --- | --- | --- |
-| 一次独立审查并修复 | `delegated-change-review` | `consensus-change-review` |
-| 修复重要问题后再复审 | `review-loop` | `consensus-review-loop` |
+下表按流程正常完成、未豁免审查计算。复用同一评审者核对证据不另计。只需一次反馈时选单轮审查，重要修复需要再由独立评审者复审时选循环。预算有限时，先缩小审查范围。
 
-这四个流程要求可用的全新只读评审者和 `review-agent`。可用时，`tidy` 和 `karpathy-guidelines` 只提供检查角度。正式发现按 P0–P3 分级。待证实项只列风险，不触发修复或下一轮。循环默认最多三轮，只有采纳了 P0–P2 问题且还有轮次才继续。没有拿到审查结论时应报告未完成。
+| 入口 | 默认新建的评审任务 | 影响成本的条件 |
+| --- | --- | --- |
+| `grilling`、`implement-in-stages`、`review-tests` | 0 | 无自动委托。全量测试和变异检查仍可能很耗时 |
+| `review-gated-grilling`、`consensus-gated-grilling` | 每批问题 1 名，可指定人数 | 共识版有未决分歧时可加仲裁者 |
+| `delegated-change-review`、`consensus-change-review` | 每次 1 名 | 共识版可就未决分歧另请仲裁者 |
+| `review-loop`、`consensus-review-loop` | 每轮 1 名，默认最多 3 轮 | 采纳 P0–P2 且还有轮次才续轮。共识版的仲裁者另计 |
+| `review-gated-implementation` | N 个阶段共 N + 1 次 | 每阶段 1 次，最后再看整体。8 个阶段通常有 9 次审查 |
+| `game-experience-review` | 默认 3 名，按需调整 | 分别从玩家、评论者和相关专业视角判断 |
+
+四个委托代码审查流程都由只读评审者按 `review-agent` 的 P0–P3 标准报告，`tidy` 和 `karpathy-guidelines` 可用时只补充检查角度。待证实项只列风险，不触发修复或续轮。拿不到审查结论要报告未完成。
+
+**怎样判断是否重复？** 主 Agent 读取配套 Skill 不会直接增加一层。主 Agent 分派两个独立视角是同级评审。子 Agent 再请评审者才是嵌套。明确安排的分工可以保留，重点看同一范围、同一目的是否被无意重复执行。
+
+[提交前检查模板](./prompts/review-changes.md#提交前检查测试与代码) · [分阶段实施模板](./prompts/implement-and-verify.md#复杂功能分阶段实施)
 
 ### 4. 创建 PR，或者跟进已有 PR
 
@@ -51,6 +87,8 @@
 > 用 $review-feedback 复核这条评论。区分评论当时是否成立、当前是否仍有问题、是否由这次改动引入。可以在本地修复采纳项并复验。英文回复只给草稿，不推送、不发评论、不标记讨论已解决。
 
 直接贴入评论或报告时使用本地材料。给出链接时，指定一条评论就查其上下文，指定整条 PR 就核对行内讨论、评审正文和普通评论。若同意问题但不同意修法，分别说明理由。
+
+[独立 PR 贡献模板](./prompts/implement-and-verify.md#独立开源贡献) · [按评审意见修复模板](./prompts/review-changes.md#复核已有意见)
 
 **批量盘点**可以直接使用下面的提示词，只对需要深入核实的 PR 再选 `review-feedback`。
 
@@ -64,7 +102,7 @@
 ## 从决策到本地交付
 
 - **解释与决策。** 缺背景用 `wait-what`。方案有真实取舍用 `grilling`。希望每轮问题先被独立检查时改用 `review-gated-grilling`，还需处理评审分歧时选 `consensus-gated-grilling`。确认设计和实施授权后才动手。
-- **分阶段实现。** 允许逐阶段本地提交时用 `implement-in-stages`。需要每阶段审查及最后的整体审查时用 `review-gated-implementation`，一并安装 `delegated-change-review`。已有这些审查时，不额外安排一轮相同的检查。
+- **日常实现。** 目标和边界清楚时直接用[日常开发模板](./prompts/implement-and-verify.md#日常功能实现)。要分阶段提交时，再按是否需要独立审查选择对应流程。
 - **已有改动。** 来源不清用 `worktree-triage`，默认先判断意图和去留。改动范围明确时直接使用[分批提交模板](./prompts/commit-changes.md)。本地提交与推送分别授权。
 - **文档和交付。** `docmate` 从已配置仓库回答文档问题并按配置处理缺口。`docs-context-curator` 整理阅读入口与历史。只审查或修改注释用 `improve-code-comments`。交付前用 `sanitize-artifacts` 清除制作残留，同时保留读者需要的限制、署名和披露。
 
