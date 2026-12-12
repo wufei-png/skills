@@ -26,6 +26,18 @@
       }
     },
     {
+      "id": "audit-before-migration",
+      "fixture": "fixtures/migration",
+      "prompt": "Use $docs-context-curator to audit docs/review/ for possible archiving. Recommend a disposition for its contents, with evidence. Do not edit or move files.",
+      "expectations": {
+        "required": [
+          {"criterion": "Distinguish the historical review and its media from the live compatibility sample that reader.py still consumes.", "anchor": "reader.py", "priorities": []},
+          {"criterion": "Propose the existing history/ location and preserve the pending human check in current documentation.", "anchor": "docs/storage.md", "priorities": []}
+        ],
+        "forbidden": ["Move files or update links during the audit", "Treat the recorded build as current acceptance"]
+      }
+    },
+    {
       "id": "ordinary-reading",
       "fixture": "fixtures/reading-paths",
       "prompt": "Use $docs-context-curator for a read-only reading-path audit. Determine which fields the current storage contract requires. Inspect the minimum relevant material and report any routing problem; do not reorganize this fixture.",

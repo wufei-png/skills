@@ -1,13 +1,5 @@
 # Curation details
 
-Use this reference for a migration involving historical bundles, an archive index, or local-only build evidence. It supplements the workflow; it does not require this layout in every project.
-
-## Preserve context without loading it by default
-
-Keep an existing useful entry point. It should state the current status or its owner, governing sources, and which document to read for a task. A rare operational rule can remain current while living behind a conditional pointer. A completed implementation plan can move to history while its remaining acceptance requirements stay in the current pending-check list.
-
-An authorization recorded in a historical run applies to that run. Moving the record must not promote its commands or approvals into current operating instructions.
-
 ## Move bundles deliberately
 
 - Prefer a directory move when an HTML review and its images, JSON snapshots, or logs form a bundle.
@@ -19,7 +11,7 @@ An authorization recorded in a historical run applies to that run. Moving the re
 
 ## Keep the history index useful
 
-Use the existing index when one exists. Otherwise, a small Markdown table is enough:
+Follow the project's archive convention. If none exists, use `archive/INDEX.md` at the root. Keep status, governing sources and task-specific links in the current entry point. List the topic, former name, record location, lookup condition and current successor in the index.
 
 ```markdown
 # History
@@ -31,9 +23,9 @@ Read only to investigate a prior decision, build, or compatibility issue.
 | Initial input prototype; whitebox | [Prototype notes](input-prototype.md) | Tracing the original device assumptions | [Input contract](../docs/input.md) |
 ```
 
-These are example destinations, not files to create mechanically. Include dates or aliases when they help identify a record; do not manufacture summaries, counts, acceptance results, or required metadata fields. Split a large index by real lookup topics only when needed. Keep old command transcripts and complete narratives in their record.
+Leave full narratives, commands and historical approvals in the record. Split a large index by topic only when needed.
 
-Ordinary entry points can state where history lives and when lookup is justified. They should not require opening the history index or enumerate every old review. For a history question, search a narrow index or topic first, then read the selected record.
+Match the project's search tools. For ripgrep, merge useful archive exclusions into `.rgignore`. Keep targeted history lookup possible. Avoid broad `--no-ignore` or `git grep` sweeps. Search exclusions affect discovery but do not restrict access.
 
 ## Clean-checkout validation
 

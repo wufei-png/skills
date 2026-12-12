@@ -2,6 +2,8 @@
 
 Use Python 3.11+ and the standard library. Resolve `<skill-directory>` from the loaded skill location; paths below are placeholders. Existing project tooling takes precedence when it covers the task.
 
+Use `--help` for options and page through results only as needed. For unsupported formats use project tooling or a temporary local check. Keep project-specific adaptations out of the installed skill.
+
 ```bash
 python3 <skill-directory>/scripts/doc_checks.py --help
 python3 <skill-directory>/scripts/doc_checks.py inventory --root <project-root> --path docs --exclude docs/archive
