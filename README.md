@@ -24,7 +24,7 @@ For Codex scheduling, see the [install and upgrade guide](./skills/productivity/
 
 ## Prompt templates
 
-Copy a Chinese prompt for engineering, games, or music from the [bilingual index](./docs/prompts/README.md).
+Copy a Chinese prompt for engineering, image commissions, games or music from the [bilingual index](./docs/prompts/README.md).
 
 ## Choose a workflow
 
