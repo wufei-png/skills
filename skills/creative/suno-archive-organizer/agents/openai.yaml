@@ -1,0 +1,7 @@
+interface:
+  display_name: "Suno 作品归档"
+  short_description: "Organize and verify private Suno music archives"
+  default_prompt: "用 $suno-archive-organizer 盘点指定的本地曲目、音频和封面，按专辑与版本归组，先汇报归档计划和缺失项。"
+
+policy:
+  allow_implicit_invocation: false

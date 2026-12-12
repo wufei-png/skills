@@ -50,6 +50,7 @@ EXPECTED_SKILLS = {
     "review-tests",
     "sanitize-artifacts",
     "skill-manual-only",
+    "suno-archive-organizer",
     "suno-create",
     "suno-music-explorer",
     "suno-preference-analysis",

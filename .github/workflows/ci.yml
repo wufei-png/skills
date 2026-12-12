@@ -53,6 +53,8 @@ jobs:
         run: python3 -m unittest discover -s tests/suno-song-review -p 'test_*.py' -v
       - name: Test Suno preference evidence
         run: python3 -m unittest discover -s tests/suno-preference-analysis -p 'test_*.py' -v
+      - name: Test Suno archive integrity
+        run: python3 -m unittest discover -s tests/suno-archive-organizer -p 'test_*.py' -v
       - name: Test Suno Studio downloads
         run: python3 -m unittest discover -s tests/suno-studio-download -p 'test_*.py' -v
       - name: Install Ruff

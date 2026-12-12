@@ -145,6 +145,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`suno-take-review`](./skills/creative/suno-take-review/SKILL.md) 按试听反馈比较候选，保留好表演，确定下一轮要改的地方。[外部依赖](#suno-复核依赖)
 - [`suno-create`](./skills/creative/suno-create/SKILL.md) — 优先通过官方 Suno MCP 提交已授权的歌曲，控制批次预算、记录回执并核对中断的提交。缺少必要参数时转到网页核验或交给用户操作。
 - [`suno-studio-download`](./skills/creative/suno-studio-download/SKILL.md) — 逐首下载选定的 Studio WAV 并核对账户计数，支持按批次续跑和复用已校验文件。
+- [`suno-archive-organizer`](./skills/creative/suno-archive-organizer/SKILL.md) — 按专辑和作品归组本地音频、封面、歌词和元数据，保留不同版本，去重并校验文件。
 
 ## 配对变体
 
