@@ -46,6 +46,26 @@ class SkillRepositoryContractTest(unittest.TestCase):
                 )
                 self.assertEqual(set(targets), expected)
 
+    def test_delegated_workflows_share_the_same_reviewer_brief(self) -> None:
+        briefs = {}
+        for name in (
+            "delegated-change-review",
+            "consensus-change-review",
+            "review-loop",
+            "consensus-review-loop",
+        ):
+            text = (SKILLS_ROOT / "engineering" / name / "SKILL.md").read_text()
+            with self.subTest(skill=name):
+                brief = next(
+                    (line.strip() for line in text.splitlines() if "`$tidy`" in line),
+                    "",
+                )
+                self.assertIn("`$review-agent`", brief)
+                self.assertIn("checklists", brief)
+                self.assertIn("risks", brief.lower())
+                briefs[name] = brief
+        self.assertEqual(len(set(briefs.values())), 1, briefs)
+
     def test_entrypoint_descriptions_and_bundled_paths(self) -> None:
         for skill_dir in skill_directories():
             with self.subTest(skill=skill_dir.name):

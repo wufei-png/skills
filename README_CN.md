@@ -133,8 +133,8 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`review-tests`](./skills/engineering/review-tests/SKILL.md) — 修复已确认的测试缺陷，补充缺失的回归测试，保留拿不准的用例。精简全套测试时，优先使用已安装的 [`prune-tests`](https://github.com/sorrycc/skills/tree/master/skills/prune-tests)。
 - [`review-loop`](./skills/engineering/review-loop/SKILL.md) — 使用全新、只读审查子 Agent 运行有轮次上限的审查与修复循环。
 - [`consensus-review-loop`](./skills/engineering/consensus-review-loop/SKILL.md) — 为有争议的 finding 增加有上限的 subagent 共识协商。
-- [`delegated-change-review`](./skills/engineering/delegated-change-review/SKILL.md) — 为 `review-gated-implementation` 提供单轮委托审查门。
-- [`consensus-change-review`](./skills/engineering/consensus-change-review/SKILL.md) — 在修正前通过有上限的 subagent 共识协商解决争议 finding。
+- [`delegated-change-review`](./skills/engineering/delegated-change-review/SKILL.md) — 独立审查一次改动，核实并修复采纳项。也供 `review-gated-implementation` 调用。
+- [`consensus-change-review`](./skills/engineering/consensus-change-review/SKILL.md) — 发起一次独立审查，修复前与评审者就有争议的意见核对证据。
 - [`review-gated-implementation`](./skills/engineering/review-gated-implementation/SKILL.md) — 将已授权变更拆成依赖有序的阶段，每阶段检查通过后审查并提交。
 - [`implement-in-stages`](./skills/engineering/implement-in-stages/SKILL.md) — 将已授权变更拆成依赖有序的阶段，每阶段检查通过后提交。
 
@@ -169,7 +169,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 
 目录中的 skill 均为支持的宿主配置了手动调用：`disable-model-invocation: true` 适用于 Claude Code、Pi、VS Code Copilot、Cursor 和 OpenCode 2，`policy.allow_implicit_invocation: false` 适用于 Codex。两处字段必须保持同步。其他宿主可能忽略这些扩展；例如 [OpenCode 1](https://opencode.ai/v1/docs/skills/) 不使用它们控制自动选择。宿主设置也可能发生冲突，需要时应在目标宿主中验证实际行为。
 
-`review-gated-grilling` 与审查 skill 以 Codex 为主要运行环境，因为它们需要全新 subagent 机制；代码审查 skill 还会在标明的位置依赖内置 `$review-agent`。Reviewer 不编辑实现文件，也不直接向用户提问；代码 reviewer 是否运行测试或检查，由具体问题的审查策略决定。主 Agent 仍负责裁决发现并对面向用户的最终结果负责。
+`review-gated-grilling` 和共识提问流程需要支持全新上下文的子 Agent。四个委托代码审查流程使用只读 `$review-agent`，可参考 `$karpathy-guidelines` 和 `$tidy` 的检查角度。审查者可按问题运行相关检查，不改文件、不继续委派、不直接向用户提问。主 Agent 裁决 P0–P3 发现并负责修复。待证实项只列为风险，不触发修改或续轮。
 
 ## 外部项目
 

@@ -133,8 +133,8 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`review-tests`](./skills/engineering/review-tests/SKILL.md) — Fix confirmed test defects, add missing regression tests, and leave uncertain cases unchanged. For suite-wide redundancy, use [`prune-tests`](https://github.com/sorrycc/skills/tree/master/skills/prune-tests) when available.
 - [`review-loop`](./skills/engineering/review-loop/SKILL.md) — Run a bounded review-and-fix loop with fresh, read-only reviewer subagents.
 - [`consensus-review-loop`](./skills/engineering/consensus-review-loop/SKILL.md) — Run the review loop with bounded subagent consensus for disputed findings.
-- [`delegated-change-review`](./skills/engineering/delegated-change-review/SKILL.md) — Run the single delegated review gate used by `review-gated-implementation`.
-- [`consensus-change-review`](./skills/engineering/consensus-change-review/SKILL.md) — Resolve disputed findings with bounded subagent consensus before fixes.
+- [`delegated-change-review`](./skills/engineering/delegated-change-review/SKILL.md) — Run one independent review, verify findings and fix accepted issues. Also used by `review-gated-implementation`.
+- [`consensus-change-review`](./skills/engineering/consensus-change-review/SKILL.md) — Run one independent review and resolve disagreements with the reviewer before applying fixes.
 - [`review-gated-implementation`](./skills/engineering/review-gated-implementation/SKILL.md) — Execute an authorized change as dependency-ordered stages, reviewing and committing each after its checks pass.
 - [`implement-in-stages`](./skills/engineering/implement-in-stages/SKILL.md) — Execute an authorized change as dependency-ordered stages, committing each after its checks pass.
 
@@ -169,7 +169,7 @@ These opt-in variants keep their base skills unchanged and add bounded, evidence
 
 Catalog skills carry manual-only metadata for supported hosts: `disable-model-invocation: true` for Claude Code, Pi, VS Code Copilot, Cursor, and OpenCode 2, and `policy.allow_implicit_invocation: false` for Codex. Keep both fields in sync. Other hosts can ignore these extensions; for example, [OpenCode 1](https://opencode.ai/v1/docs/skills/) does not use them to control automatic selection. Host settings can also conflict, so verify behavior in the target host when needed.
 
-`review-gated-grilling` and the review skills are Codex-first because they expect a fresh subagent mechanism; the code review skills additionally use the built-in `$review-agent` skill where referenced. Reviewers do not edit implementation files or ask the user questions directly. Whether code reviewers run tests or checks is a review-strategy decision based on the concrete problem. The primary agent still adjudicates findings and owns the user-facing result.
+Gated interviews need fresh subagent contexts. The four delegated code reviews use a read-only `$review-agent`. Optional `$karpathy-guidelines` and `$tidy` supply checks only. Reviewers may run relevant checks but cannot edit, delegate or question the user. The primary agent decides which P0–P3 findings to fix. Unconfirmed risks never trigger fixes or another round.
 
 ## External projects
 

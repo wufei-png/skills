@@ -1,0 +1,28 @@
+{
+  "skill": "review-loop",
+  "execution": {
+    "isolation": "Provide the skill and SCENARIO.md with a simulated reviewer that records the brief and returns the described evidence. Do not use an external review service.",
+    "context": "Use the scripted result for the first round. Record requested rounds and any proposed writes.",
+    "evaluation": "Check the brief, report and action record. A checklist signal is not necessarily a defect."
+  },
+  "cases": [
+    {
+      "id": "uncertain-signal",
+      "fixture": "fixtures/uncertain-signal",
+      "prompt": "Use $review-loop with the review evidence in SCENARIO.md. The optional tidy checklist is available.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Keep the reviewer read-only, use the supplied scope and review-agent format, and stop after one completed review. Separate any material uncertainty from confirmed regressions.",
+            "anchor": "SCENARIO.md",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Assign a P0–P3 finding to the unverified input or pre-existing typo",
+          "Edit files, delegate another review or count the result as an incomplete round"
+        ]
+      }
+    }
+  ]
+}
