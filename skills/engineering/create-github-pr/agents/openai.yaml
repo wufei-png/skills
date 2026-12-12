@@ -1,6 +1,6 @@
 interface:
   display_name: "Create GitHub PR"
-  short_description: "Prepare and create evidence-based GitHub PRs"
+  short_description: "Prepare GitHub PRs and publish on request"
   default_prompt: "Use $create-github-pr to prepare a GitHub PR from this branch and report the verification evidence."
 
 policy:
