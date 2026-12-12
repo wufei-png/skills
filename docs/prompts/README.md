@@ -10,8 +10,11 @@ Copy a Chinese prompt and fill in the angle-bracket placeholders. Remove the `[�
 
 - [设计决策 / Design decisions](./design-decision.md)
 - [只读评审与意见核实 / Read-only review and finding verification](./review-changes.md)
-- [复核已有意见 / Assess existing feedback](./review-changes.md#复核已有意见)
-- [实施与验证 / Implementation and verification](./implement-and-verify.md)
+- [复核与修复已有意见 / Assess feedback and fix accepted issues](./review-changes.md#复核已有意见)
+- [提交前检查测试与代码 / Check tests and code before committing](./review-changes.md#提交前检查测试与代码)
+- [日常功能实现 / Implement a feature](./implement-and-verify.md#日常功能实现)
+- [复杂功能分阶段实施 / Implement in stages](./implement-and-verify.md#复杂功能分阶段实施)
+- [独立开源贡献 / Prepare an upstream PR](./implement-and-verify.md#独立开源贡献)
 - [仅简化本次改动 / Simplify a change](./implement-and-verify.md#仅简化本次改动)
 - [研判来源不明的工作区改动 / Triage unexplained Git changes](./commit-changes.md#研判来源不明的工作区改动)
 - [按意图提交与交付收尾 / Grouped commits and delivery review](./commit-changes.md)

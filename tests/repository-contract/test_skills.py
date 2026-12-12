@@ -58,6 +58,45 @@ class SkillRepositoryContractTest(unittest.TestCase):
                 links = re.findall(r"\]\(([^)#]+usage-guide\.md)\)", page.read_text())
                 self.assertIn(guide, [(page.parent / link).resolve() for link in links])
 
+    def test_standard_prompt_review_combinations(self) -> None:
+        # Limit this check to the standard recipes. A caller can request
+        # multiple independent reviews with distinct scopes.
+        review_paths = {
+            "review-tests",
+            "review-feedback",
+            "prune-tests",
+            "review-agent",
+            "tidy",
+            "delegated-change-review",
+            "consensus-change-review",
+            "review-loop",
+            "consensus-review-loop",
+            "review-gated-implementation",
+        }
+        examples = [
+            ("implement-and-verify", "日常功能实现", []),
+            (
+                "implement-and-verify",
+                "复杂功能分阶段实施",
+                ["review-gated-implementation"],
+            ),
+            ("implement-and-verify", "独立开源贡献", ["delegated-change-review"]),
+            (
+                "review-changes",
+                "提交前检查测试与代码",
+                ["review-tests", "delegated-change-review"],
+            ),
+            ("review-changes", "复核已有意见", ["review-feedback"]),
+        ]
+        for filename, heading, expected in examples:
+            with self.subTest(template=filename, heading=heading):
+                page = (ROOT / "docs/prompts" / f"{filename}.md").read_text()
+                section = page.partition(f"\n## {heading}\n")[2].partition("\n## ")[0]
+                blocks = re.findall(r"```text\n(.*?)\n```", section, re.DOTALL)
+                self.assertEqual(len(blocks), 1)
+                names = re.findall(r"\$([\w-]+)", blocks[0])
+                self.assertEqual([n for n in names if n in review_paths], expected)
+
     def test_delegated_workflows_share_the_same_reviewer_brief(self) -> None:
         briefs = {}
         for name in (
