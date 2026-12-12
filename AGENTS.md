@@ -15,11 +15,13 @@ python3 tests/repository-contract/verify_installer.py --package skills@1.9.0
 python3 tests/repository-contract/verify_installer.py --package skills@latest
 python3 -m unittest discover -s tests/docmate -p 'test_*.py' -v
 python3 -m unittest discover -s tests/docs-context-curator -p 'test_*.py' -v
+python3 skills/engineering/docs-context-curator/scripts/doc_checks.py links --root . --path README.md --path README_CN.md --path AGENTS.md --path skills --path docs
 python3 -m unittest discover -s tests/codex-native-scheduler -p 'test_*.py' -v
 python3 -m unittest discover -s tests/codex-session-recovery -p 'test_*.py' -v
 python3 -m unittest discover -s tests/codex-chat-dispatch -p 'test_*.py' -v
 python3 -m unittest discover -s tests/opencode-session-toolkit -p 'test_*.py' -v
 python3 -m unittest discover -s tests/suno-music-explorer -p 'test_*.py' -v
+python3 -m unittest discover -s tests/suno-song-review -p 'test_*.py' -v
 python3 -m unittest discover -s tests/suno-studio-download -p 'test_*.py' -v
 node --test tests/suno-create/*.test.mjs
 python3 -m pip install --disable-pip-version-check ruff==0.16.5
