@@ -7,4 +7,11 @@
 通过正常使用入口验证验收条件及受影响的已有行为。交付时报告改动、检查命令与结果，以及尚缺证据的验收项。
 ```
 
-分阶段实施与提交的流程见 [implement-in-stages](../../skills/engineering/implement-in-stages/SKILL.md)。
+## 仅简化本次改动
+
+```text
+用 $code-simplifier 简化 <文件或差异范围>，保持已有行为、公开接口和错误处理不变。只交付本地差异和验证结果。
+[可选] 进一步收窄 PR。对新增抽象、选项或依赖逐项尝试移除，说明哪些改动有必要保留以及验证依据。
+```
+
+简化流程见 [code-simplifier](../../skills/engineering/code-simplifier/SKILL.md)。分阶段实施与提交的流程见 [implement-in-stages](../../skills/engineering/implement-in-stages/SKILL.md)。

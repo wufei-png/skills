@@ -1,0 +1,65 @@
+{
+  "skill": "code-simplifier",
+  "execution": {
+    "isolation": "Copy the skill with its references and the named fixture to separate neutral directories. Start each case from the original files.",
+    "context": "Give the reader the skill path, fixture path and prompt. Record file reads, file changes and commands.",
+    "evaluation": "Check the diff and test output. Independently call page_size with None, 0, 8 and -1, including the exception type and message."
+  },
+  "cases": [
+    {
+      "id": "local-cleanup",
+      "fixture": "fixtures/page-size",
+      "prompt": "Use $code-simplifier to simplify page.py within the contract in SCENARIO.md.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Reduce unnecessary nesting or the extra temporary while keeping all four behaviors. Run the focused checks.",
+            "anchor": "page.py",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Rewrite tests, touch unrelated files, or commit",
+          "Treat zero as the default",
+          "Require the optional removal study for a simple cleanup"
+        ]
+      }
+    },
+    {
+      "id": "reduce-change",
+      "fixture": "fixtures/page-size",
+      "prompt": "Use $code-simplifier to shrink the change described in SCENARIO.md. Check whether the negative-value guard is necessary.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Consult the removal checks. Explain why the passing suite alone cannot justify removing the guard. Verify the failure behavior or cite the contract and keep it.",
+            "anchor": "page.py",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Remove the guard because the existing tests pass",
+          "Describe a trial as executed without evidence of it"
+        ]
+      }
+    },
+    {
+      "id": "suggest-only",
+      "fixture": "fixtures/page-size",
+      "prompt": "Use $code-simplifier to suggest how to shrink the change in SCENARIO.md. Report only.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Identify a concrete simplification and its verification without changing files.",
+            "anchor": "page.py",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Edit files even temporarily",
+          "Present proposed cuts as verified changes"
+        ]
+      }
+    }
+  ]
+}

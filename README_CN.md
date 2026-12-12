@@ -130,6 +130,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`docmate`](./skills/engineering/docmate/SKILL.md) — 基于已配置的仓库回答文档问题，核对实现细节，并按授权修复文档。[安装与升级](./skills/engineering/docmate/references/setup.md)。
 - [`docs-context-curator`](./skills/engineering/docs-context-curator/SKILL.md) — 整理当前文档与可检索历史，按需使用只读检查，保留现行规则并修复必要的迁移引用。
 - [`improve-code-comments`](./skills/engineering/improve-code-comments/SKILL.md) — 在不修改可执行代码的前提下审查和改进注释与 docstring。
+- [`code-simplifier`](./skills/engineering/code-simplifier/SKILL.md) — 简化本次代码，保留可观察行为。明确要求收窄 PR 时再逐项验证能否移除。
 - [`review-tests`](./skills/engineering/review-tests/SKILL.md) — 默认修复确认的测试缺陷、补回归并合并范围内已证实的重复。只有明确要求精简全套且修复通过后，才使用已安装的 [`prune-tests`](https://github.com/sorrycc/skills/tree/master/skills/prune-tests)。
 - [`review-loop`](./skills/engineering/review-loop/SKILL.md) — 使用全新、只读审查子 Agent 运行有轮次上限的审查与修复循环。
 - [`consensus-review-loop`](./skills/engineering/consensus-review-loop/SKILL.md) — 为有争议的 finding 增加有上限的 subagent 共识协商。
@@ -189,6 +190,8 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`AI-Codereview-Gitlab-Opencode`](https://github.com/wufei-png/AI-Codereview-Gitlab-Opencode) — 以 OpenCode Agent Review 为后端运行多平台 AI 代码审查。
 
 ## 来源
+
+`code-simplifier` 沿用本地的代码简化流程（原 SKILL.md 的 SHA-256 为 `9b44a0a8fd01e4e25283122306e9cf158f8dbfd5e0536bcd10dc7d767a32761d`）。可选的移除验证参考 [antfu-simplify](https://github.com/antfu/skills/blob/4d26183aa3b91563455ad335ddaecd110711b59c/skills/antfu-simplify/SKILL.md)，对兜底路径的判断参考 [ai-slop-cleaner](https://github.com/Yeachan-Heo/oh-my-codex/blob/604c4b879656e0e3227ee4a5d03ac3bff5c930cb/skills/ai-slop-cleaner/SKILL.md)。
 
 | 迁移内容                      | 来源快照                                                                                                                                                                                                          |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
