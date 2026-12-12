@@ -76,6 +76,8 @@ npx skills@latest add wufei-png/skills \
   -g -y --agent codex
 ```
 
+Connect [Suno MCP](https://suno.com/mcp) to your client for `suno-create`. Its offline batch ledger uses Node.js 22+.
+
 `suno-studio-download` requires Python 3.11+ and an authenticated [paperfoot/suno-cli](https://github.com/paperfoot/suno-cli).
 
 ### Suno review dependencies
@@ -144,7 +146,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`suno-music-explorer`](./skills/creative/suno-music-explorer/SKILL.md) — Explore blank or bounded Suno directions through capped hypotheses, real listening, and human final selection. Requires `suno-create`.
 - [`suno-song-review`](./skills/creative/suno-song-review/SKILL.md) prepares or reviews arrangements, lyrics and Suno settings before generation. [Dependencies](#suno-review-dependencies)
 - [`suno-take-review`](./skills/creative/suno-take-review/SKILL.md) compares takes and prepares a focused revision from listening notes. [Dependencies](#suno-review-dependencies)
-- [`suno-create`](./skills/creative/suno-create/SKILL.md) — Use an authenticated CUA tab, an isolated Playwright profile, or Computer Use to verify the complete package before an authorized Create; otherwise prepare a manual handoff.
+- [`suno-create`](./skills/creative/suno-create/SKILL.md) — Submit approved songs through official Suno MCP, track batch limits and receipts, and reconcile interrupted attempts. Verify unsupported settings on the web or hand off.
 - [`suno-studio-download`](./skills/creative/suno-studio-download/SKILL.md) — Download selected songs as Studio WAVs, checking account counters after each song; requires `paperfoot/suno-cli`.
 
 ## Paired variants
@@ -205,7 +207,7 @@ These skill-backed projects remain in their own repositories because their skill
 | `codex-session-recovery`      | [`wufei-png/codex-session-recovery@17fb753`](https://github.com/wufei-png/codex-session-recovery/tree/17fb75369d51173279989b9d0a0d6779a954ac71); copied with manual-only metadata, monorepo paths, and current CLI-first capability wording                               |
 | `opencode-session-toolkit`    | English runtime and tests from [`wufei-png/opencode-session-toolkit@6fb12aa`](https://github.com/wufei-png/opencode-session-toolkit/tree/6fb12aa0a25667964ce1b1090e872194f9bb88c9); the Chinese package and independent release machinery were intentionally not migrated |
 | `suno-music-explorer`         | Generalized from [`wufei-png/suno-band-manager-lab@d4e985c`](https://github.com/wufei-png/suno-band-manager-lab/tree/d4e985c1bb55c85f4b61e6fc7ccb95db3f0b7a60/.agents/skills/autonomous-music-explorer) with bounded grants, durable recovery, and human final selection                       |
-| `suno-create`                 | Generalized from [`wufei-png/suno-band-manager-lab@d4e985c`](https://github.com/wufei-png/suno-band-manager-lab/tree/d4e985c1bb55c85f4b61e6fc7ccb95db3f0b7a60/.agents/skills/suno-create) with browser capability routing through CUA, Playwright, and Computer Use, bounded batches, and fail-closed reconciliation |
+| `suno-create`                 | Generalized from [`wufei-png/suno-band-manager-lab@d4e985c`](https://github.com/wufei-png/suno-band-manager-lab/tree/d4e985c1bb55c85f4b61e6fc7ccb95db3f0b7a60/.agents/skills/suno-create) with official MCP routing, bounded batches and submission reconciliation |
 
 `reference-image-prompt` was generalized from the project-local workflow in `ai_images`. The related [`image-quality-control`](./skills/creative/image-quality-control/SKILL.md) skill is available separately; neither skill requires the other. The original workflow also used the host-provided `imagegen` skill (local `SKILL.md` SHA-256 `681ddb4ad6d06a2acc78a3535b583f8d0c1ea800ecda3d56370d3310fd2cd4ba`). [OpenAI's public imagegen skill](https://github.com/openai/skills/blob/main/skills/.system/imagegen/SKILL.md) is a related public reference; the checked host snapshot did not match that file byte-for-byte. Available generation and quality workflows depend on the host and target project.
 

@@ -76,6 +76,8 @@ npx skills@latest add wufei-png/skills \
   -g -y --agent codex
 ```
 
+使用 `suno-create` 时可在客户端连接 [Suno 官方 MCP](https://suno.com/mcp)。本地批次台账需要 Node.js 22+。
+
 `suno-studio-download` 需要 Python 3.11+ 和已登录的 [paperfoot/suno-cli](https://github.com/paperfoot/suno-cli)。
 
 ### Suno 复核依赖
@@ -144,7 +146,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`suno-music-explorer`](./skills/creative/suno-music-explorer/SKILL.md) — 通过有上限的假设、实际试听及用户最终选择，探索空白或带边界的 Suno 音乐方向；需要 `suno-create`。
 - [`suno-song-review`](./skills/creative/suno-song-review/SKILL.md) 在生成前起草或复核编曲、歌词和 Suno 配置。[外部依赖](#suno-复核依赖)
 - [`suno-take-review`](./skills/creative/suno-take-review/SKILL.md) 按试听反馈比较候选，保留好表演，确定下一轮要改的地方。[外部依赖](#suno-复核依赖)
-- [`suno-create`](./skills/creative/suno-create/SKILL.md) — 使用已登录的 CUA 标签页、独立 Playwright profile 或 Computer Use，完整核验参数后提交已授权的 Create；否则准备手动交接包。
+- [`suno-create`](./skills/creative/suno-create/SKILL.md) — 优先通过官方 Suno MCP 提交已授权的歌曲，控制批次预算、记录回执并核对中断的提交。缺少必要参数时转到网页核验或交给用户操作。
 - [`suno-studio-download`](./skills/creative/suno-studio-download/SKILL.md) — 将选定歌曲下载为 Studio WAV，逐首检查账户计数；需要 `paperfoot/suno-cli`。
 
 ## 配对变体
@@ -205,7 +207,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 | `codex-session-recovery`      | [`wufei-png/codex-session-recovery@17fb753`](https://github.com/wufei-png/codex-session-recovery/tree/17fb75369d51173279989b9d0a0d6779a954ac71)；复制后仅调整手动调用策略、monorepo 路径及当前 CLI-first 能力表述 |
 | `opencode-session-toolkit`    | 英文运行包和测试来自 [`wufei-png/opencode-session-toolkit@6fb12aa`](https://github.com/wufei-png/opencode-session-toolkit/tree/6fb12aa0a25667964ce1b1090e872194f9bb88c9)；中文包及独立发布机制不迁入              |
 | `suno-music-explorer`         | 从 [`wufei-png/suno-band-manager-lab@d4e985c`](https://github.com/wufei-png/suno-band-manager-lab/tree/d4e985c1bb55c85f4b61e6fc7ccb95db3f0b7a60/.agents/skills/autonomous-music-explorer) 通用化，增加有上限授权、持久恢复和用户最终选择 |
-| `suno-create`                 | 从 [`wufei-png/suno-band-manager-lab@d4e985c`](https://github.com/wufei-png/suno-band-manager-lab/tree/d4e985c1bb55c85f4b61e6fc7ccb95db3f0b7a60/.agents/skills/suno-create) 通用化，支持 CUA、Playwright、Computer Use 浏览器能力选路、有上限批次和失败关闭式对账 |
+| `suno-create`                 | 从 [`wufei-png/suno-band-manager-lab@d4e985c`](https://github.com/wufei-png/suno-band-manager-lab/tree/d4e985c1bb55c85f4b61e6fc7ccb95db3f0b7a60/.agents/skills/suno-create) 通用化，支持官方 MCP、批次限额和提交对账 |
 
 `reference-image-prompt` 由 `ai_images` 项目内的工作流通用化。相关的 [`image-quality-control`](./skills/creative/image-quality-control/SKILL.md) 可单独安装，两个 skill 不互为依赖。原工作流还使用宿主提供的 `imagegen` 技能（本机 `SKILL.md` 的 SHA-256 为 `681ddb4ad6d06a2acc78a3535b583f8d0c1ea800ecda3d56370d3310fd2cd4ba`）。[OpenAI 公开的 imagegen 技能](https://github.com/openai/skills/blob/main/skills/.system/imagegen/SKILL.md)是相关的公开参考；核对时本机快照与该文件并非逐字节相同。实际可用的生成与质检工作流取决于宿主和目标项目。
 

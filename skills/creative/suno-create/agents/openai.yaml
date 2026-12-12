@@ -1,7 +1,7 @@
 interface:
   display_name: "Suno Create"
-  short_description: "Submit authorized Creates with browser verification"
-  default_prompt: "Use $suno-create to prepare or submit only the explicitly authorized package set and spend bound through a browser path that can verify every requested setting."
+  short_description: "Run authorized Suno MCP batches and reconcile spending"
+  default_prompt: "Use $suno-create to verify the approved packages and limits, submit serially through official Suno MCP, and reconcile each receipt before continuing."
 
 policy:
   allow_implicit_invocation: false

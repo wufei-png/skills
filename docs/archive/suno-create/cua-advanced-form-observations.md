@@ -10,4 +10,4 @@ The Max Mode tooltip stated that each song cost twice as many credits. The v6 FA
 
 The Custom duration controls exposed a reset icon in place of an Auto choice. The adapter used that control and verified the form returned to Auto.
 
-Use the current browser guide for control readback and the Skill's package requirements for pricing checks. [Browser guide](../../../skills/creative/suno-create/references/browser.md#cua-advanced-form) · [Package and pricing checks](../../../skills/creative/suno-create/SKILL.md#required-package)
+For current checks, see [field mapping](../../../skills/creative/suno-create/references/fields.md) and [preflight](../../../skills/creative/suno-create/SKILL.md#preflight).

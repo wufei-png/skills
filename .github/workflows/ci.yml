@@ -39,7 +39,7 @@ jobs:
           python3 skills/engineering/docs-context-curator/scripts/doc_checks.py links
           --root . --path README.md --path README_CN.md --path AGENTS.md
           --path skills --path docs
-      - name: Test Suno Create browser adapters
+      - name: Test Suno Create batch ledger
         run: node --test tests/suno-create/*.test.mjs
       - name: Test Codex session recovery
         run: python3 -m unittest discover -s tests/codex-session-recovery -p 'test_*.py' -v

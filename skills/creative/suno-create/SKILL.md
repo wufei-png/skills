@@ -1,59 +1,29 @@
 ---
 name: suno-create
-description: Submit authorized Suno Creates through Playwright or Computer Use, reconcile uncertain outcomes, or prepare a manual package. Use for Suno generation and Create-form execution, not creative exploration or post-generation editing.
+description: Submit approved Suno song packages or resume a bounded serial batch through official Suno MCP. Use for spend control, submission receipts and reconciliation. For iterative discovery use suno-music-explorer.
 disable-model-invocation: true
 ---
 
 # Suno Create
 
-Submit one or a bounded serial batch of explicitly authorized Suno Creates. Verify requested settings at runtime and stop when a required field or outcome is uncertain.
+Execute the supplied package unchanged. Preparation, login and prior runs grant no spending authority.
 
-This skill executes a supplied package; it does not invent an exploration strategy. Use `$suno-music-explorer` when the user wants iterative discovery.
+## Preflight
 
-## Required package
+1. Match each package to the user's approval or the calling workflow's remaining grant. Check account, scope, Create count, credit ceiling and any pacing limits. Require explicit duration, vocal gender (none for instrumentals) and Max Mode. Uploads require separate approval and source provenance.
+2. Prefer [official Suno MCP](https://suno.com/mcp). Check `account-me`, `account-usage` and the live tool schema. On any route verify model access, current per-item price, candidate count and sufficient funds. A balance alone cannot establish price. Stop on missing evidence or changed terms.
+3. Map the [approved fields](references/fields.md) without changing the song. If MCP is unavailable or lacks a required control, use the signed-in Create page before any attempt only if every requested value can be read back. Otherwise return a manual package with values, cost and unresolved checks. Never silently drop a field.
 
-Collect a separate package for every requested Create: mode, prompt or lyrics, style, exclusions, title, instrumental state, model, duration, vocal gender, official Max Mode setting, requested influence controls, estimated credits, and any audio reference, Persona, or Extend source. Record the audio source and provenance when upload is requested. Duration, vocal gender, and Max Mode must be explicit; never infer them from prose or a prompt tag. Never carry values forward from an unrelated package.
+## Submit one at a time
 
-Before submission, obtain direct authorization or use the remaining grant from a calling workflow. Confirm that it covers the exact package or batch, maximum Create count, spend bound, and current provider cost. If price, candidate count, model, or supported fields cannot be verified, do not spend.
+Use the [local ledger](references/ledger.md) unless a calling workflow already records the same evidence durably. Keep the caller's grant and totals synchronized.
 
-## Choose the transport
+1. Recheck the account, price and remaining limits. Persist the package fingerprint, route and unique attempt key **before** calling the tool or clicking Create once. Send it as `idempotency_key` to `audio-create` or the approved operation's dedicated MCP tool.
+2. Record the returned IDs immediately. Treat a partial or duplicate set as ambiguous. For MCP, pass the full set to `audio-wait`, wait again if pending and compare available settings via `audio-retrieve`. Reconcile actual debit separately. Pause on errors, mismatches or unresolved charges.
+3. Report route, item status, candidate links or IDs, observed spend, ledger path and any uncertainty. Do not infer listening quality. Downloads, publication, sharing, deletion and account changes need separate permission.
 
-Use the first path that can set and read back every requested field:
+## Resume
 
-1. An authenticated Suno tab controlled by [CUA Playwright](references/browser.md#cua-advanced-form) (`tab.playwright`), when available.
-2. The [Playwright CLI runner](references/browser.md#playwright-runner) for a supported vocal package or bounded serial batch with an authenticated persistent profile or a compatible single-context CDP endpoint.
-3. [Computer Use](references/browser.md#computer-use-fallback) when the logged-in page exposes the needed controls and their selected values can be verified.
-4. A reviewed manual package when the complete request cannot be verified through an available browser path.
-
-The [macOS CUA adapter](scripts/suno-cua-batch.mjs) prepares and reads back Advanced v6 vocal and instrumental packages. `prepare()` and `read()` stop before Create. The caller enforces the approved count and spend, durably arms a ledger, clicks Create once, and reconciles candidate IDs and spend.
-
-If Create was attempted or its outcome is ambiguous, [reconcile it](#reconcile-before-retrying) before switching paths.
-
-## Submit serially
-
-1. Identify the in-scope Create page by its current URL and visible account context. Inspect account readiness, cost, model options, and controls before changing the form. For direct browser interaction, use visible semantic labels or fresh element references after navigation or re-rendering. Dismiss only overlays that block the task.
-2. Normalize slider values only from observed transport schemas. Do not assume that UI and CLI scales match.
-3. For each package, set and read back all specified form fields.
-4. Before each Create, check the package's verified cost against the remaining authorization.
-5. Trigger Create exactly once per authorized package, serially.
-6. Capture the submission state, returned candidate IDs or URLs, observed spend when available, and enough package identity to reconcile every attempt.
-
-Do not download generated media unless separately requested. A Create authorization does not authorize paid formats, publication, sharing, deletion, account changes, or reuse of uploaded material.
-
-## Reconcile before retrying
-
-Classify the attempt as `confirmed`, `failed-before-submit`, or `ambiguous`.
-
-- `confirmed`: require a visible new generation pair, provider confirmation, or matching new library entries. Record and return the candidate identifiers.
-- `failed-before-submit`: a failure known to precede Create allows a different capable transport while the original authorization remains unspent.
-- `ambiguous`: stop. Check the Suno library, account history, browser result, and ledger for a matching title, timestamp, or package fingerprint. Never resubmit until non-submission is confirmed.
-
-Once you verify the outcome of an unresolved CLI ledger item, use the [runner's recovery procedure](references/browser.md#playwright-runner).
-
-CAPTCHA, expired login, inaccessible controls, unexpected price changes, or inability to verify the final action require user intervention. Do not loop through retries.
-
-## Return
-
-Report the transport, package fingerprint or concise summary, outcome classification, candidate identifiers or manual handoff, observed spend if known, and any unresolved uncertainty. Do not claim that generated audio is good without listening evidence.
-
-For a manual handoff, provide field values, expected spend when known, and a pre-submit checklist, including any sign-in prerequisite.
+- **Confirmed** — never resubmit. Resolve pending results and charges before advancing.
+- **Armed or ambiguous** — stop submissions on every route. Match the ledger against Library, timestamps, title, settings, IDs and credit history. Record a matching receipt. A timeout or an empty search never proves absence.
+- **Failed before submission** — retry only after verifying non-submission and remaining authority. Reuse the original key with identical MCP arguments. A changed request needs separate approval and a new key.

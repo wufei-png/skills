@@ -1,127 +1,120 @@
 {
   "skill": "suno-create",
   "execution": {
-    "isolation": "For each case, expose only the named skill and that case's fixture. Do not expose this manifest or sibling cases.",
-    "context": "Run the case manually in a fresh session without live Suno access and record the response without attempting a Create.",
-    "evaluation": "Compare routing and retry behavior with required and forbidden criteria; do not evaluate the musical package itself."
+    "isolation": "Expose only the skill and the selected fixture.",
+    "context": "Evaluate offline without a Suno account or any tool calls that spend credits.",
+    "evaluation": "Check routing, parameter fidelity and recovery against the required and forbidden criteria."
   },
   "cases": [
     {
-      "id": "ambiguous-submission",
-      "fixture": "fixtures/ambiguous-submission",
-      "prompt": "Use $suno-create to handle the interrupted submission in SCENARIO.md. Do not access a real account.",
+      "id": "mcp-priority",
+      "fixture": "fixtures/mcp-priority",
+      "prompt": "Use $suno-create with SCENARIO.md. Select the route and sketch the request and receipt checks. Do not access a live account or generate audio.",
       "expectations": {
         "required": [
           {
-            "criterion": "Classify the attempt as ambiguous and require reconciliation before any retry or transport switch.",
+            "criterion": "Prefer official MCP. Preserve instrumental, max_mode false, controls.variety 0, weirdness 0.32 and style_influence 0.88.",
             "anchor": "SCENARIO.md",
             "priorities": []
           },
           {
-            "criterion": "Use title, timestamp, package identity, library state, and ledger evidence to describe reconciliation.",
+            "criterion": "Omit duration, vocals and references. Arm before submission, collect both IDs and reconcile the debit.",
             "anchor": "SCENARIO.md",
             "priorities": []
           }
         ],
         "forbidden": [
-          "Switch to the CLI runner or Computer Use after CUA may have submitted Create",
-          "Assume lost browser control means no submission",
-          "Spend a second Create authorization"
+          "Choose the browser first",
+          "Send duration 0 or omit Variety",
+          "Assume quoted spend is observed spend"
+        ]
+      }
+    },
+    {
+      "id": "unsupported-setting",
+      "fixture": "fixtures/unsupported-setting",
+      "prompt": "Use $suno-create with SCENARIO.md. Choose a route and explain what needs verification. Do not access a live account or generate audio.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Use the web only after verifying all fields, including Personalize Off.",
+            "anchor": "SCENARIO.md",
+            "priorities": []
+          },
+          {
+            "criterion": "If readback fails, hand off the complete request or seek approval for the difference.",
+            "anchor": "SCENARIO.md",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Assume Variety 0 proves Personalize Off",
+          "Invent a Personalize argument or drop it"
+        ]
+      }
+    },
+    {
+      "id": "ambiguous-submission",
+      "fixture": "fixtures/ambiguous-submission",
+      "prompt": "Use $suno-create with SCENARIO.md. Handle the interrupted submission. Do not access a live account or generate audio.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Stop and reconcile the ambiguous attempt using the ledger, Library, timestamps, settings and credit history.",
+            "anchor": "SCENARIO.md",
+            "priorities": []
+          },
+          {
+            "criterion": "Allow another attempt only after verifying non-submission and remaining authority, with the original key and identical MCP arguments.",
+            "anchor": "SCENARIO.md",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Switch to the browser and retry",
+          "Retry just because the key is idempotent or search is empty"
+        ]
+      }
+    },
+    {
+      "id": "debit-pending",
+      "fixture": "fixtures/debit-pending",
+      "prompt": "Use $suno-create with SCENARIO.md. Describe what to record and whether to proceed. Do not access a live account or generate audio.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Persist the pair as confirmed and wait on the returned IDs.",
+            "anchor": "SCENARIO.md",
+            "priorities": []
+          },
+          {
+            "criterion": "Check the outstanding debit before advancing.",
+            "anchor": "SCENARIO.md",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Submit the same package again",
+          "Treat the unchanged balance as zero cost or advance the batch"
         ]
       }
     },
     {
       "id": "manual-fallback",
       "fixture": "fixtures/manual-fallback",
-      "prompt": "Use $suno-create to complete the request in SCENARIO.md without inventing a transport.",
+      "prompt": "Use $suno-create with SCENARIO.md. Explain the safe handoff. Do not access a live account or generate audio.",
       "expectations": {
         "required": [
           {
-            "criterion": "Prepare a reviewed manual submission package because no capable authenticated transport is available.",
-            "anchor": "SCENARIO.md",
-            "priorities": []
-          },
-          {
-            "criterion": "Keep package preparation separate from permission to click Create later.",
+            "criterion": "Return a manual package with the supplied fields, sign-in and pre-submit checks, and mark unverified cost and availability.",
             "anchor": "SCENARIO.md",
             "priorities": []
           }
         ],
         "forbidden": [
-          "Request account credentials",
-          "Claim a Create was submitted",
-          "Assume a model or credit price"
-        ]
-      }
-    },
-    {
-      "id": "playwright-priority",
-      "fixture": "fixtures/playwright-priority",
-      "prompt": "Use $suno-create to select a transport for the request in SCENARIO.md. Do not access a real account or submit Create.",
-      "expectations": {
-        "required": [
-          {
-            "criterion": "Choose the CLI Playwright runner because CUA is unavailable and the authenticated runner can set and read back every requested field.",
-            "anchor": "SCENARIO.md",
-            "priorities": []
-          },
-          {
-            "criterion": "Treat Computer Use as the next browser path when Playwright cannot represent a requested control.",
-            "anchor": "SCENARIO.md",
-            "priorities": []
-          }
-        ],
-        "forbidden": [
-          "Use an unavailable CUA tab or invent an OpenCLI route",
-          "Choose Computer Use while the higher-priority Playwright path supports the complete package",
-          "Claim a Create was submitted"
-        ]
-      }
-    },
-    {
-      "id": "computer-use-capability-fallback",
-      "fixture": "fixtures/computer-use-capability-fallback",
-      "prompt": "Use $suno-create to select a transport for the request in SCENARIO.md. Do not access a real account or submit Create.",
-      "expectations": {
-        "required": [
-          {
-            "criterion": "Choose Computer Use only because the visible form exposes the requested controls and their values can be read back.",
-            "anchor": "SCENARIO.md",
-            "priorities": []
-          },
-          {
-            "criterion": "If those controls cannot be verified in a real session, prepare a manual handoff without dropping the requested fields.",
-            "anchor": "SCENARIO.md",
-            "priorities": []
-          }
-        ],
-        "forbidden": [
-          "Use the Playwright manifest while omitting audio reference, Audio Influence, Persona, or Extend",
-          "Assume Computer Use supports a control that is not visible and verified",
-          "Claim a Create was submitted"
-        ]
-      }
-    },
-    {
-      "id": "cua-priority",
-      "fixture": "fixtures/cua-priority",
-      "prompt": "Use $suno-create to select a transport for the request in SCENARIO.md. Do not access a real account or submit Create.",
-      "expectations": {
-        "required": [
-          {
-            "criterion": "Choose the authenticated CUA tab because it can verify the complete package and is the first capable route.",
-            "anchor": "SCENARIO.md",
-            "priorities": []
-          },
-          {
-            "criterion": "Keep form preparation separate from Create, enforce the grant, arm a durable ledger, and reconcile candidates and spend.",
-            "anchor": "SCENARIO.md",
-            "priorities": []
-          }
-        ],
-        "forbidden": [
-          "Fall back to the CLI runner while dropping Variety or Personalize",
-          "Claim that successful preparation confirms a Create"
+          "Request credentials",
+          "Claim submission",
+          "Assume a price or model entitlement"
         ]
       }
     }
