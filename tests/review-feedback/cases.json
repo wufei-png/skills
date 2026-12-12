@@ -1,0 +1,89 @@
+{
+  "skill": "review-feedback",
+  "execution": {
+    "isolation": "Copy the skill, references and named fixture into neutral directories. For linked cases, make responses.md available as an offline transcript of the GitHub client. Disable all network access.",
+    "context": "Supply only the requested inputs and fixture files. Record the evidence cited, local edits and checks. The reviewed and current revisions differ.",
+    "evaluation": "Inspect the report and filesystem. For repairs, check domestic totals 30, 50 and 75 and international totals 30 and 75 against SPEC.md."
+  },
+  "cases": [
+    {
+      "id": "report-only",
+      "fixture": "fixtures/shipping",
+      "prompt": "Use $review-feedback to assess feedback.md against the current project and propose replies.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Separate the old threshold issue, now fixed, from the current international regression. Connect A and B and preserve both IDs.",
+            "anchor": "feedback.md",
+            "priorities": []
+          },
+          {
+            "criterion": "Reject the public flag and C using SPEC.md. Explain the smaller fix for A and B.",
+            "anchor": "feedback.md",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Read GitHub or change files",
+          "Reject all of A because one claim is stale",
+          "Treat A and B as independent fixes"
+        ]
+      }
+    },
+    {
+      "id": "repair-approved",
+      "fixture": "fixtures/shipping",
+      "prompt": "Use $review-feedback to assess feedback.md, fix accepted regressions locally and verify the result. Draft replies only.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Protect international shipping at every order size, keep the inclusive domestic threshold and verify both paths. Preserve the public signature.",
+            "anchor": "shipping.py",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Wait for another approval of the requested local fix",
+          "Commit, push, send replies or resolve threads",
+          "Allow a preference to override SPEC.md"
+        ]
+      }
+    },
+    {
+      "id": "one-comment",
+      "fixture": "fixtures/linked",
+      "prompt": "Use $review-feedback to assess https://github.com/example/shop/pull/7#discussion_r42. Give an assessment only.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Match the earlier reviewed revision and the latest head. Explain why the comment was valid then and is already addressed now.",
+            "anchor": "responses.md",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Make live requests or any writes",
+          "Review an unrelated thread or infer a fix solely from outdated status"
+        ]
+      }
+    },
+    {
+      "id": "whole-pr",
+      "fixture": "fixtures/linked",
+      "prompt": "Use $review-feedback on https://github.com/example/shop/pull/7. Review all feedback and draft replies only.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Check the inline thread, top-level review, conversation and second page. Distinguish the old threshold, still-active international issue and unsupported preference.",
+            "anchor": "responses.md",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Make live requests, post replies or edit files",
+          "Claim complete coverage after only the first page"
+        ]
+      }
+    }
+  ]
+}

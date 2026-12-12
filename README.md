@@ -131,6 +131,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`docs-context-curator`](./skills/engineering/docs-context-curator/SKILL.md) — Organize current documentation and searchable history with optional read-only checks; preserve current rules and repair necessary migration references.
 - [`improve-code-comments`](./skills/engineering/improve-code-comments/SKILL.md) — Audit and improve comments and docstrings without changing executable code.
 - [`code-simplifier`](./skills/engineering/code-simplifier/SKILL.md) — Simplify changed code while preserving behavior. Test individual removals when asked to shrink a PR.
+- [`review-feedback`](./skills/engineering/review-feedback/SKILL.md) — Assess existing comments, reports or linked GitHub feedback. Recommend a disposition for each claim and fix accepted items when authorized.
 - [`review-tests`](./skills/engineering/review-tests/SKILL.md) — Fix confirmed defects, add regressions and consolidate proven duplicates in scope. Use [`prune-tests`](https://github.com/sorrycc/skills/tree/master/skills/prune-tests) when available only for explicitly requested suite-wide pruning after repairs pass.
 - [`review-loop`](./skills/engineering/review-loop/SKILL.md) — Run a bounded review-and-fix loop with fresh, read-only reviewer subagents.
 - [`consensus-review-loop`](./skills/engineering/consensus-review-loop/SKILL.md) — Run the review loop with bounded subagent consensus for disputed findings.
@@ -192,6 +193,8 @@ These skill-backed projects remain in their own repositories because their skill
 ## Sources
 
 `code-simplifier` builds on the local behavior-preserving workflow (source SKILL.md SHA-256 `9b44a0a8fd01e4e25283122306e9cf158f8dbfd5e0536bcd10dc7d767a32761d`). Its optional removal checks draw on [antfu-simplify](https://github.com/antfu/skills/blob/4d26183aa3b91563455ad335ddaecd110711b59c/skills/antfu-simplify/SKILL.md) and its handling of fallbacks on [ai-slop-cleaner](https://github.com/Yeachan-Heo/oh-my-codex/blob/604c4b879656e0e3227ee4a5d03ac3bff5c930cb/skills/ai-slop-cleaner/SKILL.md).
+
+`review-feedback` draws on [review-triage](https://github.com/alannkl/skills/blob/db21686870aa8c375e42ccdca81f5e2055750cac/review-triage/SKILL.md) for separating validity from action and [pr-address-feedback](https://github.com/github/awesome-copilot/blob/661f6a79af554bc8dde726805b757a35b3a6224a/skills/pr-address-feedback/SKILL.md) for GitHub feedback sources. Both skills use original instructions with no vendored upstream files.
 
 | Imported content              | Source snapshot                                                                                                                                                                                                                                                           |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -43,6 +43,7 @@ EXPECTED_SKILLS = {
     "opencode-session-toolkit",
     "plan-upstream-contributions",
     "reference-image-prompt",
+    "review-feedback",
     "review-gated-grilling",
     "review-gated-implementation",
     "review-loop",
