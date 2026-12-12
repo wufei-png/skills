@@ -35,6 +35,7 @@ Copy a Chinese prompt and fill in the angle-bracket placeholders. Remove the `[�
 
 ## 音乐 / Music
 
+- [曲库偏好与作品归档 / Music preferences and archiving](./music-library.md)
 - [歌曲构思与批次配置 / Song concepts and batch planning](./music-brief.md)
 - [歌词与配置复核 / Lyrics and configuration review](./music-review.md)
 - [Suno 授权生成与续跑 / Authorized Suno creation and resumption](./suno-create.md)

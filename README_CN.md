@@ -74,6 +74,8 @@ npx skills@latest add wufei-png/skills \
 
 `suno-studio-download` 需要 Python 3.11+ 和已登录的 [paperfoot/suno-cli](https://github.com/paperfoot/suno-cli)。
 
+`suno-preference-analysis` 和 `suno-archive-organizer` 用 Python 3.11+ 在本地处理已有文件。[示例](./docs/prompts/music-library.md)
+
 ### Suno 复核依赖
 
 按要做的工作安装对应技能。

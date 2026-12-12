@@ -74,6 +74,8 @@ Connect [Suno MCP](https://suno.com/mcp) to your client for `suno-create`. Its o
 
 `suno-studio-download` requires Python 3.11+ and an authenticated [paperfoot/suno-cli](https://github.com/paperfoot/suno-cli).
 
+`suno-preference-analysis` and `suno-archive-organizer` work offline with Python 3.11+ and local files. [Examples](./docs/prompts/music-library.md)
+
 ### Suno review dependencies
 
 Install the skills for the passes you use.

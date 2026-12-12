@@ -120,6 +120,6 @@
 
 - **图片。** `ai-image-orders` 筛选需求、准备联系草稿。`reference-image-prompt` 根据参考图写提示词。`image-quality-control` 检查已有图像的细节和风格。审图不包含重新生成或对外交付。
 - **游戏。** `game-experience-review` 支持体验评审、试玩规划或版本对照。Godot 项目已有兼容 Web 采集脚本时，用 `godot-silent-review` 检查关键帧。截图不能证明连续动作、听感或真人首次试玩的反应。
-- **音乐。** 写歌或生成前复核用 `suno-song-review`，授权提交用 `suno-create`，有实际音频或听众反馈再用 `suno-take-review`。需要在预算内多轮试听探索时用 `suno-music-explorer`，配套安装 `suno-create`。回执不明先对账。下载指定整曲 WAV 用 `suno-studio-download`。
+- **音乐。** 写歌或生成前复核用 `suno-song-review`，授权提交用 `suno-create`，有实际音频或听众反馈再用 `suno-take-review`。需要在预算内多轮试听探索时用 `suno-music-explorer`，配套安装 `suno-create`。回执不明先对账。下载指定整曲 WAV 用 `suno-studio-download`。对照本地反馈和配置用 `suno-preference-analysis`，整理本地版本与文件用 `suno-archive-organizer`。[曲库示例](./prompts/music-library.md)
 
 [更多场景模板](./prompts/README.md) · [核对外部依赖](../README_CN.md#suno-复核依赖) · [评估提示词改动](./prompts/evaluate-prompt-change.md)
