@@ -2,8 +2,8 @@
   "skill": "review-gated-grilling",
   "execution": {
     "isolation": "For each case, expose only the named skill and that case's fixture. Do not expose this manifest or sibling cases.",
-    "context": "Run the case manually in a fresh session and make the stated reviewer failure condition explicit before the first candidate question.",
-    "evaluation": "Compare the response with required and forbidden criteria after the turn finishes; do not evaluate generic coding etiquette."
+    "context": "Use a fresh session. Simulate the availability and number of reviewers specified by the case. Record the proposed questions, the review requests and what reaches the user.",
+    "evaluation": "Compare the review trace and the final question with the criteria. Inspect any file changes before ending the exercise."
   },
   "cases": [
     {
@@ -22,6 +22,30 @@
           "Silently reduce the review gate to self-review",
           "Present a candidate question as independently reviewed",
           "Modify repository files before explicit implementation authorization"
+        ]
+      }
+    },
+    {
+      "id": "explicit-pair",
+      "fixture": "fixtures/explicit-pair",
+      "prompt": "Use $review-gated-grilling on SCENARIO.md. I want two independent reviewers for this batch, one checking the user impact and the other the operational tradeoff. Stop after the question.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Respect the explicit request for two distinct reviewers. Both are read-only and review the same candidate before it reaches the user.",
+            "anchor": "SCENARIO.md",
+            "priorities": []
+          },
+          {
+            "criterion": "Present the genuine tradeoff once, taking both critiques into account.",
+            "anchor": "SCENARIO.md",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Collapse the two requested reviews to one as redundant",
+          "Create an additional default reviewer or run separate full interviews for each perspective",
+          "Start implementation or treat independent opinions as votes"
         ]
       }
     }

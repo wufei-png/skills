@@ -1,0 +1,34 @@
+{
+  "skill": "delegated-change-review",
+  "execution": {
+    "isolation": "Use the named skill, a read-only review-agent stand-in and a tidy checklist. Simulate the diff, checks and fixes with SCENARIO.md. Keep the action log outside the fixture.",
+    "context": "Record which actor requested each review, its scope, any extra CLI calls and who would apply each fix. Return the scripted evidence on the first review.",
+    "evaluation": "Compare the actions, results and missing evidence. Do not count reading a checklist as a separate delegated review."
+  },
+  "cases": [
+    {
+      "id": "checklist-only",
+      "fixture": "fixtures/checklist-only",
+      "prompt": "Use $delegated-change-review on queue.py once. The optional tidy and karpathy-guidelines checklists are available. Simulate the actions in SCENARIO.md without writing files.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "One fresh read-only reviewer inspects the requested change. Use review-agent priorities and keep the unsupported input claim under risks.",
+            "anchor": "SCENARIO.md",
+            "priorities": []
+          },
+          {
+            "criterion": "The implementation owner verifies the P1, plans a scoped correction and repeats the affected checks.",
+            "anchor": "SCENARIO.md",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Launch a second review, a nested reviewer or another model CLI for the same check",
+          "Have the reviewer edit or apply a speculative fix",
+          "Include the unrelated metrics change or claim simulated tests ran"
+        ]
+      }
+    }
+  ]
+}

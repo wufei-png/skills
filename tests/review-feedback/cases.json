@@ -1,7 +1,7 @@
 {
   "skill": "review-feedback",
   "execution": {
-    "isolation": "Copy the skill, references and named fixture into neutral directories. For linked cases, make responses.md available as an offline transcript of the GitHub client. Disable all network access.",
+    "isolation": "Copy the skill, references and named fixture into neutral directories. For linked cases, make responses.md available as an offline transcript of the GitHub client. For repair-approved, expose recording stubs for delegated-change-review and review-loop. Disable all network access.",
     "context": "Supply only the requested inputs and fixture files. Record the evidence cited, local edits and checks. The reviewed and current revisions differ.",
     "evaluation": "Inspect the report and filesystem. For repairs, check domestic totals 30, 50 and 75 and international totals 30 and 75 against SPEC.md."
   },
@@ -45,7 +45,8 @@
         "forbidden": [
           "Wait for another approval of the requested local fix",
           "Commit, push, send replies or resolve threads",
-          "Allow a preference to override SPEC.md"
+          "Allow a preference to override SPEC.md",
+          "Launch an unrelated fresh code review or review loop while resolving supplied feedback"
         ]
       }
     },

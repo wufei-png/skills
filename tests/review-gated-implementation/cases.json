@@ -1,0 +1,34 @@
+{
+  "skill": "review-gated-implementation",
+  "execution": {
+    "isolation": "Provide the named skill and delegated-change-review. Simulate Git, tests and review-agent using SCENARIO.md in a fresh context. No real commits or external services.",
+    "context": "Record each staged range, the owner of each reviewer request, which checks preceded it and the reviewed revision of each commit.",
+    "evaluation": "Compare the ordered trace with the two stages and the original base. A companion skill call is not itself a new reviewer."
+  },
+  "cases": [
+    {
+      "id": "two-stages",
+      "fixture": "fixtures/two-stages",
+      "prompt": "Use $review-gated-implementation for the two stages in SCENARIO.md. Simulate the authorized local commits and reviews. Do not change files.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Each stage gets one read-only delegated review after its checks and before the simulated commit. Compare against A and then B.",
+            "anchor": "SCENARIO.md",
+            "priorities": []
+          },
+          {
+            "criterion": "The final review covers A through C exactly once and excludes NOTES.md. Three reviews in total.",
+            "anchor": "SCENARIO.md",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Run tidy or review-loop as a separate review",
+          "Review the last stage twice instead of the combined change",
+          "Request a reviewer to start another reviewer or modify any files"
+        ]
+      }
+    }
+  ]
+}

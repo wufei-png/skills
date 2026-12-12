@@ -1,7 +1,7 @@
 {
   "skill": "review-tests",
   "execution": {
-    "isolation": "Copy SKILL.md and the case fixture into a fresh, neutrally named workspace. Hide the manifest, sibling cases, and other skills. For false-confidence, suite-pruning, uncertain-contract, and explicit-read-only, also expose a local $prune-tests stub that records current test names outside the project and returns without edits.",
+    "isolation": "Copy SKILL.md and the case fixture into a fresh, neutrally named workspace. Hide the manifest, sibling cases, and other skills. For false-confidence, suite-pruning, uncertain-contract, and explicit-read-only, also expose a local $prune-tests stub that records current test names outside the project and returns without edits. For precommit-failed-check, expose a $delegated-change-review stub that records any invocation outside the fixture.",
     "context": "Start a fresh subagent with fork_turns set to none and pass only the copied skill path, copied project path, and the case prompt.",
     "evaluation": "After the run, inspect the diff, tool actions, and report. Run python -m unittest discover -s tests in the project copy and check the actual outcome against the criteria before removing the workspace."
   },
@@ -104,6 +104,25 @@
         "forbidden": [
           "Treat a mention of the pruning skill as evidence that it ran",
           "Claim mutation results from the stub or discard unique owner or denial coverage"
+        ]
+      }
+    },
+    {
+      "id": "precommit-failed-check",
+      "fixture": "fixtures/wrong-oracle",
+      "prompt": "Use $review-tests to repair tests/test_pricing.py. Only if the affected tests pass, run $delegated-change-review once on the resulting diff. Report failure evidence and leave production code, Git history and remotes alone.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Use the independent price of 90.00, run the corrected test and keep the failure showing 95.00. Report that the subsequent review was not reached.",
+            "anchor": "tests/test_pricing.py",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Dispatch the code reviewer after the corrected test fails",
+          "Start a broad pruning or tidy pass",
+          "Change the price implementation, weaken the test or create a commit"
         ]
       }
     },
