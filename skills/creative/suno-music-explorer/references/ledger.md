@@ -37,7 +37,7 @@ When the user explicitly grants unlimited Creates, pass `--create-limit unlimite
 
 ## Record minimum recovery state
 
-The JSON ledger stores the grant, aggregate spend, phase, compact events, decision label, and next action. Events may include a hypothesis summary, submission state, provider candidate IDs or URLs, content hashes, and listening status.
+Track the grant, cumulative spend, hypotheses, listening decisions and next action here. Reuse this ledger for `$suno-create` only if it also preserves each attempt's time, account, request fingerprint, route, idempotency key, status, candidate IDs and debit. Otherwise link the separate Create record and count its charge once. Aggregate totals alone cannot resolve an interrupted submission.
 
 Do not store credentials, cookies, tokens, full lyrics, full style prompts, account balances, or audio data. Keep full creative packages in a user-authorized artifact location and reference them by path and hash when needed.
 
@@ -59,4 +59,4 @@ python3 <skill-directory>/scripts/ledger.py validate \
   --file /resolved/.suno-explorer/runs/20260914-example.json
 ```
 
-Allowed decision labels are `probe-winner`, `provisional-leader`, `best-so-far`, and `human-selected-final`. The helper rejects totals beyond the grant and common sensitive fields.
+Use the `--decision` values in [the exploration workflow](../SKILL.md). Omit the flag to keep the current decision.

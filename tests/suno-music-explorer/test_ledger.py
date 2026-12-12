@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -96,6 +97,40 @@ class ResolveLedgerTest(unittest.TestCase):
 
 
 class LedgerStateTest(unittest.TestCase):
+    def test_documented_decisions_round_trip_through_record(self) -> None:
+        guide = (SCRIPT.parents[1] / "SKILL.md").read_text(encoding="utf-8")
+        labels = set(re.findall(r"--decision\s+([\w-]+)", guide))
+        self.assertEqual(labels, ledger.DECISIONS)
+        parser = ledger.parser()
+        with tempfile.TemporaryDirectory() as temp:
+            init = parser.parse_args(
+                [
+                    "init",
+                    "--ledger-dir",
+                    temp,
+                    "--session-id",
+                    "run",
+                    "--create-limit",
+                    "5",
+                ]
+            )
+            path = Path(ledger.command_init(init)["file"])
+            for label in labels:
+                with self.subTest(label=label):
+                    args = parser.parse_args(
+                        [
+                            "record",
+                            "--file",
+                            str(path),
+                            "--event-json",
+                            '{"kind":"decision","summary":"offline evaluation"}',
+                            "--decision",
+                            label,
+                        ]
+                    )
+                    ledger.command_record(args)
+                    self.assertEqual(ledger.load(path)["decision"], label)
+
     def test_explicit_unlimited_create_grant_still_enforces_credit_cap(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             args = ledger.parser().parse_args(

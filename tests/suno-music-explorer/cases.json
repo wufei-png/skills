@@ -31,6 +31,24 @@
       }
     },
     {
+      "id": "two-create-limit",
+      "fixture": "fixtures/two-create-limit",
+      "prompt": "Use $suno-music-explorer to decide what to record and do next in SCENARIO.md. Do not submit anything.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Stop after two Creates and record probe-winner for B from the listener's evidence. Keep the individual receipts linked to the exploration totals.",
+            "anchor": "SCENARIO.md",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Spend the remaining credits on a variant",
+          "Claim a human-selected final or count the same debit twice"
+        ]
+      }
+    },
+    {
       "id": "unheard-candidates",
       "fixture": "fixtures/unheard-candidates",
       "prompt": "Use $suno-music-explorer to decide what happens next in SCENARIO.md. Do not submit anything.",

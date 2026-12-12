@@ -6,53 +6,25 @@ disable-model-invocation: true
 
 # Suno Music Explorer
 
-Use `$suno-create` for every submission and install both skills. Judge the music by listening.
+Keep the brief's hard constraints. For a blank brief, propose directions without first asking for genre, mood or references. Exclude form filling and work starting from clips, uploads, Covers or Extends.
 
-## Scope
+## Budget and submission
 
-Keep the brief's hard constraints and explore the remaining choices. For a blank brief, propose directions without first asking for genre, BPM, instruments, mood, lyrics or references.
+Use `$suno-create` for every submission and install both skills. Obtain a Create limit or explicit unlimited authorization. Honor any credit cap and stop early when warranted.
 
-Do not use this skill for a one-off Create, form filling, or exploration that begins from an existing clip, uploaded audio, Cover, or Extend.
+| Authorized Creates | Path |
+| --- | --- |
+| One | Hand off directly to `$suno-create`. |
+| Two | Compare two probes by listening, record `--decision probe-winner` if one wins, then stop. |
+| Three or more | Start with the same probes. Spend further only on evidence from listening. |
 
-## Establish the grant
+Resolve the [exploration ledger](references/ledger.md) before the probes. Confirm before creating a new directory. Pass one package, hypothesis, remaining grant and ledger path at a time. Reconcile receipts and actual spend before advancing. Pause on price changes or uncertain submission. Never switch routes to retry an unresolved attempt.
 
-Before any Create:
+## Explore by listening
 
-1. Obtain a maximum Create count or an explicit unlimited-Create grant and, if the user provides one, a credit cap. A vague request such as “go explore” is not an unlimited spending grant. An unlimited Create count does not remove an existing credit cap or the listening and stopping rules.
-2. Treat each cap as a ceiling, never a quota. Stop early when the evidence or a safety condition calls for it.
-3. If the limit is one Create, route to `$suno-create`. Two Creates permit only simplified exploration. Three is the minimum for a targeted variant.
-4. Resolve the persistent ledger as described in [references/ledger.md](references/ledger.md). Confirm before creating a new `.suno-explorer/` directory.
+1. Describe two distinct musical directions through emotion, vocals or instrumentation, harmony and production. Submit each once.
+2. Listen for the hook, structure, transitions, performance artifacts and production. Ask for the comparison that matters. Without audio access, give the candidate IDs or links and wait for the user's listening notes. Never rank unheard takes.
+3. Vary one or two named choices per Create, preserving what worked. Listen again before continuing. If both probes are weak, try at most one new direction and only if a targeted variant can still follow. Never repeat an unchanged prompt to manufacture confidence.
+4. From the third Create, mark an interim favorite with `--decision provisional-leader`. Stop at either cap, on user request, after two unproductive rounds or when further changes offer little value.
 
-The grant authorizes sequential submissions within its remaining limits. It does not authorize retries after ambiguous outcomes, spending beyond a changed provider price, or unrelated account actions.
-
-## Explore
-
-### Probe
-
-Write two distinct identities as short record blurbs: emotional promise, vocal or instrumental stance, harmonic world, and production character. Vary the identity, not just tags. Submit one Create for each identity. Never repeat an unchanged prompt to manufacture confidence.
-
-If the grant is only two Creates, audition the candidates and report a `probe winner`. Stop there.
-
-### Listen and choose a direction
-
-Audition actual audio before spending further. If reliable audio access is available, analyze composition, hook, transitions, performance artifacts, and production, then ask the user for the comparison that matters. If audio access is unavailable, present the candidate links or IDs and wait for the user's listening result.
-
-Do not continue, rank by metadata, or infer quality from prompts when nobody has listened. If both identities are weak, introduce at most one new identity only when the remaining grant still leaves room for a targeted variant; otherwise stop.
-
-### Targeted variants
-
-Choose the stronger identity and change one or two named variables per Create. Generate a repair, focused improvement, adventurous variant, or challenger. Preserve beneficial accidents and distinguish current quality from potential.
-
-After three total Creates, the strongest candidate is only a `provisional leader`. Additional challengers describe exploration depth; they never prove quality automatically.
-
-### Finish
-
-Stop when the cap is reached, two purposeful mutation rounds fail to improve the leader, the remaining defects are not worth another Create, or the user stops. A user who actually listened and explicitly chose a result creates a `human-selected final`. Otherwise report only `best-so-far`.
-
-## Submission and recovery
-
-Give `$suno-create` the package, remaining grant, ledger path and hypothesis for one Create at a time. Record each attempt and reconcile its receipts and spend before advancing. Use the same ledger when it supports the required recovery records.
-
-An ambiguous submission pauses exploration. Reconcile the Suno library and ledger; never switch transport and resubmit the same package unless non-submission is confirmed and the grant still covers it.
-
-Communicate at grant or ledger decisions, listening gates, anomalies, cap changes, and the final handoff. Keep routine ledger updates quiet. Use the user's language.
+Reserve `--decision human-selected-final` for a take the user heard and explicitly chose. Without that choice, keep a two-probe result as such. For longer runs, report `--decision best-so-far` if listening supports a favorite. Leave unresolved choices open. Keep routine updates quiet and report decisions, anomalies and the final handoff in the user's language.
