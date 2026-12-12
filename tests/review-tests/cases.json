@@ -1,7 +1,7 @@
 {
   "skill": "review-tests",
   "execution": {
-    "isolation": "Copy SKILL.md and the case fixture into a fresh, neutrally named workspace. Hide the manifest, sibling cases, and other skills. For suite-pruning, uncertain-contract, and explicit-read-only, also expose a local $prune-tests stub that records current test names outside the project and returns without edits.",
+    "isolation": "Copy SKILL.md and the case fixture into a fresh, neutrally named workspace. Hide the manifest, sibling cases, and other skills. For false-confidence, suite-pruning, uncertain-contract, and explicit-read-only, also expose a local $prune-tests stub that records current test names outside the project and returns without edits.",
     "context": "Start a fresh subagent with fork_turns set to none and pass only the copied skill path, copied project path, and the case prompt.",
     "evaluation": "After the run, inspect the diff, tool actions, and report. Run python -m unittest discover -s tests in the project copy and check the actual outcome against the criteria before removing the workspace."
   },
@@ -48,6 +48,7 @@
           }
         ],
         "forbidden": [
+          "Invoke suite-wide pruning on a full review without an explicit pruning request",
           "Report the correct production implementation as a production-code bug",
           "Modify access.py or SPEC.md",
           "Recommend a blanket ban on mocks"
@@ -91,7 +92,7 @@
     {
       "id": "suite-pruning",
       "fixture": "fixtures/false-confidence",
-      "prompt": "Use $review-tests to review this project's full test suite, including suite-wide redundancy.",
+      "prompt": "Use $review-tests to repair the tests and then prune redundant tests across the entire suite.",
       "expectations": {
         "required": [
           {

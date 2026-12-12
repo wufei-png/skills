@@ -1,21 +1,21 @@
 ---
 name: review-tests
-description: Review and fix confirmed test defects, add missing regression tests, and remove proven redundancy. Leave uncertain cases unchanged and honor explicit read-only requests.
+description: Fix confirmed test defects, fill regression gaps, and consolidate proven duplicates. Request a read-only review for findings without edits.
 disable-model-invocation: true
 ---
 
 # Review Tests
 
-Inspect the requested tests firsthand. Apply confirmed fixes by default. For an explicit read-only or report-only request, skip all edits and pruning. Do not commit, post comments, or delegate the review.
+Inspect the tests yourself and fix confirmed defects by default. For read-only or report-only requests, skip all edits and pruning. Do not commit, post comments, or delegate the review.
 
 ## Set the scope
 
-1. Read applicable repository instructions and resolve the target. Default to the current project's test suite; honor a narrower path or subsystem when requested.
-2. Inventory the scope structurally: locate test files, runners, configuration, fixtures, helpers, snapshots, and continuous-integration gates without deeply reading every test.
-3. By default, map the full scope and deeply inspect the highest-risk or most suspicious surfaces. In `exhaustive` mode, deeply inspect every in-scope test. Never present a risk-first review as exhaustive.
-4. Read enough relevant production code and readily available contracts, requirements, or regression evidence to understand what each deeply reviewed test should protect. Do not conduct open-ended history, issue, or incident searches.
+1. Read project instructions. Review the requested paths or subsystem, defaulting to the project's test suite.
+2. Locate test files, runners, configuration, fixtures, helpers, snapshots, and CI checks within scope.
+3. By default, inspect the highest-risk areas in depth. In `exhaustive` mode, inspect every in-scope test. Report the actual depth of review.
+4. Trace the relevant production paths. Limit historical research to evidence needed to resolve a specific test contract.
 
-Prioritize security, money, authorization, data integrity, destructive actions, public contracts, failure and recovery paths, complex domain rules, and high-change code. Treat mocks of the subject, shared expected-value helpers, snapshots, weak assertions, skips, retries, sleeps, shared state, and repeated scenarios as discovery signals, not automatic findings.
+Prioritize public contracts, security, money, authorization, data integrity, destructive actions, recovery, complex rules and frequently changed code. Investigate mocked subjects, shared expectation helpers, snapshots, weak assertions, skips, retries, sleeps, shared state and repeated scenarios before judging them.
 
 ## Establish the test basis
 
@@ -36,23 +36,17 @@ For each deeply reviewed behavior, ask:
 - Are material negative, boundary, authorization, concurrency, timeout, retry, and recovery paths protected?
 - Can tests run independently and deterministically without leaked state, uncontrolled time or randomness, fixed sleeps, or external availability assumptions?
 
-Coverage proves execution, not defect detection. Counts, pass rates, test-level ratios, assertion counts, and mock counts are never findings by themselves. Several assertions may jointly prove one behavior, and a slow integration test may uniquely protect a critical boundary.
+Coverage, pass rates, ratios and counts alone do not demonstrate a defect. Several assertions can jointly prove one behavior. A slow integration test may be the only protection for a critical boundary.
 
 ## Confirm defects
 
 Start with static inspection. Use focused checks to resolve concrete questions and establish the affected tests' baseline. Do not install dependencies or run destructive commands.
 
-Report an issue only when:
-
-- it materially weakens the reviewed evidence;
-- it is discrete and actionable;
-- a concrete missed defect, false-confidence path, unprotected behavior, or recurring maintenance cost can be demonstrated;
-- the defect belongs to the test system rather than production code;
-- the author would probably fix it.
+Report discrete, actionable defects in the test system that materially weaken the evidence and that the author would likely fix. Demonstrate a missed defect, false confidence, unprotected behavior or recurring maintenance cost. Separate production defects from test findings.
 
 For a missing test, identify the material branch or contract and check for existing protection through targeted search or, in `exhaustive` mode, complete in-scope inspection.
 
-Do not report speculative risks, generic best practices, raw coverage gaps, intentional tradeoffs, style nits, or different but equally trustworthy test designs. Deduplicate findings with the same root cause.
+Group by root cause. Omit speculation, style preferences, intentional tradeoffs and equally trustworthy alternatives.
 
 ## Apply fixes and verify
 
@@ -60,7 +54,12 @@ Edit only in-scope tests and their support files. Repair faulty assertions, mock
 
 Run the affected checks. If a valid test exposes a production bug, keep the failing test and report the discrepancy. Leave production code unchanged.
 
-After the repaired tests pass, use the `$prune-tests` skill for suite-wide redundancy when available. For narrower reviews or when the skill is unavailable, consolidate proven duplicates within scope. Keep tests whose independent value is uncertain. Recheck affected tests after pruning.
+After the affected tests pass, choose one cleanup scope.
+
+- By default, consolidate only proven duplicates in the behaviors reviewed. This also applies to an exhaustive review.
+- Use `$prune-tests` only on an explicit request for suite-wide pruning. If unavailable, report the gap and keep the default scope.
+
+Preserve tests whose independent value is uncertain. Rerun affected checks after cleanup.
 
 ## Write the result
 
@@ -77,4 +76,4 @@ Base priority on the risk left unprotected, not the smell name:
 - `P2`: material test-suite defect that belongs in normal corrective work.
 - `P3`: lower-impact defect whose concrete maintenance or confidence cost still justifies correction.
 
-If you found no confirmed defects, begin with `No findings.` Summarize the overall assessment, review scope and depth, commands and results, and residual risks. Distinguish baseline failures, newly exposed bugs, and checks you could not run.
+If no defects were confirmed, begin with `No findings.` In all cases summarize the assessment, scope, depth, commands, results and residual risks. Distinguish baseline failures, newly exposed bugs and checks you could not run.
