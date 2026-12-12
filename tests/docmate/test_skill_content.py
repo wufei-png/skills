@@ -60,7 +60,9 @@ class SkillContentTests(unittest.TestCase):
         english = prose(SKILL)
         chinese = prose(SKILL_ZH)
 
-        assert "`docs-only ok` answer must not run Git/version checks." in english
+        self.assertIn(
+            "Do not run Git/version checks", decision_rows(SKILL)["docs-only ok"]
+        )
         english_code_check = decision_rows(SKILL)["must verify code"]
         assert "bounded search to read the relevant definition" in english_code_check
         assert (
@@ -71,7 +73,7 @@ class SkillContentTests(unittest.TestCase):
         self.assertIn(
             "source-to-output generation relationship is unknown, stop `auto`", english
         )
-        assert "`docs-only ok` 的回答不得执行 Git/版本核验" in chinese
+        self.assertIn("不得执行 Git/版本核验", decision_rows(SKILL_ZH)["docs-only ok"])
         chinese_code_check = decision_rows(SKILL_ZH)["must verify code"]
         assert "限定检索范围，读取相关定义" in chinese_code_check
         assert "至少一个实际使用、消费或合并路径" in chinese_code_check
@@ -99,10 +101,9 @@ class SkillContentTests(unittest.TestCase):
 
     def test_skill_has_gap_report_and_update_mode_rules(self):
         content = prose(SKILL)
-        self.assertIn(
-            "Answer directly from documentation with document evidence",
-            decision_rows(SKILL)["docs-only ok"],
-        )
+        docs_only = decision_rows(SKILL)["docs-only ok"]
+        self.assertIn("Cite the document", docs_only)
+        self.assertIn("stop", docs_only)
         assert "repair may run before the final answer" in content
         assert "a small doc-only fix" in content
         assert "source of truth for runtime behavior" in content
@@ -132,6 +133,9 @@ class SkillContentTests(unittest.TestCase):
             self.assertIn("untracked", entry)
             self.assertIn("`local development`", entry)
             self.assertIn("`unknown`", entry)
+            self.assertLess(
+                entry.index("`docs-only ok`"), entry.index("`defaults.update.mode`")
+            )
             self.assertIn("(references/update-workflow.md#gap-report)", entry)
             self.assertIn("defaults.update.mode", entry)
             for mode in ("ask", "auto", "off"):
