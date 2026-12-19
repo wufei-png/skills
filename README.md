@@ -30,7 +30,7 @@ Copy a Chinese prompt for engineering, image commissions, games or music from th
 
 [Read the Chinese usage guide](./docs/usage-guide.md) for examples, combinations and stopping points. See the [catalog](#catalog) for every installable skill.
 
-[Choosing pstack skills for Codex](./docs/pstack.md) (Chinese) covers optional upstream installs for design history, retry safety and English PR drafts.
+To trace design decisions, check retries or edit English PR drafts, see the [pstack guide for Codex](./docs/pstack.md) (Chinese).
 
 | Task | Start here |
 | --- | --- |
