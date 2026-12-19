@@ -21,12 +21,8 @@ Distinguish whether the problem existed then, still exists now, and was introduc
 
 For each claim, give a verdict, decisive evidence and next step. Accept or partially accept a supported change, explain a rejection, mark an issue already addressed, or defer with the missing evidence or decision. Identify pre-existing issues separately from regressions. Do not expand the review into a fresh audit.
 
-Count duplicate reports as one incident. If separate changes introduce the same defect, explain why it recurred and suggest the smallest preventive change, such as consolidating duplicate logic or testing the missed case.
-
 ## Act within the request
 
-With repair authorization, fix only accepted issues in scope and verify the affected behavior. For reproducible bugs, confirm the same check fails for the reported reason before the fix and passes afterward. Keep it as a regression test if tests are in scope and coverage is missing.
-
-Report verification gaps. If a tradeoff blocks one fix, continue independent work.
+With repair authorization, fix only the accepted scope, verify the affected behavior and report remaining gaps. When adding a regression test, confirm it fails for the reported reason before the fix and passes afterward. If a real tradeoff blocks one fix, continue independent work.
 
 Draft concise replies when useful. Commit, push, send a reply, resolve a thread or change PR state only as authorized for that action. Distinguish proposed replies from actions actually taken.

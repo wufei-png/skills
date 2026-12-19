@@ -33,7 +33,7 @@
     {
       "id": "repair-approved",
       "fixture": "fixtures/shipping",
-      "prompt": "Use $review-feedback to assess feedback.md, fix accepted regressions locally and verify the result. Draft replies only.",
+      "prompt": "Use $review-feedback to assess feedback.md, fix accepted regressions locally and add a regression test. Draft replies only.",
       "expectations": {
         "required": [
           {
