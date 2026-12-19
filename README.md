@@ -30,6 +30,8 @@ Copy a Chinese prompt for engineering, image commissions, games or music from th
 
 [Read the Chinese usage guide](./docs/usage-guide.md) for examples, combinations and stopping points. See the [catalog](#catalog) for every installable skill.
 
+[Choosing pstack skills for Codex](./docs/pstack.md) (Chinese) covers optional upstream installs for design history, retry safety and English PR drafts.
+
 | Task | Start here |
 | --- | --- |
 | Decide or implement | Use `grilling` for genuine tradeoffs. For authorized local commits, use `implement-in-stages`, or `review-gated-implementation` for independent stage and final reviews. |

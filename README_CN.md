@@ -30,6 +30,8 @@ Codex 定时任务的安装与已有任务升级见[安装指南](./skills/produ
 
 [中文使用指南](./docs/usage-guide.md) 按日常任务说明如何选用、组合以及何时停止。全部可安装项见 [Skill 索引](#skill-索引)。
 
+需要追溯设计动机、检查重试行为或润色英文 PR 时，见 [pstack 选装指南](./docs/pstack.md)。
+
 | 任务 | 从这里开始 |
 | --- | --- |
 | 决策和实施 | 真实取舍用 `grilling`。已授权分阶段本地提交时用 `implement-in-stages`。每阶段和最终整体都需要审查时用 `review-gated-implementation`。 |
