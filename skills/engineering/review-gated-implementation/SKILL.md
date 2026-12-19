@@ -32,9 +32,12 @@ If implementation evidence invalidates the plan, revise only unfinished stages.
 
 Work one stage at a time in the current tree. Isolate the stage diff from any other staged work. Never stage or commit unrelated pre-existing changes.
 
+For a bug fix, reproduce the failure before editing when feasible. After the fix, rerun the same input and a nearby case that should stay unchanged.
+
 For each stage:
 
 1. Record `STAGE_BASE=$(git rev-parse HEAD)`, implement only that stage, and run its checks.
+   Verify the promised result directly. Captured arguments prove forwarding. To verify rendering, inspect the output from that run. If a required check is blocked, report the gap and leave the stage uncommitted.
 2. Stage and inspect the exact diff to commit.
 3. Use `$delegated-change-review` on that staged diff with the stage goal, acceptance criteria, non-goals, `STAGE_BASE`, and check results.
 4. If there are accepted fixes, restage them, inspect the commit diff, and rerun the stage checks. Commit after one completed review or an explicit waiver from the user.
