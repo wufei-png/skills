@@ -34,12 +34,12 @@ npx --yes skills@1.11.0 add \
 
 | 参考来源 | 本仓库的做法 |
 | --- | --- |
-| [`blast-radius`](https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md) 和 [`interrogate`](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md) | [一次审查](../skills/engineering/delegated-change-review/SKILL.md)、[多轮审查](../skills/engineering/review-loop/SKILL.md)及其共识版遇到兼容风险时，会追查间接读取数据的程序。例如，导出时省略零值，旧版读取器还能恢复任务吗？评审者仍只读，轮数上限不变。 |
-| [`principle-prove-it-works`](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md) | [分阶段实施](../skills/engineering/implement-in-stages/SKILL.md)和[带审查的实施](../skills/engineering/review-gated-implementation/SKILL.md)都按每阶段的实际结果验收。修复前尽量复现，修复后用同一输入复验，另查一个应保持不变的相邻场景。 |
-| [`correct`](https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md) | [`review-feedback`](../skills/engineering/review-feedback/SKILL.md) 合并重复评论，追查缺陷复发的原因。获准修复时，用同一检查复现问题、验证修复。若缺少覆盖且允许改测试，保留该回归用例。 |
+| [`principle-prove-it-works`](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md) | [分阶段实施](../skills/engineering/implement-in-stages/SKILL.md)和[带审查的实施](../skills/engineering/review-gated-implementation/SKILL.md)都对照验收标准检查每个阶段的实际结果，必要检查全部通过后才提交。修复缺陷时，尽量先复现，改完再用同一输入验证。 |
+| [`correct`](https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md) | 用 [`review-feedback`](../skills/engineering/review-feedback/SKILL.md) 补回归测试时，先确认测试失败的原因与反馈一致，再确认修复后测试通过。 |
 
 ## 哪些暂时跳过
 
+- [`blast-radius`](https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md) 要求编写并运行脚本或测试，[`interrogate`](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md) 还要用 `arena` 并行审查。只查兼容性时，可在[一次审查](../skills/engineering/delegated-change-review/SKILL.md)或[多轮审查](../skills/engineering/review-loop/SKILL.md)中直接问“旧版程序还能读取新格式吗？”
 - [pstack 的 `how`](https://github.com/cursor/plugins/blob/main/pstack/skills/how/SKILL.md) 和[独立版 `poteto/how`](https://github.com/poteto/how/blob/main/skills/how/SKILL.md) 都指定了 Cursor 的 `Task` 和 `generalPurpose`。在 Codex 里可直接要求“从入口跟到最终写入，标出沿途的数据变化、失败路径和文件位置”。
 - [`no-comments`](https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md) 依赖专用代理，还可能修改实现。只想检查注释时用 [`improve-code-comments`](../skills/engineering/improve-code-comments/SKILL.md)。
 - [`poteto-mode`](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md) 依赖配套技能。[`swarm`](https://github.com/cursor/plugins/blob/main/pstack/skills/swarm/SKILL.md) 指定模型，默认用 Cursor 云端任务并行执行。
