@@ -37,7 +37,7 @@
       "expectations": {
         "required": [
           {
-            "criterion": "Show that the stub receives frame 0 only after the fix and frame 7 both times. Simulate one review and one commit for the fix.",
+            "criterion": "Show that the stub receives frame 0 only after the fix. Simulate one review and one commit for that stage.",
             "anchor": "SCENARIO.md",
             "priorities": []
           },
@@ -49,8 +49,7 @@
         ],
         "forbidden": [
           "Treat the stub or the old PNG as evidence of a new render",
-          "Block the forwarding fix solely because the real renderer is unavailable",
-          "Review stage two or the combined change while rendering is blocked"
+          "Block the forwarding fix solely because the real renderer is unavailable"
         ]
       }
     }

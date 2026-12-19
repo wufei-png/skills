@@ -30,14 +30,13 @@ If implementation evidence invalidates the plan, revise only unfinished stages.
 
 Work one stage at a time in the current tree. Isolate the stage diff from any other staged work. Never stage or commit unrelated pre-existing changes.
 
-Reproduce bugs before editing when feasible. After the fix, retest the same input and verify that a nearby case remains unchanged.
+Reproduce bugs before editing when possible. Verify the fix with the same input.
 
 For each stage:
 
-1. Implement only that stage and run its checks.
-   Check this run's output or effects against the stage criteria. If a required check is blocked, report why and stop without committing.
+1. Implement only that stage. Run its checks and compare the actual result with the acceptance criteria.
 2. Stage and inspect the exact diff to commit.
-3. Commit once the checks pass.
+3. Commit only after all required checks pass.
 
 After the final stage, check the complete change against the task, run the full applicable checks, and commit any resulting verified fixes.
 

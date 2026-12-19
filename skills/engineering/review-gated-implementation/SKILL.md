@@ -32,17 +32,17 @@ If implementation evidence invalidates the plan, revise only unfinished stages.
 
 Work one stage at a time in the current tree. Isolate the stage diff from any other staged work. Never stage or commit unrelated pre-existing changes.
 
-Reproduce bugs before editing when feasible. After the fix, retest the same input and verify that a nearby case remains unchanged.
+Reproduce bugs before editing when possible. Verify the fix with the same input.
 
 For each stage:
 
-1. Record `STAGE_BASE=$(git rev-parse HEAD)`, implement only that stage, and run its checks.
-   Check this run's output or effects against the stage criteria. If a required check is blocked, report why and stop without committing.
+1. Record `STAGE_BASE=$(git rev-parse HEAD)` and implement only that stage. Run its checks and compare the actual result with the acceptance criteria.
 2. Stage and inspect the exact diff to commit.
-3. Use `$delegated-change-review` on that staged diff with the stage goal, acceptance criteria, non-goals, `STAGE_BASE`, and check results.
-4. If there are accepted fixes, restage them, inspect the commit diff, and rerun the stage checks. Commit after one completed review or an explicit waiver from the user.
+3. Use `$delegated-change-review` once on the staged diff. Include the stage goal, acceptance criteria, non-goals, `STAGE_BASE`, and check results.
+4. If the review leads to fixes, restage them, inspect the updated diff, and rerun the stage checks.
+5. Commit only after all required checks pass and the review is either complete or explicitly waived by the user.
 
-After the final stage, check the complete task and run the full applicable checks. Use `$delegated-change-review` once on the task-related change from `START_BASE`, rerun the checks after accepted fixes, and commit any remaining fixes.
+After the final stage, verify the complete change against the task and run all applicable checks. Use `$delegated-change-review` once on the task-related diff from `START_BASE`. Rerun the checks after any fixes and commit only if they pass.
 
 ## Report
 
