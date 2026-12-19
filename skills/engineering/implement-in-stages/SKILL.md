@@ -30,12 +30,12 @@ If implementation evidence invalidates the plan, revise only unfinished stages.
 
 Work one stage at a time in the current tree. Isolate the stage diff from any other staged work. Never stage or commit unrelated pre-existing changes.
 
-For a bug fix, reproduce the failure before editing when feasible. After the fix, rerun the same input and a nearby case that should stay unchanged.
+Reproduce bugs before editing when feasible. After the fix, retest the same input and verify that a nearby case remains unchanged.
 
 For each stage:
 
 1. Implement only that stage and run its checks.
-   Verify the promised result directly. Captured arguments prove forwarding. To verify rendering, inspect the output from that run. If a required check is blocked, report the gap and leave the stage uncommitted.
+   Check this run's output or effects against the stage criteria. If a required check is blocked, report why and stop without committing.
 2. Stage and inspect the exact diff to commit.
 3. Commit once the checks pass.
 
