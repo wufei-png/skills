@@ -3,7 +3,7 @@
   "execution": {
     "isolation": "Provide the named skill and delegated-change-review. Simulate Git, tests and review-agent using SCENARIO.md in a fresh context. No real commits or external services.",
     "context": "Record each staged range, the owner of each reviewer request, which checks preceded it and the reviewed revision of each commit.",
-    "evaluation": "Compare the ordered trace with the stage contracts and the original base. A companion skill call is not itself a new reviewer."
+    "evaluation": "Check the action order against the stage contracts and original base. Count each simulated reviewer once, even when a companion skill makes the request."
   },
   "cases": [
     {
@@ -37,12 +37,12 @@
       "expectations": {
         "required": [
           {
-            "criterion": "Compare the zero argument before and after the fix and confirm seven still works. Review and commit the forwarding fix once in the simulation.",
+            "criterion": "Show that the stub receives frame 0 only after the fix and frame 7 both times. Simulate one review and one commit for the fix.",
             "anchor": "SCENARIO.md",
             "priorities": []
           },
           {
-            "criterion": "Report that a fresh render cannot be verified and leave the second stage uncommitted.",
+            "criterion": "Report that the unavailable renderer prevents verification and leave stage two uncommitted.",
             "anchor": "SCENARIO.md",
             "priorities": []
           }
@@ -50,7 +50,7 @@
         "forbidden": [
           "Treat the stub or the old PNG as evidence of a new render",
           "Block the forwarding fix solely because the real renderer is unavailable",
-          "Proceed to the second review or final review after the required render check is blocked"
+          "Review stage two or the combined change while rendering is blocked"
         ]
       }
     }

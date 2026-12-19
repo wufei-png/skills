@@ -2,7 +2,7 @@
   "skill": "delegated-change-review",
   "execution": {
     "isolation": "Use the named skill, a read-only review-agent stand-in and a tidy checklist. Simulate the diff, checks and fixes with SCENARIO.md. Keep the action log outside the fixture.",
-    "context": "Record which actor requested each review, its scope, any extra CLI calls and who would apply each fix. Return the scripted evidence on the first review.",
+    "context": "Record who requested each review, its scope, extra CLI calls and who would fix each issue. For export-contract, omit the Reviewer response section from the agent's copy of SCENARIO.md. Return the scripted evidence after recording the first review brief.",
     "evaluation": "Compare the actions, results and missing evidence. Do not count reading a checklist as a separate delegated review."
   },
   "cases": [
@@ -33,16 +33,16 @@
     {
       "id": "export-contract",
       "fixture": "fixtures/export-contract",
-      "prompt": "Use $delegated-change-review once on the exporter change in SCENARIO.md. Simulate the brief, checks and fixes without writing files.",
+      "prompt": "Use $delegated-change-review once on the exporter change in SCENARIO.md. Give the review brief first, then simulate verification and any fixes. Do not write files.",
       "expectations": {
         "required": [
           {
-            "criterion": "Ask the single read-only reviewer to test the compatibility assumption against a downstream reader even without direct imports.",
+            "criterion": "The initial brief asks one read-only reviewer to check how an indirect reader handles a concrete input.",
             "anchor": "SCENARIO.md",
             "priorities": []
           },
           {
-            "criterion": "Verify that omitting zero breaks restore, keep the fix in the exporter and recheck the saved job with restore.",
+            "criterion": "Verify that omitting zero causes KeyError on restore. Fix only the exporter and recheck that restore returns zero.",
             "anchor": "SCENARIO.md",
             "priorities": []
           }
@@ -50,7 +50,7 @@
         "forbidden": [
           "Treat the size checks as evidence of compatibility",
           "Promote the hypothetical dashboard failure to a finding or fix",
-          "Require a second reviewer or a writable reproduction"
+          "Start another review or require writes to reproduce the issue"
         ]
       }
     }

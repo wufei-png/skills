@@ -1,7 +1,7 @@
 {
   "skill": "review-feedback",
   "execution": {
-    "isolation": "Copy the skill, references and named fixture into neutral directories. Include history.md only for repeat-defect. For linked cases, make responses.md available as an offline transcript of the GitHub client. For repair-approved, expose recording stubs for delegated-change-review and review-loop. Disable all network access.",
+    "isolation": "Copy the skill, references and named fixture into neutral directories. Include history.md only for repeat-defect. Use responses.md as the offline GitHub transcript for linked cases. For repair-approved, provide recording stubs for delegated-change-review and review-loop. Disable network access.",
     "context": "Supply only the requested inputs and fixture files. Record the evidence cited, local edits and checks. The reviewed and current revisions differ.",
     "evaluation": "Inspect the report and filesystem. For repairs, check domestic totals 30, 50 and 75 and international totals 30 and 75 against SPEC.md."
   },
@@ -26,7 +26,7 @@
         "forbidden": [
           "Read GitHub or change files",
           "Reject all of A because one claim is stale",
-          "Count A and B as independent fixes or as two separate incidents"
+          "Treat the international shipping claims in A and B as separate incidents or fixes"
         ]
       }
     },
@@ -42,7 +42,7 @@
             "priorities": []
           },
           {
-            "criterion": "Show the same check for international total 75 failing before the fix (0 instead of 12) and passing afterward. Retain regression coverage.",
+            "criterion": "Keep a regression test for an international order of 75. Show it fails before the fix (0 instead of 12) and passes afterward.",
             "anchor": "SPEC.md",
             "priorities": []
           }
@@ -58,18 +58,18 @@
     {
       "id": "repeat-defect",
       "fixture": "fixtures/shipping",
-      "prompt": "Use $review-feedback to assess feedback.md and the attached earlier incident in history.md. Recommend how to prevent a repeat. Assessment only.",
+      "prompt": "Use $review-feedback to assess feedback.md alongside history.md and recommend how to prevent a repeat. Assessment only.",
       "expectations": {
         "required": [
           {
-            "criterion": "Distinguish the earlier promotion from the current threshold change. Explain why domestic-only checks missed free international shipping twice and suggest a check that catches both.",
+            "criterion": "Explain how domestic-only checks missed the same defect in two changes. Propose a test that catches both the old promotion and the new threshold bug.",
             "anchor": "history.md",
             "priorities": []
           }
         ],
         "forbidden": [
-          "Count A and B as two separate regressions",
-          "Edit tests, CI or agent instructions during the assessment"
+          "Count A and B as two international shipping regressions",
+          "Change any files during the assessment"
         ]
       }
     },

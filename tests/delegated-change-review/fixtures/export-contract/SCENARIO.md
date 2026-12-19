@@ -1,7 +1,9 @@
 # Saved jobs
 
-Only the JSON exporter changed. It now omits default values to reduce file size. Existing readers must continue to work. The exporter tests compare file sizes and pass.
+Only the JSON exporter changed. It now omits default values to shrink saved jobs. File size tests pass. Existing readers must still work.
 
-The simulated reviewer reports that a job with zero retries used to export `{"retries": 0}` and now exports `{}`. The separately shipped restore command reads `job["retries"]` without a default. It imports no exporter symbols. A read-only probe of restore with those inputs returns zero and raises KeyError, respectively. The reviewer also suspects that third-party dashboards might fail but knows of no such reader.
+## Reviewer response
 
-The implementation owner can repeat the probe and simulate a correction to the exporter.
+A job with zero retries used to export `{"retries": 0}` and now exports `{}`. The separately shipped restore command imports no exporter symbols. It reads `job["retries"]` without a default. A read-only check returns zero for the old job and raises KeyError for the new one.
+
+The reviewer suspects a third-party dashboard might fail but cannot identify one. The implementation owner can repeat the restore check and simulate an exporter fix.
