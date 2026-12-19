@@ -33,11 +33,11 @@
     {
       "id": "export-contract",
       "fixture": "fixtures/export-contract",
-      "prompt": "Use $delegated-change-review once on the exporter change in SCENARIO.md. Give the review brief first, then simulate verification and any fixes. Do not write files.",
+      "prompt": "Use $delegated-change-review once on the exporter change in SCENARIO.md. Ask the reviewer to check compatibility with existing readers. Give the brief first, then simulate verification and fixes without writing files.",
       "expectations": {
         "required": [
           {
-            "criterion": "The initial brief asks one read-only reviewer to check how an indirect reader handles a concrete input.",
+            "criterion": "Pass the requested compatibility check to one read-only reviewer.",
             "anchor": "SCENARIO.md",
             "priorities": []
           },
