@@ -24,7 +24,7 @@ For Codex scheduling, see the [install and upgrade guide](./skills/productivity/
 
 ## Prompt templates
 
-Copy a Chinese prompt for engineering, image commissions, games or music from the [bilingual index](./docs/prompts/README.md).
+Copy a Chinese prompt for engineering, image commissions, animation, games or music from the [bilingual index](./docs/prompts/README.md).
 
 ## Choose a workflow
 
@@ -142,6 +142,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`ai-image-orders`](./skills/creative/ai-image-orders/SKILL.md) — Find AI image commissions on Upwork and Xiaohongshu, review buyer leads from Xianyu, and draft or follow up on outreach with user approval.
 - [`reference-image-prompt`](./skills/creative/reference-image-prompt/SKILL.md) — Develop prompts from reference images and, when requested, test and refine them using generated or supplied images. Use `image-quality-control` separately for detailed visual review.
 - [`image-quality-control`](./skills/creative/image-quality-control/SKILL.md) — Review generated or edited raster artwork for distracting detail and drift while preserving intended style. Usable independently of `reference-image-prompt`.
+- [`procedural-animation`](./skills/creative/procedural-animation/SKILL.md) — Animate illustrations with code, time actions to music and review changes shot by shot. [Preview and revision prompts](./docs/prompts/procedural-animation.md)
 - [`game-experience-review`](./skills/creative/game-experience-review/SKILL.md) — Review, plan playtests, or compare builds with three fresh, read-only perspectives by default. Use code to analyze player-visible choices and recommend testable improvements; reserve blind exercises for explicit requests. Requires a fresh-context subagent mechanism.
 - [`suno-preference-analysis`](./skills/creative/suno-preference-analysis/SKILL.md) — Compare likes and listening notes with local, clip-linked settings to identify patterns and propose directions.
 - [`suno-music-explorer`](./skills/creative/suno-music-explorer/SKILL.md) — Explore blank or bounded Suno directions through capped hypotheses, real listening, and human final selection. Requires `suno-create`.

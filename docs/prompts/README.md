@@ -23,9 +23,10 @@ Copy a Chinese prompt and fill in the angle-bracket placeholders. Remove the `[�
 - [技术文档修订与交付清稿 / Technical editing and delivery cleanup](./revise-technical-writing.md)
 - [提示词改动评估 / Prompt change evaluation](./evaluate-prompt-change.md)
 
-## 图片 / Images
+## 图片与动画 / Images and animation
 
 - [图片委托与回复跟进 / Image commissions and replies](./ai-image-orders.md)
+- [插画动画与样片修订 / Animate illustrations and revise previews](./procedural-animation.md)
 
 ## 游戏 / Games
 

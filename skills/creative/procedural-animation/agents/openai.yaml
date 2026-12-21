@@ -1,0 +1,7 @@
+interface:
+  display_name: "插画动态设计"
+  short_description: "为插画和音乐视频设计自然动作，按时间线核对样片与逐镜取舍"
+  default_prompt: "用 $procedural-animation 根据画面和时间线设计动作，保留指定的静止区域，按我的要求给出方案、制作样片或复核修改。"
+
+policy:
+  allow_implicit_invocation: false
