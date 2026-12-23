@@ -64,6 +64,7 @@ class SkillRepositoryContractTest(unittest.TestCase):
         review_paths = {
             "review-tests",
             "review-feedback",
+            "follow-up-pr",
             "prune-tests",
             "review-agent",
             "tidy",
@@ -87,6 +88,11 @@ class SkillRepositoryContractTest(unittest.TestCase):
                 ["review-tests", "delegated-change-review"],
             ),
             ("review-changes", "复核已有意见", ["review-feedback"]),
+            ("pr-feedback", "处理全部意见并保留线程状态", ["review-feedback"]),
+            ("pr-feedback", "首次检查并修复", ["review-feedback"]),
+            ("pr-feedback", "接着查新增意见", ["follow-up-pr"]),
+            ("pr-feedback", "继续跟进并处理拒绝项", ["follow-up-pr"]),
+            ("pr-feedback", "只处理上面给出的意见", ["review-feedback"]),
         ]
         for filename, heading, expected in examples:
             with self.subTest(template=filename, heading=heading):

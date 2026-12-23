@@ -34,6 +34,7 @@ EXPECTED_SKILLS = {
     "delegated-change-review",
     "docmate",
     "docs-context-curator",
+    "follow-up-pr",
     "game-experience-review",
     "godot-silent-review",
     "grilling",
