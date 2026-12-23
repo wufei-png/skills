@@ -1,8 +1,7 @@
 # 设计决策
 
 ```text
-我想实现 <目标>。先核对相关实现和资料，找出必须保留的行为与已确认约束。
-用 $grilling 收敛取舍。本轮交付待确认的方案，写清关键决定、改动范围和验收方式。
+用 $grilling 为 <目标> 制定方案，写清改动范围和验收方式。本轮只做设计。
 ```
 
 对应 Skill 为 [grilling](../../skills/productivity/grilling/SKILL.md)。
