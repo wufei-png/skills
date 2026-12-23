@@ -7,8 +7,11 @@
 
 ## 审查与交付
 
-生成最终提示词时，按任务和授权选择下面的内容，删除说明和无关选项。
+按授权选用，填入范围。审查和 PR 交付各保留一种方式。
 
-- 只选一种代码审查方式。普通改动定向自审，复杂改动用 $delegated-change-review 做一次独立审查并复验采纳项。
-- 需要精简时可用 $code-simplifier。新增测试较多时用 $review-tests 限定到本次涉及的测试，只要意见时明确写“只读”。
-- 写明交付物和待谁确认。只准备文案时，用 $create-github-pr 在本地拟稿，不推送、不创建 PR。获准发布时写明目标分支及 Draft 或正式 PR。
+- 自审 <关键路径>。
+- 用 $delegated-change-review 审查 <改动范围>。
+- 用 $code-simplifier 精简 <实现范围>。
+- 用 $review-tests 检查 <测试范围>。
+- 用 $create-github-pr 准备本地草稿。
+- 用 $create-github-pr 推送到 <来源仓库和分支>，向 <上游仓库和目标分支> 创建 <Draft 或正式 PR>。

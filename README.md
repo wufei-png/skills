@@ -92,7 +92,7 @@ Install the skills for the passes you use.
 
 Feedback Elicitor v5.0.0 declares `suno-style-prompt-builder` and `suno-band-profile-manager` as package dependencies. Take review uses `--no-write` for diagnosis. [Upstream manifest](https://github.com/zarlor/suno-band-manager/blob/v5.0.0/src/skills/suno-feedback-elicitor/bmod.toml)
 
-For a songbook that uses batch approvals and a lyric diff report, use the [optional project prompt](./docs/prompts/music-review.md).
+To edit a batch of songs and review lyric diffs only for uncertain changes, use the [optional project prompt](./docs/prompts/music-review.md).
 
 ## Validate
 

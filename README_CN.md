@@ -92,7 +92,7 @@ npx skills@latest add wufei-png/skills \
 
 Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` 和 `suno-band-profile-manager` 两项依赖。试听诊断使用 `--no-write` 调用 Feedback。[上游安装清单](https://github.com/zarlor/suno-band-manager/blob/v5.0.0/src/skills/suno-feedback-elicitor/bmod.toml)
 
-曲库项目需要批次审批和歌词差异报告时，可选用[项目提示词模板](./docs/prompts/music-review.md)。
+批量修订歌词和配置、仅对存疑项生成差异报告时，可用[项目提示词模板](./docs/prompts/music-review.md)。
 
 ## 校验
 
