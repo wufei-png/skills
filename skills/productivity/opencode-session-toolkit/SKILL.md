@@ -6,22 +6,7 @@ disable-model-invocation: true
 
 # OpenCode Session Toolkit
 
-Run the bundled read-only CLI from this skill's directory:
-
-```bash
-./scripts/opencode_sessions.py --help
-```
-
-Run `doctor` before the first query or after an OpenCode upgrade to check legacy schema support. Check `<command> --help` for unfamiliar options and prefer JSON when another tool consumes stdout.
-
-| Need                          | Command           |
-| ----------------------------- | ----------------- |
-| Verify the database is usable | `doctor`          |
-| Find sessions by metadata     | `list`            |
-| Read one transcript           | `show SESSION_ID` |
-| Find literal text             | `search TEXT`     |
-| Write an archive              | `export`          |
-| Diagnose fields or indexes    | `schema`          |
+Use the bundled read-only CLI, `./scripts/opencode_sessions.py`. Run `doctor` before the first query or after an OpenCode upgrade to check legacy schema support. Use `--help` for commands and options. Prefer JSON for downstream tools.
 
 ## Safety
 

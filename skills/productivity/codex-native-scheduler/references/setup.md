@@ -30,6 +30,17 @@ python $scheduler_cli doctor
 Use the same script for each subcommand. For a custom state directory, pass
 `--state-dir PATH` before the subcommand.
 
+## Queue example
+
+For a global install on macOS or Linux, run the script by path.
+
+```sh
+scheduler_cli="$HOME/.agents/skills/codex-native-scheduler/scripts/codex-schedule"
+python3 "$scheduler_cli" create --name progress-check --every 1h \
+  --session-mode queue_existing --prompt-file ./check.txt
+python3 "$scheduler_cli" status progress-check
+```
+
 ## Upgrade existing jobs
 
 Install in place to preserve the absolute `runner_entrypoint` shown by `show JOB`.

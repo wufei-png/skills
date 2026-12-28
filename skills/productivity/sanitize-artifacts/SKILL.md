@@ -16,15 +16,11 @@ Remove production residue from visible content and, when applicable, hidden cont
 
 ## Decide What Belongs
 
-Classify each candidate item by its value to the audience:
+Keep what the audience needs, including assumptions, compatibility limits, warnings, citations, attribution, license notices, provenance, required disclosures and accessibility content.
 
-1. **Audience content:** keep it and improve its clarity when needed.
-2. **Production guidance:** apply it through the artifact's structure, wording, defaults, and examples without exposing the instruction itself.
-3. **Production residue:** remove prompt text, conversation history, intermediate reasoning, corrective feedback, avoided approaches, tool narration, scaffolding, and examples that were supplied only to communicate intent.
+Apply production guidance through the artifact’s structure and wording. Remove prompt fragments, review history, scaffolding and examples used only to convey intent.
 
-Remove phrases like "as requested" or "the prompt says" when they only describe production.
-
-Preserve assumptions, compatibility limits, safety or legal warnings, citations, copyright and license notices, attribution, provenance, required disclosures, accessibility content, and anything else the audience needs for correct or safe use. Keep purely internal implementation or production constraints out of the deliverable. Remove only clearly accidental credentials or personal or confidential data that the audience does not need. When intent is uncertain, preserve it and report the uncertainty or ask for confirmation.
+Remove credentials or private data only when clearly accidental and unnecessary for the audience. Preserve uncertain material and flag it for review.
 
 ## Inspect the Whole Artifact
 

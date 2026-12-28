@@ -23,14 +23,7 @@ Run this skill's `scripts/codex-schedule` with Python 3.11+. See
 ## Create and verify
 
 Use one schedule and one prompt source. Check `list` before recreating a job.
-For a global install on macOS or Linux, run the script by path.
-
-```sh
-scheduler_cli="$HOME/.agents/skills/codex-native-scheduler/scripts/codex-schedule"
-python3 "$scheduler_cli" create --name progress-check --every 1h \
-  --session-mode queue_existing --prompt-file ./check.txt
-python3 "$scheduler_cli" status progress-check
-```
+See the [queue example](references/setup.md#queue-example) for a global install.
 
 Check the target, next due time, and native registration in `status JOB`.
 Use `--stop-when` only when the user authorizes the chat to verify a condition
