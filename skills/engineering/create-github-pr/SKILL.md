@@ -12,7 +12,9 @@ Prepare locally unless the user requests publication, including a draft PR.
 
 Identify the source and target repositories, branches and tip SHAs. Use the requested base, then the known parent of a stacked PR, then the repository default. Before creating a PR, look for an open one with the same source and target. Return its URL and note any head mismatch. Update it only on request.
 
-Check the target's contribution rules, PR template, title checks, and AI policy. Derive commit messages and PR titles separately from applicable rules or recent examples. Disclose actual AI participation and human review as required. Share private prompts, session details, or logs only if allowed and authorized. If policy blocks submission, report the reason and do the preparation it permits.
+Check the target's contribution rules, PR template, title checks, and AI policy. Derive commit messages and PR titles separately from applicable rules or recent examples. Share private prompts, session details, or logs only if allowed and authorized. If policy blocks submission, report the reason and do the preparation it permits.
+
+Include an AI disclosure in the PR description only when the target repository requires one. Keep it brief. Prefer `AI-assisted.` or `AI-assisted, human-reviewed.`.
 
 ## Prepare the PR
 
