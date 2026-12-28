@@ -39,13 +39,22 @@ Codex 定时任务的安装与已有任务升级见[安装指南](./skills/produ
 | 复核收到的意见 | `review-feedback` 逐条核实评论或报告，获准后才改文件。 |
 | 继续跟进 PR | `follow-up-pr` 对照上轮记录检查新反馈、CI 和合并阻塞。需要裁决评论时配套安装 `review-feedback`。 |
 | 检查测试 | `review-tests` 默认修复已确认的问题。只要意见时写明只读。精简全套测试需明确提出。 |
-| 贡献开源项目 | `plan-upstream-contributions` 筛选任务、生成提示词。`create-github-pr` 在本地准备 PR，按要求发布。 |
+| 贡献开源项目 | 用 `discover-upstream-contributions` 发现机会，`grounded-contributions` 评估单项贡献，`plan-upstream-contributions` 规划任务，`create-github-pr` 准备 PR 并按要求发布。 |
 | 整理和交接工作 | `worktree-triage` 处理来源不明的改动，`codex-session-recovery` 找回历史，`codex-thread-report` 整理交接内容，`codex-chat-dispatch` 下发并核验。 |
 | 评审创作 | 游戏体验用 `game-experience-review`，图片用 `image-quality-control`，歌曲生成前用 `suno-song-review`，试听后用 `suno-take-review`。 |
 
 ### 配套 Skill
 
 目录声明需要配套 skill 时，应将配对工作流一起安装。
+
+探索贡献机会时需同时安装以下两个 skill。单独评估想法或 PR 时只需 `grounded-contributions`。
+
+```bash
+npx skills@latest add wufei-png/skills \
+  --skill discover-upstream-contributions \
+  --skill grounded-contributions \
+  -g -y --agent codex
+```
 
 `review-gated-implementation` 会把每个审查门委托给 `delegated-change-review`，因此应一起安装：
 
@@ -122,6 +131,8 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 ### Engineering
 
 - [`worktree-triage`](./skills/engineering/worktree-triage/SKILL.md) — 推断未提交改动的用途，建议保留、补齐或丢弃，并在授权后提交已验证的批次。
+- [`discover-upstream-contributions`](./skills/engineering/discover-upstream-contributions/SKILL.md) — 发现、验证并排序贡献机会，生成 Markdown 清单。依赖 `grounded-contributions`。
+- [`grounded-contributions`](./skills/engineering/grounded-contributions/SKILL.md) — 评估想法、Issue 或 PR 是否值得贡献给上游，指导实施与审查。
 - [`plan-upstream-contributions`](./skills/engineering/plan-upstream-contributions/SKILL.md) — 对照上游进展核对候选贡献，排出推进顺序，并为后续会话编写提示词。
 - [`create-github-pr`](./skills/engineering/create-github-pr/SKILL.md) — 按目标仓库规范从已提交改动准备 GitHub PR 和验证证据，并在明确要求时发布。
 - [`godot-silent-review`](./skills/engineering/godot-silent-review/SKILL.md) — 静默检查 Godot Web 截图和动作关键帧；需要项目已有兼容的后台脚本，附 Uncounted 参考配置。

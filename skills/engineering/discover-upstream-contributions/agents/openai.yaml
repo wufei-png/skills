@@ -1,0 +1,7 @@
+interface:
+  display_name: "Discover Upstream Contributions"
+  short_description: "Find and rank contributions grounded in real usage"
+  default_prompt: "Use $discover-upstream-contributions to investigate this repository and produce a ranked Markdown shortlist of contribution opportunities."
+
+policy:
+  allow_implicit_invocation: false

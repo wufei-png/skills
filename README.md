@@ -39,13 +39,22 @@ To trace design decisions, check retries or edit English PR drafts, see the [pst
 | Assess feedback already received | `review-feedback` checks the supplied comments or report. It edits only when authorized. |
 | Resume an existing PR | `follow-up-pr` checks new feedback, CI and merge blockers. Install `review-feedback` alongside it for comment assessment. |
 | Check tests | `review-tests` fixes confirmed defects by default. Ask for findings only to leave files untouched. Request suite-wide pruning explicitly. |
-| Contribute upstream | `plan-upstream-contributions` prepares a shortlist and session prompts. `create-github-pr` prepares a PR locally and publishes on request. |
+| Contribute upstream | Use `discover-upstream-contributions` to find opportunities, `grounded-contributions` to assess a change, `plan-upstream-contributions` to plan tasks, and `create-github-pr` to prepare a PR and publish on request. |
 | Hand work off | Use `worktree-triage` for unexplained changes, `codex-session-recovery` for earlier work, `codex-thread-report` for a handoff and `codex-chat-dispatch` for verified delivery. |
 | Review creative work | Try `game-experience-review` for play and design, `image-quality-control` for artwork, `suno-song-review` before generation and `suno-take-review` after listening. |
 
 ### Companion skills
 
 Install paired workflows together when the catalog says a companion is required.
+
+Install both skills for discovery. For a standalone idea or PR assessment, install only `grounded-contributions`.
+
+```bash
+npx skills@latest add wufei-png/skills \
+  --skill discover-upstream-contributions \
+  --skill grounded-contributions \
+  -g -y --agent codex
+```
 
 `review-gated-implementation` delegates every review gate to `delegated-change-review`, so install them together:
 
@@ -122,6 +131,8 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 ### Engineering
 
 - [`worktree-triage`](./skills/engineering/worktree-triage/SKILL.md) — Infer why uncommitted changes exist, recommend what to keep, fix, or discard, and commit verified batches when authorized.
+- [`discover-upstream-contributions`](./skills/engineering/discover-upstream-contributions/SKILL.md) — Find, verify, and rank contribution opportunities in a Markdown shortlist. Requires `grounded-contributions`.
+- [`grounded-contributions`](./skills/engineering/grounded-contributions/SKILL.md) — Assess whether an idea, issue, or PR is worth contributing upstream and guide implementation and review.
 - [`plan-upstream-contributions`](./skills/engineering/plan-upstream-contributions/SKILL.md) — Check contribution candidates against current upstream work, prioritize them, and write prompts for follow-up sessions.
 - [`create-github-pr`](./skills/engineering/create-github-pr/SKILL.md) — Prepare a GitHub PR from committed changes with evidence and repository-specific conventions, and publish it when requested.
 - [`godot-silent-review`](./skills/engineering/godot-silent-review/SKILL.md) — Inspect Godot Web screenshots and motion keyframes without desktop windows; requires a compatible project-local runner and documents the Uncounted profile.
