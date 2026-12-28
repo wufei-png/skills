@@ -22,9 +22,9 @@ For recurring searches or reply checks, use [lead tracking](references/tracking.
 
 ## Act only when authorized
 
-For Upwork outreach, reconfirm changes, verify uncertain sends before retrying and record only confirmed actions.
+For Upwork outreach, verify uncertain sends before retrying and record only confirmed actions.
 
-- **First contact** — check Upwork proposal prerequisites, invitations and existing applications. Show the actual preview with job, final text, quote, Connects cost and balance. Obtain explicit approval of that version before `confirm_preview`.
+- **First contact** — check Upwork proposal prerequisites, invitations and existing applications. Show the actual preview with job, final text, quote, Connects cost and balance. Obtain explicit approval of the final preview, including any revisions, before `confirm_preview`.
 - **Upwork message** — use a client-opened room and obtain approval of the exact recipient and text.
 - **Generate** — require approval of the brief, quote and deadline. Confirm count, dimensions, intended use and references as applicable. Follow the host image workflow and project guidance. Return drafts here for review before delivery.
 - **Schedule** — only on request, test the scope in the target chat and use an in-chat Codex task where available. Default to daily unless instructed otherwise.

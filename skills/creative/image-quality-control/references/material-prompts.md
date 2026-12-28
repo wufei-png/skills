@@ -47,7 +47,7 @@ Avoid fixed highlight-band counts by default to prevent mechanical repetition.
 
 ### Brush-width adjustment
 
-Use a width factor only when the user supplies one. Treat it as a visual target. Merge distracting marks only when the edit calls for fewer marks.
+Treat stroke width, mark count, and fine texture as separate choices. Use a width factor only when the user supplies one. Treat it as a visual target. Merge distracting marks only when the edit calls for fewer marks.
 
 ```text
 At the same image size, repaint [region] with [wider / narrower] strokes than

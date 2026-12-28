@@ -19,7 +19,7 @@ Review alone does not authorize generation or edits. For requested changes, use 
 - Consult the applicable portions of [material prompts](references/material-prompts.md) when useful.
 - Describe the desired surface and highlight organization positively before adding concise avoidance instructions. Use broad tonal masses where the style calls for them; keep expressive detail where it serves the image.
 - Apply constraints to the relevant material or region. Do not attach the same scratch, grain, sparkle, or paper-gap treatment to every surface.
-- Treat stroke width, mark count, and fine texture as separate choices when adjusting brushwork. Use the [brush-width template](references/material-prompts.md#brush-width-adjustment) for width changes.
+- For changes to stroke width, use the [brush-width template](references/material-prompts.md#brush-width-adjustment).
 - Preserve intentional texture and highlights such as stars, catchlights and foam.
 - For a new scene in a selected style, start from its selected reference rather than chaining unrelated previous variations. For an explicit local correction, attach that exact version as the edit target.
 

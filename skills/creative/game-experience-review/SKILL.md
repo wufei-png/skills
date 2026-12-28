@@ -30,16 +30,7 @@ Reuse authorized project capture/replay tools and their dependency, window, save
 
 Use three complementary, read-only reviewers by default; honor a requested count or focus. Usually choose a player perspective, a critic, and the most relevant specialist.
 
-| Lens | Focus |
-| --- | --- |
-| First-time player perspective | What a newcomer can infer from presented goals, clues, actions, and recovery. |
-| Genre player | Whether the core activity offers interesting decisions, variation, and reasons to continue. |
-| Critic | How theme, mechanics, characters, pacing, and presentation create a distinctive experience worth preserving. |
-| Narrative and systems | Motivation, knowledge boundaries, causality, costs, agency, and fair consequences. |
-| Interaction and accessibility | Legibility, input, feedback, and recovery under the specified settings. |
-| Project-specific | The central experience, such as supervisory judgment or mixed-experience co-op participation. |
-
-Read `references/reviewer-packet.md`, fill its fields, and put the complete brief in each dispatch prompt; do not rely on skill inheritance. Start fresh contexts (`fork_turns: "none"` where supported), without parent history, proposed findings, or other reviewer reports. Role names alone do not establish independence. If isolation or a reviewer is unavailable, disclose incomplete independent coverage.
+Include the completed [reviewer brief](references/reviewer-packet.md) in each dispatch prompt. Start fresh contexts (`fork_turns: "none"` where supported), without parent history, proposed findings, or other reviewer reports. Role names alone do not establish independence. If isolation or a reviewer is unavailable, disclose incomplete independent coverage.
 
 For a requested blind exercise, restrict access and record expectations before revealing code, solutions or later outcomes. If the reviewer already knows them, label the analysis retrospective.
 

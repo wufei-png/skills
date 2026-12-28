@@ -363,7 +363,18 @@ class SkillRepositoryContractTest(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn("`$suno-create`", explorer)
-        self.assertIn("install both skills", explorer)
+        self.assertIn("Requires suno-create.", explorer)
+        self.assertIn("hand off directly to `$suno-create` and stop", explorer)
+        for readme in ("README.md", "README_CN.md"):
+            text = (ROOT / readme).read_text(encoding="utf-8")
+            self.assertTrue(
+                any(
+                    "--skill suno-music-explorer" in block
+                    and "--skill suno-create" in block
+                    for block in text.split("```")[1::2]
+                ),
+                readme,
+            )
 
     def test_manual_evaluation_cases_reference_real_fixtures(self) -> None:
         manifests = sorted(ROOT.glob("tests/**/cases.json"))

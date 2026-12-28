@@ -26,3 +26,14 @@ Do not add an unsolicited critique when only a plan is requested.
 ```
 
 For an explicitly requested blind exercise, replace the source-access instruction with the current reveal boundary and record expectations before expanding access. Disclose prior exposure or failed isolation rather than claiming blindness.
+
+## Example perspectives
+
+| Lens | Focus |
+| --- | --- |
+| First-time player perspective | What a newcomer can infer from presented goals, clues, actions, and recovery. |
+| Genre player | Whether the core activity offers interesting decisions, variation, and reasons to continue. |
+| Critic | How theme, mechanics, characters, pacing, and presentation create a distinctive experience worth preserving. |
+| Narrative and systems | Motivation, knowledge boundaries, causality, costs, agency, and fair consequences. |
+| Interaction and accessibility | Legibility, input, feedback, and recovery under the specified settings. |
+| Project-specific | The central experience, such as supervisory judgment or mixed-experience co-op participation. |
