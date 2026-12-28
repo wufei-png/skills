@@ -16,7 +16,7 @@ Copy a Chinese prompt and fill in the angle-bracket placeholders. Remove the `[�
   - [只解决冲突并推送](./pr-maintenance.md#解决合并冲突并推送) · [一并更新正文引用](./pr-maintenance.md#解决冲突并同步正文引用)
   - [精简代码和测试](./pr-maintenance.md#精简代码和测试后推送) · [独立复审并推送](./pr-maintenance.md#再做一次独立审查并推送) · [只审查并发表评论](./pr-maintenance.md#只审查并发表评论)
 - [复盘开放的 PR / Reassess open PRs](./review-changes.md#复盘开放的-pr)
-- [PR 意见处理的五种授权范围 / Five PR feedback workflows](./pr-feedback.md)
+- [处理 PR 意见与限定授权范围 / Address PR feedback and control scope](./pr-feedback.md)
   - [继续查新意见并回复、解决线程](./pr-feedback.md#继续跟进并处理拒绝项)
   - [只根据已给意见修复推送，不回复](./pr-feedback.md#只处理上面给出的意见)
 - [提交前检查测试与代码 / Check tests and code before committing](./review-changes.md#提交前检查测试与代码)

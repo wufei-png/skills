@@ -90,15 +90,15 @@
 
 ### 4. 创建 PR，或者跟进已有 PR
 
-`create-github-pr` 从已提交的改动准备标题、正文和验证证据。已有同一来源和目标分支的 PR 时，沿用原 PR。收到评论后切换至 `review-feedback`，无需再审一遍整个分支。
+用 `create-github-pr` 从已有提交准备 PR。已有相同来源和目标分支的 PR 时，沿用原 PR。收到反馈后，根据要做到哪一步选择入口。
 
-> 用 $review-feedback 复核这条评论，在本地修复采纳项，附英文回复草稿。
+| 目标 | 可直接使用的提示词 |
+| --- | --- |
+| 本地修复并起草回复 | 用 `$review-feedback` 复核这条评论，在本地修复采纳项，附英文回复草稿。 |
+| 修复、推送、回复并解决线程 | 用 `$address-pr-feedback` 处理这个 PR 的待办审核意见。 |
+| 只看上次检查以来的变化 | 用 `$follow-up-pr` 续查这个 PR 的新反馈、CI 和合并阻塞。 |
 
-只查一条意见时贴评论或给出它的链接。要看整个 PR 就给 PR 链接。跨轮跟进需安装 `follow-up-pr`。
-
-> 用 $follow-up-pr 从上次记录继续检查这个 PR，重点看 CI 和新增反馈。
-
-[按授权选择五种跟进模板](./prompts/pr-feedback.md) · [冲突、文案与提交整理](./prompts/pr-maintenance.md)
+给单条评论链接可限定范围，给 PR 链接可检查整份讨论。[完整流程和五种限定范围的模板](./prompts/pr-feedback.md) · [冲突、文案与提交整理](./prompts/pr-maintenance.md)
 
 [独立 PR 贡献模板](./prompts/implement-and-verify.md#独立开源贡献) · [按评审意见修复模板](./prompts/review-changes.md#复核已有意见)
 
@@ -119,7 +119,7 @@
 
 | 目的 | 入口和检查点 |
 | --- | --- |
-| 找回上下文 | `codex-session-recovery` 只读查找本机 Codex 历史，优先给 CLI 恢复命令。旧版 OpenCode SQLite 用 `opencode-session-toolkit` |
+| 找回上下文 | [codex-session-recovery](../skills/productivity/codex-session-recovery/SKILL.md) 只读检索本机会话。压缩记录需要带 `compression.zstd` 的 Python 3.14+ 或 `zstd` 命令。遇到读取警告时先核对检索覆盖范围。旧版 OpenCode SQLite 用 `opencode-session-toolkit` |
 | 交接结论 | 用 [交接模板](./prompts/session-handoff.md) 写明已做的工作、当前版本和待办。`codex-thread-report` 负责整理发往已有会话的简报，明确要求后才发送 |
 | 下发任务 | `codex-chat-dispatch` 将已授权的消息发到指定主机的新会话或原会话，核对目标、权限和送达。收到消息不代表任务已完成 |
 | 安排周期工作 | `codex-native-scheduler` 在 macOS、Linux 和 Windows 上可新建或恢复 CLI 会话。向已有聊天投递限 macOS 和 Linux |

@@ -49,7 +49,7 @@ To trace design decisions, check retries or edit English PR drafts, see the [pst
 
 ### Companion skills
 
-Install paired workflows together when the catalog says a companion is required.
+Install `commit-by-intent` to commit changes with `worktree-triage`. To remove merged worktrees with `disk-cleanup`, also install `cleanup-merged-worktrees`.
 
 Install these three skills together, then invoke `$address-pr-feedback` to handle PR feedback.
 
@@ -134,7 +134,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`grilling`](./skills/productivity/grilling/SKILL.md) — Resolve a decision through dependency-ordered questions about genuine tradeoffs.
 - [`review-gated-grilling`](./skills/productivity/review-gated-grilling/SKILL.md) — Review each candidate question with fresh, read-only subagents before asking it.
 - [`consensus-gated-grilling`](./skills/productivity/consensus-gated-grilling/SKILL.md) — Resolve decisions with bounded subagent consensus before asking each question.
-- [`codex-session-recovery`](./skills/productivity/codex-session-recovery/SKILL.md) — Find local Codex sessions read-only and produce CLI-first recovery steps.
+- [`codex-session-recovery`](./skills/productivity/codex-session-recovery/SKILL.md) — Find local Codex sessions read-only and produce CLI-first recovery steps. Reading `.jsonl.zst` requires Python 3.14+ with `compression.zstd` or the `zstd` CLI.
 - [`codex-native-scheduler`](./skills/productivity/codex-native-scheduler/SKILL.md) — Schedule CLI jobs on macOS, Linux or Windows. Queue prompts in existing chats on macOS or Linux, with optional self-pause.
 - [`codex-chat-dispatch`](./skills/productivity/codex-chat-dispatch/SKILL.md) — Send messages to Codex Desktop and verify the destination, delivery, and effective settings.
 - [`codex-thread-report`](./skills/productivity/codex-thread-report/SKILL.md) — Summarize relevant findings for an existing Codex thread and send them on explicit request.
@@ -245,7 +245,7 @@ These skill-backed projects remain in their own repositories because their skill
 | `sanitize-artifacts`          | Substantially revised from [`kotek-7/dotfiles@bdad3ce`: `dot_agents/skills/sanitize-artifacts/SKILL.md`](https://github.com/kotek-7/dotfiles/blob/bdad3cefc3fb96842ecb4c6b4ae77d2f40ae1c0b/dot_agents/skills/sanitize-artifacts/SKILL.md), with artifact scope, hidden-content checks, preservation rules, and current manual-only metadata added. No license file was present in the source repository at this revision. |
 | `codex-native-scheduler`     | Runtime and tests from [`wufei-png/codex-native-scheduler`](https://github.com/wufei-png/codex-native-scheduler). The MIT notice lives under `LICENSES/` and in the installed skill. |
 | `docmate`                    | Skill, installer, and tests from [`wufei-png/DocMate@b22b125`](https://github.com/wufei-png/DocMate/tree/b22b125269713cd69100e959f9a2cd25cdfc420d). The [MIT notice](./LICENSES/docmate-MIT.txt) ships with the installed skill. |
-| `codex-session-recovery`      | [`wufei-png/codex-session-recovery@17fb753`](https://github.com/wufei-png/codex-session-recovery/tree/17fb75369d51173279989b9d0a0d6779a954ac71); copied with manual-only metadata, monorepo paths, and current CLI-first capability wording                               |
+| `codex-session-recovery`      | [`wufei-png/codex-session-recovery@17fb753`](https://github.com/wufei-png/codex-session-recovery/tree/17fb75369d51173279989b9d0a0d6779a954ac71) with compressed transcript support added here. |
 | `opencode-session-toolkit`    | English runtime and tests from [`wufei-png/opencode-session-toolkit@6fb12aa`](https://github.com/wufei-png/opencode-session-toolkit/tree/6fb12aa0a25667964ce1b1090e872194f9bb88c9); the Chinese package and independent release machinery were intentionally not migrated |
 | `suno-music-explorer`         | Generalized from [`wufei-png/suno-band-manager-lab@d4e985c`](https://github.com/wufei-png/suno-band-manager-lab/tree/d4e985c1bb55c85f4b61e6fc7ccb95db3f0b7a60/.agents/skills/autonomous-music-explorer) with bounded grants, durable recovery, and human final selection                       |
 | `suno-create`                 | Generalized from [`wufei-png/suno-band-manager-lab@d4e985c`](https://github.com/wufei-png/suno-band-manager-lab/tree/d4e985c1bb55c85f4b61e6fc7ccb95db3f0b7a60/.agents/skills/suno-create) with official MCP routing, bounded batches and submission reconciliation |

@@ -7,7 +7,7 @@
 [可选] 我授权丢弃 <确定的文件或差异范围>。
 ```
 
-工作区研判和执行流程见 [worktree-triage](../../skills/engineering/worktree-triage/SKILL.md)。
+[worktree-triage](../../skills/engineering/worktree-triage/SKILL.md) 负责判断改动去留，提交时需配套安装 [commit-by-intent](../../skills/engineering/commit-by-intent/SKILL.md)。
 
 ## 按意图分批提交
 

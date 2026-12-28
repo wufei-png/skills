@@ -49,7 +49,7 @@ Codex 定时任务的安装与已有任务升级见[安装指南](./skills/produ
 
 ### 配套 Skill
 
-目录声明需要配套 skill 时，应将配对工作流一起安装。
+整理工作区并提交时，为 `worktree-triage` 配套安装 `commit-by-intent`。用 `disk-cleanup` 清理已合并的工作树时，另装 `cleanup-merged-worktrees`。
 
 安装以下三个 skill 后，调用 `$address-pr-feedback` 即可处理 PR 审核意见。
 
@@ -134,7 +134,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`grilling`](./skills/productivity/grilling/SKILL.md) — 通过依赖有序的问题收敛决策中的真实取舍。
 - [`review-gated-grilling`](./skills/productivity/review-gated-grilling/SKILL.md) — 每次提问前由全新、只读的 subagent 审核候选问题。
 - [`consensus-gated-grilling`](./skills/productivity/consensus-gated-grilling/SKILL.md) — 每次提问前通过有上限的 subagent 共识协商收敛决策。
-- [`codex-session-recovery`](./skills/productivity/codex-session-recovery/SKILL.md) — 只读查找本地 Codex 会话，并生成 CLI 优先的恢复步骤。
+- [`codex-session-recovery`](./skills/productivity/codex-session-recovery/SKILL.md) — 只读查找本地 Codex 会话，并生成 CLI 优先的恢复步骤。检索 `.jsonl.zst` 需要带 `compression.zstd` 的 Python 3.14+ 或 `zstd` 命令。
 - [`codex-native-scheduler`](./skills/productivity/codex-native-scheduler/SKILL.md) — 在 macOS、Linux 或 Windows 上调度 CLI 任务。macOS 和 Linux 还支持向已有会话投递提示词，会话可按条件自行暂停任务。
 - [`codex-chat-dispatch`](./skills/productivity/codex-chat-dispatch/SKILL.md) — 向 Codex Desktop 下发消息，核验目标、送达状态和实际生效的设置。
 - [`codex-thread-report`](./skills/productivity/codex-thread-report/SKILL.md) — 为现有 Codex 会话整理相关结论，并在明确要求时发送。
@@ -245,7 +245,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 | `sanitize-artifacts`          | 基于 [`kotek-7/dotfiles@bdad3ce`：`dot_agents/skills/sanitize-artifacts/SKILL.md`](https://github.com/kotek-7/dotfiles/blob/bdad3cefc3fb96842ecb4c6b4ae77d2f40ae1c0b/dot_agents/skills/sanitize-artifacts/SKILL.md) 大幅修订；补充了成品范围、隐藏内容检查、保留规则和当前仅手动调用 metadata。该版本的来源仓库中未发现许可证文件。 |
 | `codex-native-scheduler`     | 运行代码和测试来自 [`wufei-png/codex-native-scheduler`](https://github.com/wufei-png/codex-native-scheduler)。原 MIT 许可证保存在 `LICENSES/` 和安装目录中。 |
 | `docmate`                    | Skill、安装器和测试来自 [`wufei-png/DocMate@b22b125`](https://github.com/wufei-png/DocMate/tree/b22b125269713cd69100e959f9a2cd25cdfc420d)。原 [MIT 声明](./LICENSES/docmate-MIT.txt) 随 skill 分发。 |
-| `codex-session-recovery`      | [`wufei-png/codex-session-recovery@17fb753`](https://github.com/wufei-png/codex-session-recovery/tree/17fb75369d51173279989b9d0a0d6779a954ac71)；复制后仅调整手动调用策略、monorepo 路径及当前 CLI-first 能力表述 |
+| `codex-session-recovery`      | [`wufei-png/codex-session-recovery@17fb753`](https://github.com/wufei-png/codex-session-recovery/tree/17fb75369d51173279989b9d0a0d6779a954ac71)，本仓库增加了压缩会话检索。 |
 | `opencode-session-toolkit`    | 英文运行包和测试来自 [`wufei-png/opencode-session-toolkit@6fb12aa`](https://github.com/wufei-png/opencode-session-toolkit/tree/6fb12aa0a25667964ce1b1090e872194f9bb88c9)；中文包及独立发布机制不迁入              |
 | `suno-music-explorer`         | 从 [`wufei-png/suno-band-manager-lab@d4e985c`](https://github.com/wufei-png/suno-band-manager-lab/tree/d4e985c1bb55c85f4b61e6fc7ccb95db3f0b7a60/.agents/skills/autonomous-music-explorer) 通用化，增加有上限授权、持久恢复和用户最终选择 |
 | `suno-create`                 | 从 [`wufei-png/suno-band-manager-lab@d4e985c`](https://github.com/wufei-png/suno-band-manager-lab/tree/d4e985c1bb55c85f4b61e6fc7ccb95db3f0b7a60/.agents/skills/suno-create) 通用化，支持官方 MCP、批次限额和提交对账 |

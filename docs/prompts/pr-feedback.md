@@ -1,10 +1,14 @@
 # 处理 PR 审核意见
 
-> 用 $address-pr-feedback 处理 <PR 链接> 的待办审核意见。
+[一起安装](../../README_CN.md#配套-skill) `address-pr-feedback`、`review-feedback` 和 `karpathy-guidelines` 后，只需调用一个入口。
+
+```text
+用 $address-pr-feedback 处理 <PR 链接> 的待办审核意见。
+```
 
 [完整流程](../../skills/engineering/address-pr-feedback/SKILL.md)默认提交并推送修复，按需更新 PR 描述，回复已修复和明确拒绝的意见，在线程内所有问题都处理完后将其标记为已解决。
 
-只需要判断或本地修复时，用[复核已有意见](./review-changes.md#复核已有意见)。下面五段都可单独复制。
+只需要判断或本地修复时，用[复核已有意见](./review-changes.md#复核已有意见)。以下五个模板可单独复制，按需调整推送和回复范围。
 
 | 场景 | 何时推送 | 如何处理原线程 |
 | --- | --- | --- |
@@ -49,4 +53,4 @@
 只在这里报告，不回复远端评论，不改线程状态。
 ```
 
-续查需安装 `follow-up-pr`，判断意见时需要 [review-feedback](../../skills/engineering/review-feedback/SKILL.md)。简化代码用 [code-simplifier](../../skills/engineering/code-simplifier/SKILL.md)。未安装 [karpathy-guidelines](../../skills/engineering/karpathy-guidelines/SKILL.md) 时可删去对应调用。
+这五个模板中，续查需安装 `follow-up-pr`，判断意见时需要 [review-feedback](../../skills/engineering/review-feedback/SKILL.md)。简化代码用 [code-simplifier](../../skills/engineering/code-simplifier/SKILL.md)。其中显式写出的 `$karpathy-guidelines` 可按需省略。
