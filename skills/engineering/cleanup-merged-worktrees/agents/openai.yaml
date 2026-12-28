@@ -1,0 +1,7 @@
+interface:
+  display_name: "Clean Up Merged Worktrees"
+  short_description: "Clean up local Git worktrees after a PR or MR merges"
+  default_prompt: "Use $cleanup-merged-worktrees to clean up local worktrees, branches, and build artifacts for merged PRs and MRs in this project."
+
+policy:
+  allow_implicit_invocation: false

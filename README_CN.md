@@ -43,6 +43,7 @@ Codex 定时任务的安装与已有任务升级见[安装指南](./skills/produ
 | 检查测试 | `review-tests` 默认修复已确认的问题。只要意见时写明只读。精简全套测试需明确提出。 |
 | 贡献开源项目 | 用 `discover-upstream-contributions` 发现机会，`grounded-contributions` 评估单项贡献，`plan-upstream-contributions` 规划任务，`create-github-pr` 准备 PR 并按要求发布。 |
 | 分批提交 | 改动目的明确时用 `commit-by-intent`。来源不明时先用 `worktree-triage` 判断去留。 |
+| 清理磁盘 | 合并后用 `cleanup-merged-worktrees` 清理本地工作树。分析磁盘占用或回收空间用 `disk-cleanup`。 |
 | 整理和交接工作 | `codex-session-recovery` 找回历史，`codex-thread-report` 整理交接内容，`codex-chat-dispatch` 下发并核验。 |
 | 评审创作 | 游戏体验用 `game-experience-review`，图片用 `image-quality-control`，歌曲生成前用 `suno-song-review`，试听后用 `suno-take-review`。 |
 
@@ -138,12 +139,14 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`codex-chat-dispatch`](./skills/productivity/codex-chat-dispatch/SKILL.md) — 向 Codex Desktop 下发消息，核验目标、送达状态和实际生效的设置。
 - [`codex-thread-report`](./skills/productivity/codex-thread-report/SKILL.md) — 为现有 Codex 会话整理相关结论，并在明确要求时发送。
 - [`opencode-session-toolkit`](./skills/productivity/opencode-session-toolkit/SKILL.md) — 检查、搜索、诊断及导出旧版 OpenCode SQLite 结构中的本地会话。
+- [`disk-cleanup`](./skills/productivity/disk-cleanup/SKILL.md) — 分析磁盘占用，按需回收空间。清理已合并的工作树时使用 `cleanup-merged-worktrees`。
 - [`sanitize-artifacts`](./skills/productivity/sanitize-artifacts/SKILL.md) — 清除已选交付物中的提示词、对话和生产过程残留，同时保留受众需要的实质信息。
 - [`skill-manual-only`](./skills/productivity/skill-manual-only/SKILL.md) — 设置并核验指定 skill 的宿主手动调用配置，报告冲突，并在需要时补齐 OpenAI 插件界面字段。
 
 ### Engineering
 
 - [`commit-by-intent`](./skills/engineering/commit-by-intent/SKILL.md) — 按修改意图分批提交，保留无关改动及其暂存状态。
+- [`cleanup-merged-worktrees`](./skills/engineering/cleanup-merged-worktrees/SKILL.md) — 清理已合并 PR 或 MR 对应的本地工作树、分支和专属临时构建产物。
 - [`worktree-triage`](./skills/engineering/worktree-triage/SKILL.md) — 研判来源不明的改动，整理时使用 `commit-by-intent` 提交。
 - [`discover-upstream-contributions`](./skills/engineering/discover-upstream-contributions/SKILL.md) — 发现、验证并排序贡献机会，生成 Markdown 清单。依赖 `grounded-contributions`。
 - [`grounded-contributions`](./skills/engineering/grounded-contributions/SKILL.md) — 评估想法、Issue 或 PR 是否值得贡献给上游，指导实施与审查。

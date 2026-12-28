@@ -1,0 +1,7 @@
+interface:
+  display_name: "Disk Cleanup"
+  short_description: "Find large files and reclaim disk space on request"
+  default_prompt: "Use $disk-cleanup to identify the largest uses of disk space and recommend what to clean up."
+
+policy:
+  allow_implicit_invocation: false

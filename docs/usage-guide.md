@@ -21,6 +21,8 @@
 | 简化刚写的代码 | `code-simplifier` | 默认就地精简，保留可观察行为 | 需另有授权 |
 | 审查后修复 | `delegated-change-review`、`review-loop` 及其共识变体 | 评审者只读，主 Agent 负责修复和复验 | 默认无 |
 | 分批提交 | `commit-by-intent` | 保留无关改动及其暂存状态 | 按意图提交 |
+| 合并后清理 | `cleanup-merged-worktrees` | 清理已合并且无独立工作的本地工作树、分支和专属临时构建产物 | 无 |
+| 分析或清理磁盘 | `disk-cleanup` | 要求清理时回收空间，涉及已合并工作树时配套使用 `cleanup-merged-worktrees` | 无 |
 | 研判已有改动 | `worktree-triage` | 默认先给去留建议 | 要求整理时用 `commit-by-intent` 提交 |
 | 分阶段实施 | `implement-in-stages` 或 `review-gated-implementation` | 实施已授权的变更 | 每阶段验证后提交，选用前确认允许本地提交 |
 | 准备 PR | `create-github-pr` | 从已有提交起草标题、正文和验证说明 | 默认不改提交历史 |

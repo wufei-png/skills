@@ -43,6 +43,7 @@ To trace design decisions, check retries or edit English PR drafts, see the [pst
 | Check tests | `review-tests` fixes confirmed defects by default. Ask for findings only to leave files untouched. Request suite-wide pruning explicitly. |
 | Contribute upstream | Use `discover-upstream-contributions` to find opportunities, `grounded-contributions` to assess a change, `plan-upstream-contributions` to plan tasks, and `create-github-pr` to prepare a PR and publish on request. |
 | Commit changes | Use `commit-by-intent` for known changes. Start with `worktree-triage` when their purpose is unclear. |
+| Reclaim space | Use `cleanup-merged-worktrees` after a merge or `disk-cleanup` to investigate disk usage and reclaim space on request. |
 | Hand work off | Use `codex-session-recovery` for earlier work, `codex-thread-report` for a handoff and `codex-chat-dispatch` for verified delivery. |
 | Review creative work | Try `game-experience-review` for play and design, `image-quality-control` for artwork, `suno-song-review` before generation and `suno-take-review` after listening. |
 
@@ -138,12 +139,14 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`codex-chat-dispatch`](./skills/productivity/codex-chat-dispatch/SKILL.md) — Send messages to Codex Desktop and verify the destination, delivery, and effective settings.
 - [`codex-thread-report`](./skills/productivity/codex-thread-report/SKILL.md) — Summarize relevant findings for an existing Codex thread and send them on explicit request.
 - [`opencode-session-toolkit`](./skills/productivity/opencode-session-toolkit/SKILL.md) — Inspect, search, diagnose, and export local sessions in the legacy OpenCode SQLite schema.
+- [`disk-cleanup`](./skills/productivity/disk-cleanup/SKILL.md) — Analyze disk usage and reclaim space on request. Uses `cleanup-merged-worktrees` for merged Git worktrees.
 - [`sanitize-artifacts`](./skills/productivity/sanitize-artifacts/SKILL.md) — Remove prompt, conversation, and production residue from selected deliverables without hiding material audience information.
 - [`skill-manual-only`](./skills/productivity/skill-manual-only/SKILL.md) — Set and verify host-specific manual-only metadata, report conflicts, and fill required OpenAI plugin interface fields when needed.
 
 ### Engineering
 
 - [`commit-by-intent`](./skills/engineering/commit-by-intent/SKILL.md) — Split existing changes into focused commits while preserving unrelated work and staging.
+- [`cleanup-merged-worktrees`](./skills/engineering/cleanup-merged-worktrees/SKILL.md) — Remove local worktrees, branches, and temporary build artifacts after a PR or MR merges.
 - [`worktree-triage`](./skills/engineering/worktree-triage/SKILL.md) — Assess unexplained changes and use `commit-by-intent` when asked to organize the working tree.
 - [`discover-upstream-contributions`](./skills/engineering/discover-upstream-contributions/SKILL.md) — Find, verify, and rank contribution opportunities in a Markdown shortlist. Requires `grounded-contributions`.
 - [`grounded-contributions`](./skills/engineering/grounded-contributions/SKILL.md) — Assess whether an idea, issue, or PR is worth contributing upstream and guide implementation and review.

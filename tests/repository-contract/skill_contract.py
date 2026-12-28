@@ -23,6 +23,7 @@ EXPECTED_CATEGORIES = ("creative", "engineering", "productivity")
 EXPECTED_SKILLS = {
     "address-pr-feedback",
     "ai-image-orders",
+    "cleanup-merged-worktrees",
     "code-simplifier",
     "codex-chat-dispatch",
     "codex-native-scheduler",
@@ -35,6 +36,7 @@ EXPECTED_SKILLS = {
     "create-github-pr",
     "delegated-change-review",
     "discover-upstream-contributions",
+    "disk-cleanup",
     "docmate",
     "docs-context-curator",
     "follow-up-pr",
