@@ -288,7 +288,7 @@ class SkillRepositoryContractTest(unittest.TestCase):
                 "engineering/implement-in-stages",
                 "engineering/review-gated-implementation",
             ): (
-                "at most 10 stages",
+                "Respect any stage limit the user sets.",
                 "independently checkable result",
                 "verify the stage contract rather than implementation details",
                 "in the current tree",

@@ -11,8 +11,8 @@ For an audit, report findings and leave the files untouched. When edits are requ
 ## Scope and Workflow
 
 1. Read local guidance, nearby comment style, lint rules, and generated or vendored paths before judging comments.
-2. Use paths, directories, or a Pull Request named by the user. For a current-task cleanup, use files recorded as created or edited during that task; do not treat every pre-existing dirty file as authorized scope. For a broad request, audit first and let the user choose targets. If neither the user nor the task establishes a candidate set, ask for one.
-3. Read each in-scope comment with the code it describes. Verify factual claims against definitions, call paths, tests and relevant external contracts. Check units, thresholds, ordering, defaults, flags, retries, fallbacks, null and empty cases, failure paths, side effects, public signatures and tool directives.
+2. Use the requested scope. For a current-task cleanup, use files created or edited during the task; do not treat every pre-existing dirty file as authorized scope. Ask only when the target is unclear.
+3. Check each comment against the code it describes, its callers, tests, and relevant contracts.
 4. Decide whether to keep, remove, rewrite, or report the comment before editing. Inspect the full confirmed scope before consolidating duplicated rationale.
 5. After edits, confirm your diff changes only comments or docstrings. Run the applicable syntax, formatting or documentation check.
 
@@ -23,7 +23,7 @@ Use this order:
 1. **Update** useful rationale or constraints when details have gone stale.
 2. **Remove** redundant or stale comments without useful context, commented-out code, author or change-history notes, abandoned alternatives, untracked plans, and text that only lists current callers or describes another module's internals.
 3. **Rewrite** useful comments in short, direct language. Remove prompt or review history, before-state narration, persuasion, metaphors, and vague AI-style wording. Keep precise domain terms.
-4. **Add** comments only for non-obvious intent or contracts. Explain business rules, constraints, edge cases, performance or security tradeoffs, lifecycle requirements, surprising return values, and reasons for ordering, defaults, exceptions, or workarounds.
+4. **Add** comments for non-obvious intent or contracts, such as why order matters or when a workaround can be removed.
 5. **Recommend a non-comment fix** when a name, test, type, function boundary, ADR, or design document should carry the knowledge. Leave the comment in place until that knowledge has a durable home.
 
 ## Quality Rules

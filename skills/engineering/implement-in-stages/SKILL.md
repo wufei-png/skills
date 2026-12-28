@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 ## Plan
 
-Use the user's stage limit when provided; otherwise use at most 10 stages. If a sound breakdown requires more, stop and report why rather than forcing unrelated work together.
+Respect any stage limit the user sets. If it would force unrelated work together, explain the tradeoff.
 
 Consult the `karpathy-guidelines` skill when available.
 
@@ -18,11 +18,7 @@ Prefer vertical slices. Prove uncertain integration paths early. For wide or com
 
 Use a preparatory-refactor stage only when it creates a materially safer seam for later work. Use an integration-only stage only when independently valid intermediate states are genuinely impossible.
 
-State the plan briefly:
-
-```text
-1. <Stage> — delivers <result>; depends on <earlier stages or none>; check with <commands>.
-```
+Briefly describe each stage’s outcome, dependencies, and checks.
 
 If implementation evidence invalidates the plan, revise only unfinished stages.
 

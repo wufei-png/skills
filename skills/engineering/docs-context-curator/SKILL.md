@@ -36,4 +36,4 @@ For audits, report proposed changes, evidence and gaps, then stop.
 
 - Check the diff for lost rules, altered observations, stale paths, unexpected deletions and unrelated edits. Confirm a second pass would leave it unchanged.
 - Test repaired links and consumers. Rebuild generated docs from source. Check [clean-checkout availability](references/curation.md#clean-checkout-validation) when local artifacts matter.
-- Exercise current and historical lookup separately. Report changed paths, reasons, checks and coverage gaps. Claims about agent behavior or token savings require [observed runs](references/curation.md#reading-path-evaluation).
+- Verify the lookup paths affected by the change. Report changed paths, reasons, checks and coverage gaps. Claims about agent behavior or token savings require [observed runs](references/curation.md#reading-path-evaluation).

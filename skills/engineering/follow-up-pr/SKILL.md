@@ -20,7 +20,7 @@ Recheck the source branch and head before acting. If either changed, revisit aff
 
 - Preserve unrelated work. Test the fix and push only the verified commit to the source branch. Confirm the PR includes it.
 - Reread the thread before replying or resolving it. Address new questions, avoid duplicate replies and cite the fix or explain the decision. Resolve a thread only when every claim is settled. General PR comments have no resolution step.
-- Check the remote result before reporting success or retrying. If a reply posted but resolution failed, retry only the resolution.
+- Verify remote results before reporting success or retrying.
 
 ## Leave a checkpoint
 
