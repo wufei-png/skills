@@ -5,12 +5,19 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import datetime, time, tzinfo
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
+
+try:
+    from compression import zstd
+except ImportError:
+    zstd = None
 
 UUID_RE = re.compile(
     r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
@@ -186,28 +193,53 @@ def is_archived_path(path: Path) -> bool:
     return "archived_sessions" in path.parts
 
 
+def rollout_patterns(include_archived: bool):
+    for suffix in ("*.jsonl", "*.jsonl.zst"):
+        yield f"sessions/**/{suffix}"
+        if include_archived:
+            yield f"archived_sessions/{suffix}"
+
+
 def candidate_paths(codex_home: Path, include_archived: bool) -> list[Path]:
-    paths: list[Path] = []
-    session_index = codex_home / "session_index.jsonl"
-    if session_index.exists():
-        paths.append(session_index)
-    sessions_dir = codex_home / "sessions"
-    if sessions_dir.exists():
-        paths.extend(sorted(sessions_dir.glob("**/*.jsonl")))
-    archived_dir = codex_home / "archived_sessions"
-    if include_archived and archived_dir.exists():
-        paths.extend(sorted(archived_dir.glob("*.jsonl")))
+    index = codex_home / "session_index.jsonl"
+    paths = [index] if index.exists() else []
+    for pattern in rollout_patterns(include_archived):
+        paths.extend(sorted(codex_home.glob(pattern)))
     return paths
 
 
 def searched_paths(codex_home: Path, include_archived: bool) -> list[str]:
-    paths = [
-        str(codex_home / "session_index.jsonl"),
-        str(codex_home / "sessions" / "**" / "*.jsonl"),
+    return [str(codex_home / "session_index.jsonl")] + [
+        str(codex_home / pattern) for pattern in rollout_patterns(include_archived)
     ]
-    if include_archived:
-        paths.append(str(codex_home / "archived_sessions" / "*.jsonl"))
-    return paths
+
+
+@contextmanager
+def open_transcript(path: Path):
+    if path.suffix != ".zst":
+        with path.open(encoding="utf-8") as stream:
+            yield stream
+    elif zstd is not None:
+        try:
+            with zstd.open(path, "rt", encoding="utf-8") as stream:
+                yield stream
+        except (zstd.ZstdError, EOFError) as exc:
+            raise OSError(f"Zstandard decompression failed: {exc}") from exc
+    else:
+        # On older Python versions, stream CLI output without extracting to disk.
+        with (
+            path.open("rb") as source,
+            subprocess.Popen(
+                ["zstd", "-dcq"],
+                stdin=source,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+                encoding="utf-8",
+            ) as process,
+        ):
+            yield process.stdout
+        if process.returncode:
+            raise OSError("Zstandard decompression failed")
 
 
 def id_from_filename(path: Path) -> str | None:
@@ -215,7 +247,7 @@ def id_from_filename(path: Path) -> str | None:
     if uuid_match:
         return uuid_match.group(0)
     match = re.search(
-        r"rollout-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-(.+)\.jsonl$", path.name
+        r"rollout-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-(.+)\.jsonl(?:\.zst)?$", path.name
     )
     if match:
         return match.group(1)
@@ -416,7 +448,7 @@ def parse_jsonl(
     filename_id = id_from_filename(path)
 
     try:
-        with path.open("r", encoding="utf-8") as handle:
+        with open_transcript(path) as handle:
             for line_number, line in enumerate(handle, start=1):
                 if not line.strip():
                     continue
@@ -760,7 +792,8 @@ def scan(options: dict[str, Any]) -> dict[str, Any]:
     ):
         archived_ids = {
             id_from_filename(path)
-            for path in (codex_home / "archived_sessions").glob("*.jsonl")
+            for suffix in ("*.jsonl", "*.jsonl.zst")
+            for path in (codex_home / "archived_sessions").glob(suffix)
         }
         filtered = [
             record

@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta
 from pathlib import Path
+from unittest.mock import patch
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCANNER_PATH = (
@@ -68,6 +69,59 @@ class ScanCodexSessionsTest(unittest.TestCase):
             check=False,
             text=True,
             capture_output=True,
+        )
+
+    def compressed_fixture(self, name):
+        # A single raw block in a Zstandard frame, independent of installed encoders.
+        data = b'{"type":"response_item","payload":{"role":"user","content":"needle-xyz"}}\n'
+        header = bytes.fromhex("28 b5 2f fd 20") + bytes([len(data)])
+        path = self.codex_home / name
+        path.write_bytes(header + (len(data) * 8 + 1).to_bytes(3, "little") + data)
+        return path
+
+    def test_compressed_rollouts(self):
+        if not self.scanner.zstd and not shutil.which("zstd"):
+            self.skipTest("requires Python zstd support or zstd CLI")
+        name = "rollout-2026-06-12T13-00-00-compressed-main.jsonl.zst"
+        path = self.compressed_fixture("sessions/" + name)
+        result = self.scan(cwd=None, query="needle-xyz")
+        self.assertEqual(self.ids(result), ["compressed-main"])
+        self.assertIn(str(path), result["records"][0]["source_paths"])
+        self.assertIn(
+            "sessions/**/*.jsonl.zst",
+            self.scanner.format_table(self.scan(query="nothing-here-zzz")),
+        )
+        path.with_suffix("").write_text(
+            '{"type":"session_meta","payload":{"id":"compressed-main"}}\n'
+        )
+        self.assertEqual(self.ids(self.scan(cwd=None)).count("compressed-main"), 1)
+
+    def test_compressed_archive_hidden_even_with_index_entry(self):
+        path = next(
+            (self.codex_home / "archived_sessions").glob("*-archived-main.jsonl")
+        )
+        path.unlink()
+        self.compressed_fixture(str(path) + ".zst")
+        self.assertNotIn("archived-main", self.ids(self.scan()))
+        if self.scanner.zstd or shutil.which("zstd"):
+            result = self.scan(include_archived=True, query="needle-xyz", cwd=None)
+            self.assertEqual(self.ids(result), ["archived-main"])
+            self.assertTrue(result["records"][0]["archived"])
+
+    def test_compressed_reader_unavailable_warns_and_continues(self):
+        self.compressed_fixture("sessions/missing.jsonl.zst")
+        with (
+            patch.object(self.scanner, "zstd", None),
+            patch.dict("os.environ", {"PATH": ""}),
+        ):
+            result = self.scan()
+        self.assertIn("active-main", self.ids(result))
+        self.assertIn("missing.jsonl.zst: unreadable", "\n".join(result["warnings"]))
+
+    def test_invalid_compressed_rollout_warns(self):
+        (self.codex_home / "sessions/broken.jsonl.zst").write_bytes(b"bad")
+        self.assertIn(
+            "broken.jsonl.zst: unreadable", "\n".join(self.scan()["warnings"])
         )
 
     def test_default_scan_excludes_archived_and_subagent_sessions(self):
