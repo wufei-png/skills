@@ -29,7 +29,7 @@ class SkillRepositoryContractTest(unittest.TestCase):
 
     def test_both_catalogs_link_every_installable_skill(self) -> None:
         expected = {
-            (path / "SKILL.md").relative_to(ROOT).as_posix()
+            (path.name, (path / "SKILL.md").relative_to(ROOT).as_posix())
             for path in skill_directories()
         }
         for filename, heading in (
@@ -41,10 +41,12 @@ class SkillRepositoryContractTest(unittest.TestCase):
                 _, marker, remainder = text.partition(f"\n## {heading}\n")
                 self.assertTrue(marker, f"Missing catalog heading in {filename}")
                 section = remainder.partition("\n## ")[0]
-                targets = re.findall(
-                    r"\]\((?:\./)?(skills/[^)#\s]+/SKILL\.md)(?:#[^)]*)?\)", section
+                entries = re.findall(
+                    r"^- \[`([\w-]+)`\]\((?:\./)?(skills/[^)#\s]+/SKILL\.md)(?:#[^)]*)?\)",
+                    section,
+                    re.MULTILINE,
                 )
-                self.assertEqual(set(targets), expected)
+                self.assertCountEqual(entries, expected)
 
     def test_catalogs_and_prompts_link_the_usage_guide(self) -> None:
         guide = ROOT / "docs/usage-guide.md"
@@ -365,16 +367,25 @@ class SkillRepositoryContractTest(unittest.TestCase):
         self.assertIn("`$suno-create`", explorer)
         self.assertIn("Requires suno-create.", explorer)
         self.assertIn("hand off directly to `$suno-create` and stop", explorer)
+
+    def test_catalog_install_examples_include_required_companions(self) -> None:
+        bundles = (
+            {"address-pr-feedback", "review-feedback", "karpathy-guidelines"},
+            {"discover-upstream-contributions", "grounded-contributions"},
+            {"review-gated-implementation", "delegated-change-review"},
+            {"suno-music-explorer", "suno-create"},
+        )
         for readme in ("README.md", "README_CN.md"):
             text = (ROOT / readme).read_text(encoding="utf-8")
-            self.assertTrue(
-                any(
-                    "--skill suno-music-explorer" in block
-                    and "--skill suno-create" in block
-                    for block in text.split("```")[1::2]
-                ),
-                readme,
-            )
+            commands = [
+                set(re.findall(r"--skill\s+([\w-]+)", line))
+                for block in text.split("```")[1::2]
+                for line in block.replace("\\\n", " ").splitlines()
+                if " add wufei-png/skills " in line
+            ]
+            for bundle in bundles:
+                with self.subTest(readme=readme, bundle=bundle):
+                    self.assertIn(bundle, commands)
 
     def test_manual_evaluation_cases_reference_real_fixtures(self) -> None:
         manifests = sorted(ROOT.glob("tests/**/cases.json"))
