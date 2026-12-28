@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-Installable skills live in `skills/productivity/`, `skills/engineering/`, and `skills/creative/`. Each kebab-case skill directory has a `SKILL.md` entrypoint and an `agents/openai.yaml` metadata file; add `scripts/`, `references/`, or local fixtures only when the skill needs them. Python regression suites are grouped by product under `tests/<skill-name>/`. `docs/archive/` preserves upstream or historical documentation, while `README.md` and `README_CN.md` are the current catalog. Keep license provenance in `LICENSES/`.
+Installable skills live in `skills/productivity/`, `skills/engineering/`, and `skills/creative/`. Each skill directory contains a `SKILL.md` entrypoint and an `agents/openai.yaml` metadata file. Add local fixtures only as needed. Python regression suites are grouped by product under `tests/<skill-name>/`. `docs/archive/` preserves upstream or historical documentation, while `README.md` and `README_CN.md` are the current catalog. Keep license provenance in `LICENSES/`.
 
 ## Build, Test, and Development Commands
 
@@ -40,9 +40,21 @@ The contract tests compare the skill tree with the independent `EXPECTED_SKILLS`
 
 Use kebab-case for skill directories and keep the frontmatter `name` identical to the directory name. All current skills are manual-only: pair `disable-model-invocation: true` in `SKILL.md` with `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. Keep paired variants described in the root README behaviorally parallel except for their stated difference.
 
-Assume the model already knows common domain knowledge and practices. Keep only instructions that change behavior for the task: its workflow, decisions, safety limits, tool contracts, and output requirements. Arrange sections in task order and avoid duplicated rules or unnecessary mandatory steps and reads. Use short, familiar wording; avoid repeating general advice or inventing terms. Put rarely needed details in `references/` and read them only when relevant; put repeated, fragile operations in `scripts/`.
-
 Python targets 3.11; skill scripts use the standard library, and contract tests use the pinned PyYAML dependency. Ruff 0.16.5 checks `skills`, `scripts` and `tests`. Test fixtures under `tests/**/fixtures/**` are excluded from lint but still formatted, and archived documents under `docs/archive/` are excluded from formatting.
+
+## Skill Authoring
+
+Assume the model knows the domain and standard procedures. Keep only instructions that change how it acts, including user preferences, decision criteria, essential steps, limits on actions, tool contracts, and required outputs.
+
+Base each skill's scope and defaults on real use cases. Leave one-off requirements in the user's prompt. Rely on clear authorization already given.
+
+Refer to existing skills where their capabilities are needed. State shared instructions once.
+
+Write in the order the work happens. Use short, direct sentences. Say what to do and keep only constraints that affect decisions or actions. Let the task determine the length and structure. A few sentences can be a complete skill.
+
+Put occasional details in `references/` and load them only when relevant. Use `scripts/` for repetitive, error-prone operations.
+
+Read each sentence again. Would removing it change what the model does?
 
 ## Testing Guidelines
 
