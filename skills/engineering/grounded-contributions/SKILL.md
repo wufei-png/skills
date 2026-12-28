@@ -34,9 +34,17 @@ Reuse existing project patterns and choose the smallest complete solution. Requi
 
 Confirm maintainer support before introducing public APIs, configuration options, protocol extensions, or major design changes.
 
+## Scope tests and documentation
+
+Assess what the change requires. Add tests or documentation only when needed, and keep edits to existing material focused on those needs.
+
+Fill gaps in coverage only for critical behavior and real regressions. Reuse existing test infrastructure. Distinguish one-off checks from tests worth keeping.
+
+Document only what readers need to understand or use the change. Follow the project's structure, terminology, and style. Write naturally, directly, and concisely.
+
 ## Verify the behavior
 
-Reproduce the original problem where feasible. For a proposed fix, check the affected paths and cover relevant regressions. Support performance claims with repeatable measurements and describe the conditions and limits.
+Reproduce the original problem where feasible. Check the affected paths for regressions. Support performance claims with repeatable measurements and describe the conditions and limits.
 
 Separate observed results from inferences and open questions.
 
