@@ -14,7 +14,7 @@ Identify the source and target repositories, branches and tip SHAs. Use the requ
 
 Check the target's contribution rules, PR template, title checks, and AI policy. Derive commit messages and PR titles separately from applicable rules or recent examples. Share private prompts, session details, or logs only if allowed and authorized. If policy blocks submission, report the reason and do the preparation it permits.
 
-Include an AI disclosure in the PR description only when the target repository requires one. Keep it brief. Prefer `AI-assisted.` or `AI-assisted, human-reviewed.`.
+Include an AI disclosure in the PR description **only when the target repository requires one**. Keep it brief. Prefer `AI-assisted.` or `AI-assisted, human-reviewed.`.
 
 ## Prepare the PR
 

@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Use $review-feedback to assess outstanding feedback on the PR.
 
-Fix problems introduced by the PR and any other issues that prevent it from meeting its goals. Decline overly defensive or out-of-scope suggestions. Refer open questions to the user.
+Fix problems introduced by the PR and any other issues that prevent it from meeting its goals. Decline **overly defensive or out-of-scope suggestions**. Refer open questions to the user.
 
 Follow $karpathy-guidelines when implementing fixes. Verify the changes, then commit and push them. Update the PR description if it no longer matches the changes.
 

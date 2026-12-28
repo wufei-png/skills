@@ -122,7 +122,7 @@ class SkillRepositoryContractTest(unittest.TestCase):
                 self.assertIn("`$review-agent`", brief)
                 self.assertIn("checklists", brief)
                 self.assertIn("risks", brief.lower())
-                briefs[name] = brief
+                briefs[name] = brief.replace("**", "")
         self.assertEqual(len(set(briefs.values())), 1, briefs)
 
     def test_entrypoint_descriptions_and_bundled_paths(self) -> None:
@@ -312,7 +312,7 @@ class SkillRepositoryContractTest(unittest.TestCase):
             for phrase in required_phrases:
                 with self.subTest(group=group, phrase=phrase):
                     for text in texts:
-                        self.assertIn(phrase, text)
+                        self.assertIn(phrase, text.replace("**", ""))
 
     def test_consensus_variants_keep_their_bounded_protocol(self) -> None:
         paths = (
