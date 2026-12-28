@@ -36,7 +36,7 @@ Confirm maintainer support before introducing public APIs, configuration options
 
 ## Scope tests and documentation
 
-Assess what the change requires. Add tests or documentation only when needed, and keep edits to existing material focused on those needs.
+Assess what the change requires. Add tests or documentation **only when needed**, and keep edits to existing material focused on those needs.
 
 Fill gaps in coverage only for critical behavior and real regressions. Reuse existing test infrastructure. Distinguish one-off checks from tests worth keeping.
 
