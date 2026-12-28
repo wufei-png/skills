@@ -14,6 +14,7 @@
 | --- | --- | --- | --- |
 | 找出本次改动的缺陷，只要意见 | [只读评审模板](./prompts/review-changes.md) 或宿主的 `review-agent` | 无 | 无 |
 | 复核已收到的意见 | `review-feedback` | 默认给建议，已授权时修复采纳项 | 需另有授权 |
+| 处理 PR 审核意见 | `address-pr-feedback` | 修复范围内的问题，按需更新 PR 描述，回复并解决已处理的线程 | 验证后提交并推送 |
 | 继续跟进已有 PR | `follow-up-pr`，裁决意见时搭配 `review-feedback` | 默认只读，报告上次检查以来的变化 | 需另有授权 |
 | 检查测试 | `review-tests` | 默认修复测试和辅助文件，生产代码保持原样 | 无 |
 | 简化刚写的代码 | `code-simplifier` | 默认就地精简，保留可观察行为 | 需另有授权 |

@@ -37,6 +37,7 @@ To trace design decisions, check retries or edit English PR drafts, see the [pst
 | Decide or implement | Use `grilling` for genuine tradeoffs. For authorized local commits, use `implement-in-stages`, or `review-gated-implementation` for independent stage and final reviews. |
 | Simplify or review code | `code-simplifier` preserves behavior. `delegated-change-review` runs one independent review and fixes accepted findings. `review-loop` can repeat. |
 | Assess feedback already received | `review-feedback` checks the supplied comments or report. It edits only when authorized. |
+| Address PR feedback | `address-pr-feedback` commits and pushes scoped fixes, updates the PR description as needed, replies to reviewers, and resolves settled threads. |
 | Resume an existing PR | `follow-up-pr` checks new feedback, CI and merge blockers. Install `review-feedback` alongside it for comment assessment. |
 | Check tests | `review-tests` fixes confirmed defects by default. Ask for findings only to leave files untouched. Request suite-wide pruning explicitly. |
 | Contribute upstream | Use `discover-upstream-contributions` to find opportunities, `grounded-contributions` to assess a change, `plan-upstream-contributions` to plan tasks, and `create-github-pr` to prepare a PR and publish on request. |
@@ -46,6 +47,16 @@ To trace design decisions, check retries or edit English PR drafts, see the [pst
 ### Companion skills
 
 Install paired workflows together when the catalog says a companion is required.
+
+Install these three skills together, then invoke `$address-pr-feedback` to handle PR feedback.
+
+```bash
+npx skills@latest add wufei-png/skills \
+  --skill address-pr-feedback \
+  --skill review-feedback \
+  --skill karpathy-guidelines \
+  -g -y --agent codex
+```
 
 Install both skills for discovery. For a standalone idea or PR assessment, install only `grounded-contributions`.
 
@@ -142,6 +153,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`karpathy-guidelines`](./skills/engineering/karpathy-guidelines/SKILL.md) — Think before coding, keep solutions simple, make surgical changes, and define verifiable goals.
 - [`code-simplifier`](./skills/engineering/code-simplifier/SKILL.md) — Simplify changed code while preserving behavior. Test individual removals when asked to shrink a PR.
 - [`review-feedback`](./skills/engineering/review-feedback/SKILL.md) — Assess existing comments, reports or linked GitHub feedback. Recommend a disposition for each claim and fix accepted items when authorized.
+- [`address-pr-feedback`](./skills/engineering/address-pr-feedback/SKILL.md) — Handle outstanding PR feedback, push fixes, and reply to reviewers. Requires `review-feedback` and `karpathy-guidelines`.
 - [`follow-up-pr`](./skills/engineering/follow-up-pr/SKILL.md) — Resume a GitHub PR, check blockers and verify authorized remote actions. Uses `review-feedback` for comment assessment.
 - [`review-tests`](./skills/engineering/review-tests/SKILL.md) — Fix confirmed defects, add regressions and consolidate proven duplicates in scope. Use [`prune-tests`](https://github.com/sorrycc/skills/tree/master/skills/prune-tests) when available only for explicitly requested suite-wide pruning after repairs pass.
 - [`review-loop`](./skills/engineering/review-loop/SKILL.md) — Run a bounded review-and-fix loop with fresh, read-only reviewer subagents.

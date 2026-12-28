@@ -1,5 +1,9 @@
 # 处理 PR 审核意见
 
+> 用 $address-pr-feedback 处理 <PR 链接> 的待办审核意见。
+
+[完整流程](../../skills/engineering/address-pr-feedback/SKILL.md)默认提交并推送修复，按需更新 PR 描述，回复已修复和明确拒绝的意见，在线程内所有问题都处理完后将其标记为已解决。
+
 只需要判断或本地修复时，用[复核已有意见](./review-changes.md#复核已有意见)。下面五段都可单独复制。
 
 | 场景 | 何时推送 | 如何处理原线程 |

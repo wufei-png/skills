@@ -37,6 +37,7 @@ Codex 定时任务的安装与已有任务升级见[安装指南](./skills/produ
 | 决策和实施 | 真实取舍用 `grilling`。已授权分阶段本地提交时用 `implement-in-stages`。每阶段和最终整体都需要审查时用 `review-gated-implementation`。 |
 | 精简或审查改动 | `code-simplifier` 保持行为不变。需要一次独立审查并修复采纳项时用 `delegated-change-review`，需要复审时用 `review-loop`。 |
 | 复核收到的意见 | `review-feedback` 逐条核实评论或报告，获准后才改文件。 |
+| 处理 PR 审核意见 | `address-pr-feedback` 修复范围内的问题，提交并推送，按需更新 PR 描述，回复并解决已处理的线程。 |
 | 继续跟进 PR | `follow-up-pr` 对照上轮记录检查新反馈、CI 和合并阻塞。需要裁决评论时配套安装 `review-feedback`。 |
 | 检查测试 | `review-tests` 默认修复已确认的问题。只要意见时写明只读。精简全套测试需明确提出。 |
 | 贡献开源项目 | 用 `discover-upstream-contributions` 发现机会，`grounded-contributions` 评估单项贡献，`plan-upstream-contributions` 规划任务，`create-github-pr` 准备 PR 并按要求发布。 |
@@ -46,6 +47,16 @@ Codex 定时任务的安装与已有任务升级见[安装指南](./skills/produ
 ### 配套 Skill
 
 目录声明需要配套 skill 时，应将配对工作流一起安装。
+
+安装以下三个 skill 后，调用 `$address-pr-feedback` 即可处理 PR 审核意见。
+
+```bash
+npx skills@latest add wufei-png/skills \
+  --skill address-pr-feedback \
+  --skill review-feedback \
+  --skill karpathy-guidelines \
+  -g -y --agent codex
+```
 
 探索贡献机会时需同时安装以下两个 skill。单独评估想法或 PR 时只需 `grounded-contributions`。
 
@@ -142,6 +153,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`karpathy-guidelines`](./skills/engineering/karpathy-guidelines/SKILL.md) — 编码前明确假设，保持方案简单，只修改必要内容，并定义可验证的目标。
 - [`code-simplifier`](./skills/engineering/code-simplifier/SKILL.md) — 简化本次代码，保留可观察行为。明确要求收窄 PR 时再逐项验证能否移除。
 - [`review-feedback`](./skills/engineering/review-feedback/SKILL.md) — 核实已有评审意见、报告或 GitHub 反馈。默认给出逐项裁决和建议，有授权时再修复采纳项。
+- [`address-pr-feedback`](./skills/engineering/address-pr-feedback/SKILL.md) — 处理待办审核意见，推送修复并回复审核者。依赖 `review-feedback` 和 `karpathy-guidelines`。
 - [`follow-up-pr`](./skills/engineering/follow-up-pr/SKILL.md) — 跟进已有 GitHub PR，核对新增意见、合并阻塞和获准操作的实际结果。意见裁决由 `review-feedback` 负责。
 - [`review-tests`](./skills/engineering/review-tests/SKILL.md) — 默认修复确认的测试缺陷、补回归并合并范围内已证实的重复。只有明确要求精简全套且修复通过后，才使用已安装的 [`prune-tests`](https://github.com/sorrycc/skills/tree/master/skills/prune-tests)。
 - [`review-loop`](./skills/engineering/review-loop/SKILL.md) — 使用全新、只读审查子 Agent 运行有轮次上限的审查与修复循环。
