@@ -19,7 +19,8 @@
 | 检查测试 | `review-tests` | 默认修复测试和辅助文件，生产代码保持原样 | 无 |
 | 简化刚写的代码 | `code-simplifier` | 默认就地精简，保留可观察行为 | 需另有授权 |
 | 审查后修复 | `delegated-change-review`、`review-loop` 及其共识变体 | 评审者只读，主 Agent 负责修复和复验 | 默认无 |
-| 研判已有改动 | `worktree-triage` | 默认先给去留建议 | 明确要求后才分批提交 |
+| 分批提交 | `commit-by-intent` | 保留无关改动及其暂存状态 | 按意图提交 |
+| 研判已有改动 | `worktree-triage` | 默认先给去留建议 | 要求整理时用 `commit-by-intent` 提交 |
 | 分阶段实施 | `implement-in-stages` 或 `review-gated-implementation` | 实施已授权的变更 | 每阶段验证后提交，选用前确认允许本地提交 |
 | 准备 PR | `create-github-pr` | 从已有提交起草标题、正文和验证说明 | 默认不改提交历史 |
 
@@ -108,7 +109,7 @@
 
 - **解释与决策。** 缺背景用 `wait-what`。方案有真实取舍用 `grilling`。希望每轮问题先被独立检查时改用 `review-gated-grilling`，还需处理评审分歧时选 `consensus-gated-grilling`。确认设计和实施授权后才动手。
 - **日常实现。** 目标和边界清楚时直接用[日常开发模板](./prompts/implement-and-verify.md#日常功能实现)。要分阶段提交时，再按是否需要独立审查选择对应流程。
-- **已有改动。** 来源不清用 `worktree-triage`，默认先判断意图和去留。改动范围明确时直接使用[分批提交模板](./prompts/commit-changes.md)。本地提交与推送分别授权。
+- **已有改动。** 来源不清用 `worktree-triage`，默认先判断意图和去留。改动范围明确时直接用 [commit-by-intent](../skills/engineering/commit-by-intent/SKILL.md)。本地提交与推送分别授权。
 - **文档和交付。** `docmate` 从已配置仓库回答文档问题并按配置处理缺口。`docs-context-curator` 整理阅读入口与历史。只审查或修改注释用 `improve-code-comments`。交付前用 `sanitize-artifacts` 清除制作残留，同时保留读者需要的限制、署名和披露。
 
 ## 跨会话和多机协作

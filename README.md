@@ -41,7 +41,8 @@ To trace design decisions, check retries or edit English PR drafts, see the [pst
 | Resume an existing PR | `follow-up-pr` checks new feedback, CI and merge blockers. Install `review-feedback` alongside it for comment assessment. |
 | Check tests | `review-tests` fixes confirmed defects by default. Ask for findings only to leave files untouched. Request suite-wide pruning explicitly. |
 | Contribute upstream | Use `discover-upstream-contributions` to find opportunities, `grounded-contributions` to assess a change, `plan-upstream-contributions` to plan tasks, and `create-github-pr` to prepare a PR and publish on request. |
-| Hand work off | Use `worktree-triage` for unexplained changes, `codex-session-recovery` for earlier work, `codex-thread-report` for a handoff and `codex-chat-dispatch` for verified delivery. |
+| Commit changes | Use `commit-by-intent` for known changes. Start with `worktree-triage` when their purpose is unclear. |
+| Hand work off | Use `codex-session-recovery` for earlier work, `codex-thread-report` for a handoff and `codex-chat-dispatch` for verified delivery. |
 | Review creative work | Try `game-experience-review` for play and design, `image-quality-control` for artwork, `suno-song-review` before generation and `suno-take-review` after listening. |
 
 ### Companion skills
@@ -141,7 +142,8 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 
 ### Engineering
 
-- [`worktree-triage`](./skills/engineering/worktree-triage/SKILL.md) — Infer why uncommitted changes exist, recommend what to keep, fix, or discard, and commit verified batches when authorized.
+- [`commit-by-intent`](./skills/engineering/commit-by-intent/SKILL.md) — Split existing changes into focused commits while preserving unrelated work and staging.
+- [`worktree-triage`](./skills/engineering/worktree-triage/SKILL.md) — Assess unexplained changes and use `commit-by-intent` when asked to organize the working tree.
 - [`discover-upstream-contributions`](./skills/engineering/discover-upstream-contributions/SKILL.md) — Find, verify, and rank contribution opportunities in a Markdown shortlist. Requires `grounded-contributions`.
 - [`grounded-contributions`](./skills/engineering/grounded-contributions/SKILL.md) — Assess whether an idea, issue, or PR is worth contributing upstream and guide implementation and review.
 - [`plan-upstream-contributions`](./skills/engineering/plan-upstream-contributions/SKILL.md) — Check contribution candidates against current upstream work, prioritize them, and write prompts for follow-up sessions.
@@ -224,7 +226,7 @@ These skill-backed projects remain in their own repositories because their skill
 
 | Imported content              | Source snapshot                                                                                                                                                                                                                                                           |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `worktree-triage` | Adapts the inventory, intent grouping, and check suggestions from `git-intent-audit`. Adds decisions on what to keep, repair, or discard when the original context is missing, and verified local commits that preserve unresolved work. The upstream MIT notice also ships with the skill. [`async/auto-git@0f11d52`](https://github.com/async/auto-git/tree/0f11d52b4a91ea504f07a19a957d4b18f3a9c227/skills/git-intent-audit) · [MIT notice](./LICENSES/auto-git-MIT.txt) |
+| `worktree-triage` | Adapts intent grouping from `git-intent-audit` and adds decisions about unexplained changes. The upstream MIT notice ships with the skill. [`async/auto-git@0f11d52`](https://github.com/async/auto-git/tree/0f11d52b4a91ea504f07a19a957d4b18f3a9c227/skills/git-intent-audit) · [MIT notice](./LICENSES/auto-git-MIT.txt) |
 | `create-github-pr` | Adapts PR preparation and reviewer evidence from `antfu-create-pr` and commit tree verification from `pr-polish.md`. Both upstream MIT notices ship with the skill. [`antfu/skills@0ecc25a`](https://github.com/antfu/skills/tree/0ecc25a6dcc805074133f7315fb6965450c70990/skills/antfu-create-pr) · [`mblode/agent-skills@d548dde`](https://github.com/mblode/agent-skills/blob/d548dde71e28e06857f555d3d4bbb6c1d0322869/skills/pr-creator/references/pr-polish.md) · [Anthony Fu MIT notice](./LICENSES/antfu-skills-MIT.txt) · [Matthew Blode MIT notice](./LICENSES/mblode-agent-skills-MIT.txt) |
 | `reference-image-prompt` | Uses six Unimage guides with adaptations for reference analysis, prompt composition, draft validation, and QC. The upstream MIT notice ships with the skill. [`huanmu-team/unimage@db916e7`](https://github.com/huanmu-team/unimage/tree/db916e7ea2764e99e8c379adcb63a8c32f06e7ee) · [Archived source record](./docs/archive/reference-image-prompt/VENDOR.md) · [MIT notice](./LICENSES/unimage-MIT.txt) |
 | `image-quality-control` | Adapted from the project-local `ai_images` skill at `b039f14` (source entrypoint SHA-256 `4c7efabb6349ac0ccd89c8217b28e355f707e378b5d611e41ac1967b28d883ee`), with manual-only metadata and generalized material and review guidance. |

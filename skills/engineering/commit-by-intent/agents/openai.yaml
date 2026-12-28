@@ -1,0 +1,7 @@
+interface:
+  display_name: "Commit by Intent"
+  short_description: "Make focused commits from existing changes"
+  default_prompt: "Use $commit-by-intent to split the current changes into focused commits."
+
+policy:
+  allow_implicit_invocation: false

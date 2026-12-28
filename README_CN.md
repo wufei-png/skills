@@ -41,7 +41,8 @@ Codex 定时任务的安装与已有任务升级见[安装指南](./skills/produ
 | 继续跟进 PR | `follow-up-pr` 对照上轮记录检查新反馈、CI 和合并阻塞。需要裁决评论时配套安装 `review-feedback`。 |
 | 检查测试 | `review-tests` 默认修复已确认的问题。只要意见时写明只读。精简全套测试需明确提出。 |
 | 贡献开源项目 | 用 `discover-upstream-contributions` 发现机会，`grounded-contributions` 评估单项贡献，`plan-upstream-contributions` 规划任务，`create-github-pr` 准备 PR 并按要求发布。 |
-| 整理和交接工作 | `worktree-triage` 处理来源不明的改动，`codex-session-recovery` 找回历史，`codex-thread-report` 整理交接内容，`codex-chat-dispatch` 下发并核验。 |
+| 分批提交 | 改动目的明确时用 `commit-by-intent`。来源不明时先用 `worktree-triage` 判断去留。 |
+| 整理和交接工作 | `codex-session-recovery` 找回历史，`codex-thread-report` 整理交接内容，`codex-chat-dispatch` 下发并核验。 |
 | 评审创作 | 游戏体验用 `game-experience-review`，图片用 `image-quality-control`，歌曲生成前用 `suno-song-review`，试听后用 `suno-take-review`。 |
 
 ### 配套 Skill
@@ -141,7 +142,8 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 
 ### Engineering
 
-- [`worktree-triage`](./skills/engineering/worktree-triage/SKILL.md) — 推断未提交改动的用途，建议保留、补齐或丢弃，并在授权后提交已验证的批次。
+- [`commit-by-intent`](./skills/engineering/commit-by-intent/SKILL.md) — 按修改意图分批提交，保留无关改动及其暂存状态。
+- [`worktree-triage`](./skills/engineering/worktree-triage/SKILL.md) — 研判来源不明的改动，整理时使用 `commit-by-intent` 提交。
 - [`discover-upstream-contributions`](./skills/engineering/discover-upstream-contributions/SKILL.md) — 发现、验证并排序贡献机会，生成 Markdown 清单。依赖 `grounded-contributions`。
 - [`grounded-contributions`](./skills/engineering/grounded-contributions/SKILL.md) — 评估想法、Issue 或 PR 是否值得贡献给上游，指导实施与审查。
 - [`plan-upstream-contributions`](./skills/engineering/plan-upstream-contributions/SKILL.md) — 对照上游进展核对候选贡献，排出推进顺序，并为后续会话编写提示词。
@@ -224,7 +226,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 
 | 迁移内容                      | 来源快照                                                                                                                                                                                                          |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `worktree-triage` | 从 `git-intent-audit` 改编工作区盘点、按意图分组和验证建议。补充原会话缺失时的去留判断，以及授权后补齐、丢弃和验证后分批本地提交的流程。待定改动留在原处，上游 MIT 声明随可安装 Skill 分发。 [`async/auto-git@0f11d52`](https://github.com/async/auto-git/tree/0f11d52b4a91ea504f07a19a957d4b18f3a9c227/skills/git-intent-audit) · [MIT 声明](./LICENSES/auto-git-MIT.txt) |
+| `worktree-triage` | 沿用 `git-intent-audit` 按意图整理改动的思路，补充原会话缺失时的去留判断。上游 MIT 声明随 Skill 分发。 [`async/auto-git@0f11d52`](https://github.com/async/auto-git/tree/0f11d52b4a91ea504f07a19a957d4b18f3a9c227/skills/git-intent-audit) · [MIT 声明](./LICENSES/auto-git-MIT.txt) |
 | `create-github-pr` | 从 `antfu-create-pr` 改编 PR 准备和评审证据流程，从 `pr-polish.md` 引入提交树一致性检查。两份上游 MIT 声明均随 skill 分发。 [`antfu/skills@0ecc25a`](https://github.com/antfu/skills/tree/0ecc25a6dcc805074133f7315fb6965450c70990/skills/antfu-create-pr) · [`mblode/agent-skills@d548dde`](https://github.com/mblode/agent-skills/blob/d548dde71e28e06857f555d3d4bbb6c1d0322869/skills/pr-creator/references/pr-polish.md) · [Anthony Fu 的 MIT 声明](./LICENSES/antfu-skills-MIT.txt) · [Matthew Blode 的 MIT 声明](./LICENSES/mblode-agent-skills-MIT.txt) |
 | `reference-image-prompt` | 复用六份 Unimage 指南，对参考图分析、提示词编写、草稿验证和视觉质检作了适配。上游 MIT 声明随 Skill 分发。 [`huanmu-team/unimage@db916e7`](https://github.com/huanmu-team/unimage/tree/db916e7ea2764e99e8c379adcb63a8c32f06e7ee) · [来源归档](./docs/archive/reference-image-prompt/VENDOR.md) · [MIT 声明](./LICENSES/unimage-MIT.txt) |
 | `image-quality-control` | 基于 `ai_images` 项目中的 `b039f14` 版本适配（原入口 SHA-256 `4c7efabb6349ac0ccd89c8217b28e355f707e378b5d611e41ac1967b28d883ee`），增加仅手动调用配置，并将材质与审核指导通用化。 |

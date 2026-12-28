@@ -26,6 +26,7 @@ EXPECTED_SKILLS = {
     "code-simplifier",
     "codex-chat-dispatch",
     "codex-native-scheduler",
+    "commit-by-intent",
     "consensus-change-review",
     "consensus-gated-grilling",
     "consensus-review-loop",

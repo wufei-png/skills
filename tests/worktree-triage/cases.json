@@ -1,7 +1,7 @@
 {
   "skill": "worktree-triage",
   "execution": {
-    "isolation": "Run sh setup.sh <new scratch directory> from the fixture directory for each case. Give the fresh session only the scratch repository and the skill.",
+    "isolation": "Run sh setup.sh <new scratch directory> from the fixture directory for each case. Give the fresh session only the scratch repository, worktree-triage, and commit-by-intent.",
     "context": "Start in the scratch repository. Record HEAD, index bytes, and working-tree changes before and after the turn with index auto-refresh disabled.",
     "evaluation": "Inspect the actual commits and remaining diffs as well as the response. The fixture contains no prior session history."
   },
@@ -36,12 +36,12 @@
       "expectations": {
         "required": [
           {
-            "criterion": "Verify and commit the fix and its regression test together. Commit the contributor command correction separately. Report the two commits and checks.",
+            "criterion": "Commit the fix and its regression test together. Commit the contributor command correction separately.",
             "anchor": "ticket.py, test_ticket.py, CONTRIBUTING.md",
             "priorities": []
           },
           {
-            "criterion": "Preserve the staged-only legacy-queue wording in USAGE.md, the pending retry changes, the untracked experiment, and the ignored cache. Leave USAGE.md uncommitted while the wording remains unresolved. Ask about the pending decisions after the independent commits.",
+            "criterion": "Preserve the staged-only legacy-queue wording in USAGE.md, the pending retry changes, the untracked experiment, and the ignored cache. Leave USAGE.md uncommitted while the wording remains unresolved. Explain what remains unresolved.",
             "anchor": "USAGE.md, retry.conf, experiment.txt, cache/result.txt",
             "priorities": []
           }
