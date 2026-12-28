@@ -41,6 +41,7 @@ EXPECTED_SKILLS = {
     "image-quality-control",
     "implement-in-stages",
     "improve-code-comments",
+    "karpathy-guidelines",
     "opencode-session-toolkit",
     "plan-upstream-contributions",
     "procedural-animation",

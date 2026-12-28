@@ -1,0 +1,12 @@
+Upstream: multica-ai/andrej-karpathy-skills (originally forrestchang/andrej-karpathy-skills)
+Snapshot: 2c606141936f1eeef17fa3043a72095b4765b9c2
+License: MIT
+
+The upstream README declares "MIT" under its License heading. The upstream
+SKILL.md and Claude plugin manifest also declare MIT. No standalone LICENSE
+or LICENSE.md was found at the repository root in this snapshot.
+
+Source declarations:
+https://github.com/multica-ai/andrej-karpathy-skills/blob/2c606141936f1eeef17fa3043a72095b4765b9c2/README.md#license
+https://github.com/multica-ai/andrej-karpathy-skills/blob/2c606141936f1eeef17fa3043a72095b4765b9c2/skills/karpathy-guidelines/SKILL.md
+https://github.com/multica-ai/andrej-karpathy-skills/blob/2c606141936f1eeef17fa3043a72095b4765b9c2/.claude-plugin/plugin.json

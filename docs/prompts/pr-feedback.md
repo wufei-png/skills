@@ -45,4 +45,4 @@
 只在这里报告，不回复远端评论，不改线程状态。
 ```
 
-续查需安装 `follow-up-pr`，判断意见时需要 [review-feedback](../../skills/engineering/review-feedback/SKILL.md)。简化代码用 [code-simplifier](../../skills/engineering/code-simplifier/SKILL.md)。未安装外部 Skill `karpathy-guidelines` 时可删去对应调用。
+续查需安装 `follow-up-pr`，判断意见时需要 [review-feedback](../../skills/engineering/review-feedback/SKILL.md)。简化代码用 [code-simplifier](../../skills/engineering/code-simplifier/SKILL.md)。未安装 [karpathy-guidelines](../../skills/engineering/karpathy-guidelines/SKILL.md) 时可删去对应调用。

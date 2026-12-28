@@ -1,0 +1,7 @@
+interface:
+  display_name: "Karpathy Guidelines"
+  short_description: "Keep coding changes simple, focused, and verifiable"
+  default_prompt: "Use $karpathy-guidelines to guide the coding task and verify the result."
+
+policy:
+  allow_implicit_invocation: false
