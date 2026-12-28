@@ -14,8 +14,7 @@ Identify the behavior to preserve from callers, tests and project instructions. 
 
 ## Simplify
 
-- Prefer a clear name, a flatter branch, or an existing helper with the same contract. Keep separate owners, lifetimes and error paths distinct. Prefer explicit control flow to nested ternaries.
-- Remove obsolete explanations and redundant steps. Keep rationale that explains a non-obvious constraint. Match nearby conventions and avoid unrelated formatting.
+- Reuse helpers only when ownership, lifetimes and failure behavior match. Preserve the rationale for non-obvious constraints.
 - Before removing a guard, fallback or retry, trace reachable inputs, failure signals and recovery. Preserve supported compatibility and failure behavior. Report suspected bugs separately.
 - Only when asked to shrink a PR or justify the necessity of its parts, use [removal checks](references/ablation.md).
 

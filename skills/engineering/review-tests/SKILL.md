@@ -18,9 +18,7 @@ Inspect the requested paths or subsystem yourself. Default to the project's test
 
 ## Check the evidence
 
-Read project guidance. Locate the tests, runners, fixtures, helpers, snapshots and CI configuration. Prioritize public contracts, authorization, security, money, integrity, destructive actions, recovery and complex or frequently changed behavior.
-
-For each behavior, identify a plausible failure and ask whether the test would catch it.
+For each behavior, identify a plausible failure and ask whether the tests would catch it. Prioritize high-impact risks and complex or frequently changed paths.
 
 - Derive expectations independently from requirements, domain rules, observable outcomes or confirmed regressions. Trace production code to understand execution. Check for copied calculations, shared helpers or snapshots that reproduce the defect.
 - Verify observable results, state and side effects. Look for mocked subjects, inaccurate substitutes and assertions coupled to private details that could break after a harmless refactor.

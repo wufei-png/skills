@@ -6,11 +6,11 @@ disable-model-invocation: true
 
 # Follow Up on a PR
 
-Check once, read-only by default. Follow the user's instructions for fixes, commits, pushes, replies, thread resolution and CI reruns. Don't infer permission from past actions or reviewer requests.
+Check once, read-only by default. Take only the actions the user requests.
 
 ## Find what changed
 
-- Confirm the repository, PR and base branch. Compare the head and discussion with the last checkpoint for this PR. Without one, report open work and explain that you can't tell what's new.
+- Compare the PR head and discussion with the last checkpoint. Without one, report outstanding work and leave its recency unknown.
 - Check for edited comments and new replies on older threads. Separate new feedback from unfinished work. Use `$review-feedback` only for comments the user wants assessed.
 - For status requests, check merge conflicts, required approvals and CI. Identify which head or merge commit CI tested. Distinguish failures from pending, skipped, missing or blocked checks.
 
@@ -19,7 +19,7 @@ Check once, read-only by default. Follow the user's instructions for fixes, comm
 Recheck the source branch and head before acting. If either changed, revisit affected decisions.
 
 - Preserve unrelated work. Test the fix and push only the verified commit to the source branch. Confirm the PR includes it.
-- Reread the thread before replying or resolving it. Address new questions, avoid duplicate replies and cite the fix or explain the decision. Resolve a thread only when every claim is settled. General PR comments have no resolution step.
+- Reread the thread, address new questions and avoid duplicate replies. Cite the fix or explain the decision. Resolve only fully settled threads.
 - Verify remote results before reporting success or retrying.
 
 ## Leave a checkpoint

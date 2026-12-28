@@ -52,6 +52,8 @@ scope.
 
 ## Target and worktree checks
 
+Record how the code revision relates to the publication target or release.
+
 The skill uses native Git commands rather than a helper script. Before any Git
 write, identify the selected docs repository and exact source files, confirm
 the authorized actions, and select one explicit push remote and project. Read
