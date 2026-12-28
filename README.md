@@ -38,6 +38,7 @@ To trace design decisions, check retries or edit English PR drafts, see the [pst
 | Simplify or review code | `code-simplifier` preserves behavior. `delegated-change-review` runs one independent review and fixes accepted findings. `review-loop` can repeat. |
 | Assess feedback already received | `review-feedback` checks the supplied comments or report. It edits only when authorized. |
 | Address PR feedback | `address-pr-feedback` commits and pushes scoped fixes, updates the PR description as needed, replies to reviewers, and resolves settled threads. |
+| Resolve merge conflicts | `resolve-pr-conflicts` resolves PR or MR conflicts and pushes the verified result. |
 | Resume an existing PR | `follow-up-pr` checks new feedback, CI and merge blockers. Install `review-feedback` alongside it for comment assessment. |
 | Check tests | `review-tests` fixes confirmed defects by default. Ask for findings only to leave files untouched. Request suite-wide pruning explicitly. |
 | Contribute upstream | Use `discover-upstream-contributions` to find opportunities, `grounded-contributions` to assess a change, `plan-upstream-contributions` to plan tasks, and `create-github-pr` to prepare a PR and publish on request. |
@@ -156,6 +157,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`code-simplifier`](./skills/engineering/code-simplifier/SKILL.md) — Simplify changed code while preserving behavior. Test individual removals when asked to shrink a PR.
 - [`review-feedback`](./skills/engineering/review-feedback/SKILL.md) — Assess existing comments, reports or linked GitHub feedback. Recommend a disposition for each claim and fix accepted items when authorized.
 - [`address-pr-feedback`](./skills/engineering/address-pr-feedback/SKILL.md) — Handle outstanding PR feedback, push fixes, and reply to reviewers. Requires `review-feedback` and `karpathy-guidelines`.
+- [`resolve-pr-conflicts`](./skills/engineering/resolve-pr-conflicts/SKILL.md) — Resolve GitHub PR or GitLab MR conflicts, verify and push the result, and update the description as needed.
 - [`follow-up-pr`](./skills/engineering/follow-up-pr/SKILL.md) — Resume a GitHub PR, check blockers and verify authorized remote actions. Uses `review-feedback` for comment assessment.
 - [`review-tests`](./skills/engineering/review-tests/SKILL.md) — Fix confirmed defects, add regressions and consolidate proven duplicates in scope. Use [`prune-tests`](https://github.com/sorrycc/skills/tree/master/skills/prune-tests) when available only for explicitly requested suite-wide pruning after repairs pass.
 - [`review-loop`](./skills/engineering/review-loop/SKILL.md) — Run a bounded review-and-fix loop with fresh, read-only reviewer subagents.

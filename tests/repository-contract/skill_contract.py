@@ -50,6 +50,7 @@ EXPECTED_SKILLS = {
     "plan-upstream-contributions",
     "procedural-animation",
     "reference-image-prompt",
+    "resolve-pr-conflicts",
     "review-feedback",
     "review-gated-grilling",
     "review-gated-implementation",

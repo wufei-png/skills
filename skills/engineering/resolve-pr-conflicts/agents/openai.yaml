@@ -1,0 +1,7 @@
+interface:
+  display_name: "Resolve PR Conflicts"
+  short_description: "Resolve and push conflict fixes for a PR or MR"
+  default_prompt: "Use $resolve-pr-conflicts to resolve the conflicts in this PR or MR, verify the result, and push it."
+
+policy:
+  allow_implicit_invocation: false
