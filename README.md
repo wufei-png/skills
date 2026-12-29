@@ -36,6 +36,7 @@ To trace design decisions, check retries or edit English PR drafts, see the [pst
 | --- | --- |
 | Decide or implement | Use `grilling` for genuine tradeoffs. For authorized local commits, use `implement-in-stages`, or `review-gated-implementation` for independent stage and final reviews. |
 | Simplify or review code | `code-simplifier` preserves behavior. `delegated-change-review` runs one independent review and fixes accepted findings. `review-loop` can repeat. |
+| Simplify current changes | `simplify-changes` combines code, documentation, and test simplification. |
 | Assess feedback already received | `review-feedback` checks the supplied comments or report. It edits only when authorized. |
 | Address PR feedback | `address-pr-feedback` commits and pushes scoped fixes, updates the PR description as needed, replies to reviewers, and resolves settled threads. |
 | Resolve merge conflicts | `resolve-pr-conflicts` resolves PR or MR conflicts and pushes the verified result. |
@@ -88,6 +89,15 @@ npx skills@latest add wufei-png/skills \
 ```
 
 `grilling` and `implement-in-stages` also work on their own.
+
+Install the simplification entry point with its four companions:
+
+```bash
+npx skills@latest add wufei-png/skills \
+  --skill simplify-changes --skill karpathy-guidelines \
+  --skill code-simplifier --skill prune-docs --skill prune-tests \
+  -g -y --agent codex
+```
 
 `suno-music-explorer` delegates each submission to `suno-create`, so install them together:
 
@@ -159,6 +169,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`improve-code-comments`](./skills/engineering/improve-code-comments/SKILL.md) — Audit and improve comments and docstrings without changing executable code.
 - [`karpathy-guidelines`](./skills/engineering/karpathy-guidelines/SKILL.md) — Think before coding, keep solutions simple, make surgical changes, and define verifiable goals.
 - [`code-simplifier`](./skills/engineering/code-simplifier/SKILL.md) — Simplify changed code while preserving behavior. Test individual removals when asked to shrink a PR.
+- [`simplify-changes`](./skills/engineering/simplify-changes/SKILL.md) — Simplify current code, documentation, and tests. Requires `karpathy-guidelines`, `code-simplifier`, `prune-docs`, and `prune-tests`.
 - [`review-feedback`](./skills/engineering/review-feedback/SKILL.md) — Assess existing comments, reports or linked GitHub feedback. Recommend a disposition for each claim and fix accepted items when authorized.
 - [`address-pr-feedback`](./skills/engineering/address-pr-feedback/SKILL.md) — Handle outstanding PR feedback, push fixes, and reply to reviewers. Requires `review-feedback` and `karpathy-guidelines`.
 - [`resolve-pr-conflicts`](./skills/engineering/resolve-pr-conflicts/SKILL.md) — Resolve GitHub PR or GitLab MR conflicts, verify and push the result, and update the description as needed.

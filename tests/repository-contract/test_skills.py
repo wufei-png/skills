@@ -327,6 +327,12 @@ class SkillRepositoryContractTest(unittest.TestCase):
                 "delegated-change-review",
             },
             "suno-music-explorer": {"suno-create"},
+            "simplify-changes": {
+                "karpathy-guidelines",
+                "code-simplifier",
+                "prune-docs",
+                "prune-tests",
+            },
         }
         for name, required in companions.items():
             with self.subTest(skill=name):

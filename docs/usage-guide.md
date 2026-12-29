@@ -21,6 +21,7 @@
 | 精简文档 | `prune-docs` | 默认精简本次改动的文档，保留必要步骤、约束和设计依据 | 无 |
 | 精简测试 | `prune-tests` | 默认只精简本次改动涉及的测试，保留能独立发现问题的用例 | 无 |
 | 简化刚写的代码 | `code-simplifier` | 默认就地精简，保留可观察行为 | 需另有授权 |
+| 精简本次代码、文档和测试 | `simplify-changes` | 按四个配套 skill 的范围精简 | 需另有授权 |
 | 审查后修复 | `delegated-change-review`、`review-loop` | 评审者只读，主 Agent 负责修复和复验 | 默认无 |
 | 分批提交 | `commit-by-intent` | 保留无关改动及其暂存状态 | 按意图提交 |
 | 合并后清理 | `cleanup-merged-worktrees` | 清理已合并且无独立工作的本地工作树、分支和专属临时构建产物 | 无 |
@@ -41,6 +42,7 @@
 | `review-gated-implementation` | 手动追加每阶段审查或结尾再跑一轮 `review-loop` | 用 `implement-in-stages` 分阶段实施，用 `delegated-change-review` 审查各阶段和最终差异 |
 | `review-feedback` | 收到一条评论就重审整个分支 | 想发现评论之外的问题时另选完整审查 |
 | `code-simplifier` | 为同一份改动再跑 `antfu-simplify` | 要收窄 PR 时直接说明，入口会读取移除验证方法 |
+| `simplify-changes` | 分别调用 `karpathy-guidelines`、`code-simplifier`、`prune-docs` 和 `prune-tests` | 组合入口遵循这四个 skill |
 | `suno-music-explorer` | 再用 `suno-create` 提交相同歌曲 | 需安装配套的 `suno-create`。回执不明确时先核对记录 |
 
 **举例。** 想要一次独立审查，写“用 $delegated-change-review 检查本次改动”即可。若明确要两份独立意见，可分别指定“检查并发下的行为”和“检查测试能否检出原问题”。写清人数、各自范围和谁负责修复。

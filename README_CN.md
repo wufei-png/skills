@@ -36,6 +36,7 @@ Codex 定时任务的安装与已有任务升级见[安装指南](./skills/produ
 | --- | --- |
 | 决策和实施 | 真实取舍用 `grilling`。已授权分阶段本地提交时用 `implement-in-stages`。每阶段和最终整体都需要审查时用 `review-gated-implementation`。 |
 | 精简或审查改动 | `code-simplifier` 保持行为不变。需要一次独立审查并修复采纳项时用 `delegated-change-review`，需要复审时用 `review-loop`。 |
+| 精简本次改动 | `simplify-changes` 组合代码、文档和测试精简。 |
 | 复核收到的意见 | `review-feedback` 逐条核实评论或报告，获准后才改文件。 |
 | 处理 PR 审核意见 | `address-pr-feedback` 修复范围内的问题，提交并推送，按需更新 PR 描述，回复并解决已处理的线程。 |
 | 解决合并冲突 | `resolve-pr-conflicts` 解决 PR 或 MR 冲突，验证后推送。 |
@@ -88,6 +89,15 @@ npx skills@latest add wufei-png/skills \
 ```
 
 `grilling` 和 `implement-in-stages` 可以单独使用。
+
+一起安装精简入口及四个配套 skill：
+
+```bash
+npx skills@latest add wufei-png/skills \
+  --skill simplify-changes --skill karpathy-guidelines \
+  --skill code-simplifier --skill prune-docs --skill prune-tests \
+  -g -y --agent codex
+```
 
 `suno-music-explorer` 会将每次提交交给 `suno-create`，因此应一起安装：
 
@@ -159,6 +169,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`improve-code-comments`](./skills/engineering/improve-code-comments/SKILL.md) — 在不修改可执行代码的前提下审查和改进注释与 docstring。
 - [`karpathy-guidelines`](./skills/engineering/karpathy-guidelines/SKILL.md) — 编码前明确假设，保持方案简单，只修改必要内容，并定义可验证的目标。
 - [`code-simplifier`](./skills/engineering/code-simplifier/SKILL.md) — 简化本次代码，保留可观察行为。明确要求收窄 PR 时再逐项验证能否移除。
+- [`simplify-changes`](./skills/engineering/simplify-changes/SKILL.md) — 精简本次代码、文档和测试。依赖 `karpathy-guidelines`、`code-simplifier`、`prune-docs` 和 `prune-tests`。
 - [`review-feedback`](./skills/engineering/review-feedback/SKILL.md) — 核实已有评审意见、报告或 GitHub 反馈。默认给出逐项裁决和建议，有授权时再修复采纳项。
 - [`address-pr-feedback`](./skills/engineering/address-pr-feedback/SKILL.md) — 处理待办审核意见，推送修复并回复审核者。依赖 `review-feedback` 和 `karpathy-guidelines`。
 - [`resolve-pr-conflicts`](./skills/engineering/resolve-pr-conflicts/SKILL.md) — 解决 GitHub PR 或 GitLab MR 的合并冲突，验证并推送，按需更新描述。

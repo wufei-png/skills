@@ -58,6 +58,7 @@ EXPECTED_SKILLS = {
     "review-loop",
     "review-tests",
     "sanitize-artifacts",
+    "simplify-changes",
     "skill-manual-only",
     "suno-archive-organizer",
     "suno-create",
