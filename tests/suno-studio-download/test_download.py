@@ -43,6 +43,8 @@ elif args[0] == "download":
         audio.setsampwidth(2)
         audio.setframerate(8000)
         audio.writeframes(b"\0\0" * 80)
+    if state["truncate"]:
+        path.write_bytes(path.read_bytes()[:46])
     state_path.write_text(json.dumps(state))
     if state.get("fail_download"):
         print(json.dumps({"status": "error"}))
@@ -77,10 +79,15 @@ class DownloadWorkflowTests(unittest.TestCase):
         self.state_path = self.root / "state.json"
         self.output = self.root / "output"
 
-    def run_helper(self, snapshots, *args, fail_download=False):
+    def run_helper(self, snapshots, *args, fail_download=False, truncate=False):
         self.state_path.write_text(
             json.dumps(
-                {"snapshots": snapshots, "calls": [], "fail_download": fail_download}
+                {
+                    "snapshots": snapshots,
+                    "calls": [],
+                    "fail_download": fail_download,
+                    "truncate": truncate,
+                }
             )
         )
         env = os.environ.copy()
@@ -193,6 +200,15 @@ class DownloadWorkflowTests(unittest.TestCase):
         self.assertEqual(
             sum(c[0] == "download" and "--help" not in c for c in calls), 1
         )
+
+    def test_truncated_wav_stays_in_staging(self):
+        result, events, _ = self.run_helper(
+            [snapshot(), snapshot()], ID1, truncate=True
+        )
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("truncated", events[-1]["error"])
+        self.assertTrue(any(Path(events[-1]["staging_directory"]).glob("*.wav")))
+        self.assertFalse(list(self.output.glob("*.wav")))
 
     def test_invalid_probe_response_still_checks_counters_and_keeps_staging(self):
         probe = self.root / "ffprobe"

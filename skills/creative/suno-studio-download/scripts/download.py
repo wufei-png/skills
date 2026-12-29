@@ -101,13 +101,41 @@ def account():
     return fields
 
 
-def validate_wav(path):
-    if path.suffix.lower() != ".wav" or not path.is_file() or path.stat().st_size < 44:
+def check_wav_data(path):
+    file_size = path.stat().st_size if path.is_file() else 0
+    if path.suffix.lower() != ".wav" or file_size < 44:
         raise Stop("Downloaded file is missing or too small to be a WAV")
     with path.open("rb") as audio:
         header = audio.read(12)
-    if header[:4] not in (b"RIFF", b"RF64") or header[8:12] != b"WAVE":
-        raise Stop("Downloaded file does not have a WAV header")
+        if header[:4] not in (b"RIFF", b"RF64") or header[8:12] != b"WAVE":
+            raise Stop("Downloaded file does not have a WAV header")
+        end = 8 + int.from_bytes(header[4:8], "little")
+        rf64_data_size = None
+        if header[:4] == b"RF64":
+            # RF64 stores the 64-bit RIFF and data sizes in its first chunk.
+            ds64 = audio.read(24)
+            if ds64[:4] != b"ds64" or len(ds64) < 24:
+                raise Stop("Missing RF64 size information")
+            end = 8 + int.from_bytes(ds64[8:16], "little")
+            rf64_data_size = int.from_bytes(ds64[16:24], "little")
+            audio.seek(12)
+        if end > file_size:
+            raise Stop("Downloaded WAV is truncated")
+        while audio.tell() + 8 <= end:
+            chunk = audio.read(8)
+            size = int.from_bytes(chunk[4:], "little")
+            if chunk[:4] == b"data" and rf64_data_size is not None:
+                size = rf64_data_size
+            if audio.tell() + size > end:
+                raise Stop("Downloaded WAV contains a truncated chunk")
+            if chunk[:4] == b"data" and size:
+                return
+            audio.seek(size + size % 2, os.SEEK_CUR)
+        raise Stop("Downloaded WAV contains no audio data")
+
+
+def validate_wav(path):
+    check_wav_data(path)
     probe = shutil.which("ffprobe")
     if probe:
         try:
@@ -292,6 +320,7 @@ def main():
             if journal:
                 ids, reused = journal.prepare(ids, before, args.resume is not None)
                 for previous in reused:
+                    check_wav_data(Path(previous["path"]))
                     emit(previous)
             for index, clip_id in enumerate(ids):
                 if args.max_new is not None and index >= args.max_new:
