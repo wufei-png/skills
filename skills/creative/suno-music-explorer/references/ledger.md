@@ -10,7 +10,7 @@ Apply this order exactly:
 2. The nearest existing `.suno-explorer/` found by walking from the working directory toward the filesystem root.
 3. `.suno-explorer/` under the only workspace root in scope.
 
-An existing directory may be read automatically. Before creating a proposed directory, show its resolved path and obtain confirmation. If there is no unique workspace root, ask for a path or offer a session-only ledger. Do not create a directory in an arbitrary current working directory and do not edit `.gitignore`.
+A user-supplied path authorizes creation there. If `requires_confirmation` is true, show the proposed workspace path and ask before creating it. If resolution returns `unresolved`, ask for a path or offer a session-only ledger. Do not create a directory in an arbitrary current working directory and do not edit `.gitignore`.
 
 Use the bundled helper for deterministic resolution:
 
@@ -22,7 +22,7 @@ python3 <skill-directory>/scripts/ledger.py resolve \
 
 Add `--user-path /chosen/path` when supplied. Repeat `--workspace-root` for every root actually in scope; the helper will refuse to choose among multiple roots.
 
-After confirmation, initialize a run:
+Initialize the run:
 
 ```bash
 python3 <skill-directory>/scripts/ledger.py init \
@@ -32,7 +32,7 @@ python3 <skill-directory>/scripts/ledger.py init \
   --confirm-create
 ```
 
-Omit `--confirm-create` when the directory already exists. Use `--credit-limit` only when the user supplied one.
+Pass `--confirm-create` for a new directory the user specified or approved. Omit it for an existing directory. Use `--credit-limit` only when the user supplied one.
 When the user explicitly grants unlimited Creates, pass `--create-limit unlimited`; the ledger stores `grant.create_limit` as `null` and applies no Create ceiling.
 
 ## Record minimum recovery state

@@ -14,12 +14,12 @@ Use `$suno-create` for every submission. Establish the Create limit or explicit 
 
 For one authorized Create, hand off directly to `$suno-create` and stop. For two or more, begin with two probes.
 
-Resolve the [exploration ledger](references/ledger.md) before the probes. Confirm before creating a new directory. Pass one package, hypothesis, remaining grant and ledger path at a time. Reconcile receipts and actual spend before advancing. Pause on price changes or uncertain submission. Never switch routes to retry an unresolved attempt.
+Resolve the [exploration ledger](references/ledger.md) before the probes. Pass one package, hypothesis, remaining grant and ledger path at a time. Reconcile receipts and actual spend before advancing. Pause on price changes or uncertain submission. Never switch routes to retry an unresolved attempt.
 
 ## Compare the probes
 
 1. Describe two distinct musical directions through emotion, vocals or instrumentation, harmony and production. Submit each once.
-2. Listen for the hook, structure, transitions, performance artifacts and production. Ask for the comparison that matters. Without audio access, give the candidate IDs or links and wait for the user's listening notes. Never rank unheard takes.
+2. Listen for the hook, structure, transitions, performance artifacts and production. Without audio access, give the candidate IDs or links and wait for the user's listening notes. Never rank unheard takes.
 3. With a two-Create limit, record `--decision probe-winner` if listening supports a winner, then stop.
 
 ## Refine while budget remains

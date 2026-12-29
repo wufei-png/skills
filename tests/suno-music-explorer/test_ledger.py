@@ -31,7 +31,7 @@ class ResolveLedgerTest(unittest.TestCase):
 
             self.assertEqual("proposed", result["status"])
             self.assertEqual(str(chosen.resolve()), result["ledger_dir"])
-            self.assertTrue(result["requires_confirmation"])
+            self.assertFalse(result["requires_confirmation"])
 
     def test_nearest_existing_ancestor_wins(self) -> None:
         with tempfile.TemporaryDirectory() as temp:

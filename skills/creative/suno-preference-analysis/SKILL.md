@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Suno preference analysis
 
-Agree on the listener, time range and question from the brief. Work offline with the supplied exports. Keep the results private.
+Identify the listener, time range and question from the brief. Work offline with the supplied exports. Keep the results private.
 
 1. Separate selections, likes, rejected takes and heard alternatives. Count each clip once per comparison. Count generated inventory separately from heard alternatives. Treat `listen_for` as a future cue. Use an earlier batch for feedback only when it contains actual listener responses within scope.
 2. Use [the local analyzer](references/input.md) for structured records. Match a submitted setting through a receipt's output ID and form readback. Keep current page text and planned packages separate. Report missing evidence and conflicting fields.

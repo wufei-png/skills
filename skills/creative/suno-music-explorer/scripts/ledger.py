@@ -79,7 +79,7 @@ def ledger_location(candidate: Path, source: str) -> dict[str, Any]:
         "status": "existing" if existing else "proposed",
         "ledger_dir": str(candidate),
         "source": source,
-        "requires_confirmation": not existing,
+        "requires_confirmation": not existing and source != "user",
         "runs": run_files(candidate) if existing else [],
     }
 
