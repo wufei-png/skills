@@ -10,6 +10,6 @@ Find the largest consumers of disk space by actual usage. Weigh the space each c
 
 Prioritize large savings at low recovery cost. When asked to clean up, remove clear candidates and leave uncertain ones for the user to decide.
 
-Prefer the cleanup tools provided by the software that owns the data. Use $cleanup-merged-worktrees for merged Git worktrees.
+Prefer the cleanup tools provided by the software that owns the data. Use `$cleanup-merged-worktrees` for merged Git worktrees.
 
 After cleanup, report the space actually reclaimed and what still uses the most space.

@@ -10,4 +10,4 @@ Use the code, commit history, and relevant session notes to infer the intent beh
 
 Group changes by intent and explain which to commit as is, fix before committing, discard, or leave in place.
 
-When asked to organize the working tree, act on clear decisions and use $commit-by-intent for commits. Discard uncommitted work only with explicit permission.
+When asked to organize the working tree, act on clear decisions and use `$commit-by-intent` for commits. Discard uncommitted work only with explicit permission.
