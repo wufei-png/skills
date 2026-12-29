@@ -1,14 +1,14 @@
 ---
 name: review-gated-grilling
-description: Have a fresh, read-only reviewer check each question or batch before asking. Requires grilling.
+description: Have an independent reviewer check each question or batch before asking. Requires grilling and the disagreement guide from delegated-change-review.
 disable-model-invocation: true
 ---
 
-Follow `$grilling` for the interview. If it is unavailable, report the missing skill and stop. Before showing each candidate question or batch:
+Follow `$grilling` for the interview. If it is unavailable, report the missing skill and stop. Review each question or batch before asking.
 
-1. Draft its options, tradeoffs, and any supported recommendation.
-2. Start one fresh, read-only subagent with the conversation context, or the positive number the user requested. Give multiple reviewers distinct, non-leading perspectives. They must not edit or question the user.
-3. Have each independently challenge the question's necessity, option completeness, tradeoffs, and recommendation using evidence, the strongest countercase, and what would change the conclusion.
-4. Synthesize evidence rather than votes. Allow one focused exchange for material disagreement, then omit, revise, or ask the question. Disclose only unresolved disagreement relevant to the user's choice.
-
-If the requested reviewers are unavailable, disclose that and ask whether to retry or continue without the gate. Never silently self-review or reduce their number.
+1. Draft the question, options, tradeoffs and any supported recommendation.
+2. Start one fresh, read-only reviewer with the conversation context, or the number the user requested. Give each a distinct, non-leading perspective. Reviewers must not edit files or question the user.
+   If any reviewer is unavailable, say so and ask whether to retry or proceed without review. Never silently self-review or reduce their number.
+3. Have each reviewer independently check whether the question is needed, which options are missing and how the tradeoffs affect the recommendation. Ask for the strongest counterargument and what would change their view.
+4. Weigh the evidence. If a disagreement could change the question or recommendation, read and follow only `$delegated-change-review/references/disagreements.md`.
+5. Revise the question as needed. Skip it if the user has already settled it.

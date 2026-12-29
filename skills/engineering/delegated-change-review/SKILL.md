@@ -1,13 +1,15 @@
 ---
 name: delegated-change-review
-description: Run one fresh, read-only code-review subagent, adjudicate its findings, apply accepted fixes, and verify them.
+description: Get one independent code review, verify the findings, then fix and test accepted issues.
 disable-model-invocation: true
 ---
 
 # Delegated Change Review
 
-1. Start one fresh, read-only subagent with `fork_turns: "none"` and `$review-agent`. Supply the exact scope, goal, acceptance criteria, base and check results. Ask it to inspect relevant code, tests, and call sites without editing or delegating.
-   Tell the reviewer to use `$karpathy-guidelines` and `$tidy` only as optional checklists. Keep `$review-agent` scope and format. Only confirmed regressions introduced by this change qualify as P0–P3 findings. Report material uncertainties as risks without triggering fixes or further review.
-2. Wait for its conclusion without rushing a healthy reviewer. If the reviewer is unavailable or you cannot obtain a conclusion, stop and report the gate as incomplete.
-3. Verify every P0–P3 finding yourself. Record rejected findings with the reason. If none are accepted, skip to the summary. Otherwise apply accepted findings one at a time through the implementation owner when one exists, or fix them yourself, then rerun the relevant checks after each fix.
-4. Summarize decisions, accepted priorities, fixes, checks and any remaining gaps or risks. When another workflow calls this skill, return the outcome to it for a single report.
+1. Start one fresh, read-only subagent with `fork_turns: "none"` and `$review-agent`. Give it the scope, goal, acceptance criteria, base and check results. Have it inspect relevant code, tests and call sites without editing, delegating or contacting the user.
+2. Keep the `$review-agent` scope and format. Use `$karpathy-guidelines` and `$tidy` only as optional checklists. Reserve P0–P3 for confirmed regressions introduced by this change. Report uncertainties as risks without triggering fixes or another review.
+3. Wait for the review to finish. If you cannot get a conclusion, stop and report the review as incomplete.
+4. Verify each finding yourself. [Resolve material disagreements](references/disagreements.md) before accepting or rejecting a finding or its proposed fix. Explain any rejections.
+5. Have the implementation owner fix accepted issues one at a time, or do it yourself if there is no owner. Rerun the relevant checks after each fix.
+
+Summarize decisions, accepted priorities, fixes, checks and remaining risks. Return these to the calling workflow for a single report when applicable.

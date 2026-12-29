@@ -26,8 +26,8 @@
 评审者需能调用 `review-agent`。
 
 ```text
-按意图分批验证并本地提交 <改动范围>。用 $consensus-change-review 按 <验收条件> 评审这些提交。修复另作一次提交。
+按意图拆分 <改动范围>，逐批验证并在本地提交。用 $delegated-change-review 对照 <验收条件> 审查这些提交。修复单独提交。
 用 $sanitize-artifacts 清理 <交付文档>，有改动再单独提交。汇总各批提交和验证结果。
 ```
 
-仓库内的配套 Skill 为 [consensus-change-review](../../skills/engineering/consensus-change-review/SKILL.md) 和 [sanitize-artifacts](../../skills/productivity/sanitize-artifacts/SKILL.md)。
+仓库内的配套 Skill 为 [delegated-change-review](../../skills/engineering/delegated-change-review/SKILL.md) 和 [sanitize-artifacts](../../skills/productivity/sanitize-artifacts/SKILL.md)。

@@ -70,7 +70,7 @@ npx skills@latest add wufei-png/skills \
   -g -y --agent codex
 ```
 
-按需选择下面一条命令，同时安装或更新入口及其配套 skill。只需调用第一个入口。代码审查还需要宿主提供 `review-agent`。
+按需选一条命令，安装或更新整组 skill。使用时只需调用第一个。代码审查还需要宿主提供 `review-agent`。
 
 ```bash
 npx skills@latest add wufei-png/skills \
@@ -78,7 +78,7 @@ npx skills@latest add wufei-png/skills \
   -g -y --agent codex
 
 npx skills@latest add wufei-png/skills \
-  --skill review-gated-grilling --skill grilling \
+  --skill review-gated-grilling --skill grilling --skill delegated-change-review \
   -g -y --agent codex
 
 npx skills@latest add wufei-png/skills \
@@ -133,9 +133,8 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 ### Productivity
 
 - [`wait-what`](./skills/productivity/wait-what/SKILL.md) — 沿用当前对话的主要语言，补上背景，重新解释没看懂的内容。
-- [`grilling`](./skills/productivity/grilling/SKILL.md) — 通过依赖有序的问题收敛决策中的真实取舍。
-- [`review-gated-grilling`](./skills/productivity/review-gated-grilling/SKILL.md) — 每次提问前由全新、只读的 subagent 审核候选问题。
-- [`consensus-gated-grilling`](./skills/productivity/consensus-gated-grilling/SKILL.md) — 每次提问前通过有上限的 subagent 共识协商收敛决策。
+- [`grilling`](./skills/productivity/grilling/SKILL.md) — 先理清前提，只问需要你权衡的问题。
+- [`review-gated-grilling`](./skills/productivity/review-gated-grilling/SKILL.md) — 提问前，请独立评审者检查问题、选项和建议。
 - [`codex-session-recovery`](./skills/productivity/codex-session-recovery/SKILL.md) — 只读查找本地 Codex 会话，并生成 CLI 优先的恢复步骤。检索 `.jsonl.zst` 需要带 `compression.zstd` 的 Python 3.14+ 或 `zstd` 命令。
 - [`codex-native-scheduler`](./skills/productivity/codex-native-scheduler/SKILL.md) — 在 macOS、Linux 或 Windows 上调度 CLI 任务。macOS 和 Linux 还支持向已有会话投递提示词，会话可按条件自行暂停任务。
 - [`codex-chat-dispatch`](./skills/productivity/codex-chat-dispatch/SKILL.md) — 向 Codex Desktop 下发消息，核验目标、送达状态和实际生效的设置。
@@ -167,12 +166,10 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`review-tests`](./skills/engineering/review-tests/SKILL.md) — 默认检查本次改动影响的测试，无当前改动时检查全套。修复测试缺陷、补回归并合并已证实的重复用例。
 - [`prune-docs`](./skills/engineering/prune-docs/SKILL.md) — 精简本次改动涉及的文档，保留必要步骤、约束和设计依据。
 - [`prune-tests`](./skills/engineering/prune-tests/SKILL.md) — 精简本次改动涉及的测试，保留能独立发现问题的用例。精简全套需明确指定。
-- [`review-loop`](./skills/engineering/review-loop/SKILL.md) — 使用全新、只读审查子 Agent 运行有轮次上限的审查与修复循环。
-- [`consensus-review-loop`](./skills/engineering/consensus-review-loop/SKILL.md) — 为有争议的 finding 增加有上限的 subagent 共识协商。
-- [`delegated-change-review`](./skills/engineering/delegated-change-review/SKILL.md) — 独立审查一次改动，核实并修复采纳项。供 `review-loop` 和 `review-gated-implementation` 调用。
-- [`consensus-change-review`](./skills/engineering/consensus-change-review/SKILL.md) — 发起一次独立审查，修复前与评审者就有争议的意见核对证据。
+- [`review-loop`](./skills/engineering/review-loop/SKILL.md) — 循环审查和修复，每轮由新的评审者独立检查。
+- [`delegated-change-review`](./skills/engineering/delegated-change-review/SKILL.md) — 独立审查一次改动，核实意见后逐项修复并验证。
 - [`review-gated-implementation`](./skills/engineering/review-gated-implementation/SKILL.md) — 逐阶段验证、独立审查并提交已授权的改动，最后复核整体。
-- [`implement-in-stages`](./skills/engineering/implement-in-stages/SKILL.md) — 将已授权变更拆成依赖有序的阶段，每阶段检查通过后提交。
+- [`implement-in-stages`](./skills/engineering/implement-in-stages/SKILL.md) — 按依赖关系分阶段实施已授权的改动，每阶段检查通过后提交。
 
 ### Creative
 
@@ -189,27 +186,21 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`suno-studio-download`](./skills/creative/suno-studio-download/SKILL.md) — 逐首下载选定的 Studio WAV 并核对账户计数，支持按批次续跑和复用已校验文件。
 - [`suno-archive-organizer`](./skills/creative/suno-archive-organizer/SKILL.md) — 按专辑和作品归组本地音频、封面、歌词和元数据，保留不同版本，去重并校验文件。
 
-## 配对变体
+## 审查流程
 
-| 入口 | 复用的 skill | 入口负责的差异 |
+| 入口 | 配套 skill | 何时审查 |
 | --- | --- | --- |
-| `review-loop` | `delegated-change-review` | 每轮调用一次，按采纳的问题级别和剩余轮次决定是否继续。 |
-| `review-gated-grilling` | `grilling` | 每次展示问题或一批问题之前，先交给全新、只读的评审者。 |
-| `review-gated-implementation` | `implement-in-stages`、`delegated-change-review` | 每阶段提交前审查一次，最后对任务整体再审查一次。 |
+| `review-loop` | `delegated-change-review` | 每轮一次。只有采纳了 P0–P2 级意见且未达轮次上限，才继续复审。 |
+| `review-gated-grilling` | `grilling`、`delegated-change-review` | 每次提问前。仅参考后者的[分歧处理指南](./skills/engineering/delegated-change-review/references/disagreements.md)，不启动代码审查。 |
+| `review-gated-implementation` | `implement-in-stages`、`delegated-change-review` | 每阶段提交前一次，最后再审查整体改动。 |
 
-## 共识变体
+出现影响决策的分歧时，先核实事实，再与原评审者核对证据，最多两轮。若仍有重大分歧，主 Agent 会说明各选项的影响，直接请你决定。
 
-以下可选变体保持基础 skill 不变，只增加有上限的证据协商、必要时的新 reviewer 仲裁，以及无法解决时交给用户裁决。
+评审者只读。代码审查使用 `$review-agent`，可参考 `$karpathy-guidelines` 和 `$tidy`。未经证实的问题只列为风险，不触发修复或复审。
 
-| 基础 skill | 变体 | 范围 |
-| --- | --- | --- |
-| `review-gated-grilling` | `consensus-gated-grilling` | 决策提问 |
-| `delegated-change-review` | `consensus-change-review` | 单次代码审查门 |
-| `review-loop` | `consensus-review-loop` | 审查与修复轮次 |
+## 手动调用
 
 目录中的 skill 均为支持的宿主配置了手动调用：`disable-model-invocation: true` 适用于 Claude Code、Pi、VS Code Copilot、Cursor 和 OpenCode 2，`policy.allow_implicit_invocation: false` 适用于 Codex。两处字段必须保持同步。其他宿主可能忽略这些扩展；例如 [OpenCode 1](https://opencode.ai/v1/docs/skills/) 不使用它们控制自动选择。宿主设置也可能发生冲突，需要时应在目标宿主中验证实际行为。
-
-`review-gated-grilling` 和共识提问流程需要支持全新上下文的子 Agent。四个委托代码审查流程使用只读 `$review-agent`，可参考 `$karpathy-guidelines` 和 `$tidy` 的检查角度。审查者可按问题运行相关检查，不改文件、不继续委派、不直接向用户提问。主 Agent 裁决 P0–P3 发现并负责修复。待证实项只列为风险，不触发修改或续轮。
 
 ## 外部项目
 

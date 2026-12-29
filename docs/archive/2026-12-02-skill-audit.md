@@ -21,7 +21,7 @@
 | [wait-what](../../skills/productivity/wait-what/SKILL.md) | 一段话覆盖补背景、沿用对话语言和保持术语一致。给一次重述增加调查或固定输出结构，额外开销很难收回。 |
 | [grilling](../../skills/productivity/grilling/SKILL.md) | 先自行查事实，再问会改变选择的取舍。已允许把互相独立且前提已定的问题合并，用户仍可限定每轮数量。 |
 | [review-gated-grilling](../../skills/productivity/review-gated-grilling/SKILL.md) | 在基础访谈上增加逐题复核，复核者不可用时有明确出口。额外一轮的价值取决于它实际纠正了哪些问题。 |
-| [consensus-gated-grilling](../../skills/productivity/consensus-gated-grilling/SKILL.md) | 分歧才触发协商和裁决。已有未解决分歧夹具，可与上一变体对比最终交给用户的问题。 |
+| [consensus-gated-grilling](https://github.com/wufei-png/skills/blob/12f9865e5651b3bba6b93193906ec32dca0f547f/skills/productivity/consensus-gated-grilling/SKILL.md) | 分歧才触发协商和裁决。已有未解决分歧夹具，可与上一变体对比最终交给用户的问题。 |
 | [codex-session-recovery](../../skills/productivity/codex-session-recovery/SKILL.md) | 已修复消息 ID 导致误合并、漏搜正文，以及工具工作目录覆盖会话目录。只有索引的记录现显示归档状态未知。保留旧式会话头与真实会话别名。 |
 | [codex-native-scheduler](../../skills/productivity/codex-native-scheduler/SKILL.md) | 入口区分向已有会话排队、每次新建和固定恢复。重复唤醒、任务重叠与失败暂停有独立测试。队列回执和实际对话回复各有证据来源。 |
 | [codex-thread-report](../../skills/productivity/codex-thread-report/SKILL.md) | 查目标、比较已有内容、按授权发送三步足够。目标不明可返回可复制的报告，发送结果不明先回读。 |
@@ -43,9 +43,9 @@
 | [implement-in-stages](../../skills/engineering/implement-in-stages/SKILL.md) | 独立阶段需要验收条件和本地提交。直接实施路径适合依赖已清楚、变更可独立验证的任务。 |
 | [review-gated-implementation](../../skills/engineering/review-gated-implementation/SKILL.md) | 阶段和最终审查使用明确的比较基线，目录列出了必装的单次审查技能。应在确实需要逐阶段复核时承担其调用成本。 |
 | [delegated-change-review](../../skills/engineering/delegated-change-review/SKILL.md) | 单次独立审查、主代理裁决、实施者修复的分工清楚。指定审查能力不可用时，能否接受等价替代尚待决定。 |
-| [consensus-change-review](../../skills/engineering/consensus-change-review/SKILL.md) | 仅对实质分歧增加至多两轮交换和一次独立裁决。适合用“最终改变了哪项修复决定”衡量额外收益。 |
+| [consensus-change-review](https://github.com/wufei-png/skills/blob/12f9865e5651b3bba6b93193906ec32dca0f547f/skills/engineering/consensus-change-review/SKILL.md) | 仅对实质分歧增加至多两轮交换和一次独立裁决。适合用“最终改变了哪项修复决定”衡量额外收益。 |
 | [review-loop](../../skills/engineering/review-loop/SKILL.md) | 下一轮须有已接受的 P0–P2 发现且仍有轮次。无有效发现时可以结束，避免为了用满轮次重新审查。 |
-| [consensus-review-loop](../../skills/engineering/consensus-review-loop/SKILL.md) | 在同一停止条件上增加争议处理。按提前停止、修后复核、争议未决三种结果比较，才看得出它与基础循环的差异。 |
+| [consensus-review-loop](https://github.com/wufei-png/skills/blob/12f9865e5651b3bba6b93193906ec32dca0f547f/skills/engineering/consensus-review-loop/SKILL.md) | 在同一停止条件上增加争议处理。按提前停止、修后复核、争议未决三种结果比较，才看得出它与基础循环的差异。 |
 
 ### 创作
 

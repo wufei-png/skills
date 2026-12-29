@@ -21,7 +21,7 @@
 | 精简文档 | `prune-docs` | 默认精简本次改动的文档，保留必要步骤、约束和设计依据 | 无 |
 | 精简测试 | `prune-tests` | 默认只精简本次改动涉及的测试，保留能独立发现问题的用例 | 无 |
 | 简化刚写的代码 | `code-simplifier` | 默认就地精简，保留可观察行为 | 需另有授权 |
-| 审查后修复 | `delegated-change-review`、`review-loop` 及其共识变体 | 评审者只读，主 Agent 负责修复和复验 | 默认无 |
+| 审查后修复 | `delegated-change-review`、`review-loop` | 评审者只读，主 Agent 负责修复和复验 | 默认无 |
 | 分批提交 | `commit-by-intent` | 保留无关改动及其暂存状态 | 按意图提交 |
 | 合并后清理 | `cleanup-merged-worktrees` | 清理已合并且无独立工作的本地工作树、分支和专属临时构建产物 | 无 |
 | 分析或清理磁盘 | `disk-cleanup` | 要求清理时回收空间，涉及已合并工作树时配套使用 `cleanup-merged-worktrees` | 无 |
@@ -37,8 +37,7 @@
 | --- | --- | --- |
 | `delegated-change-review` | 单独再跑 `review-agent` 或 `tidy` | 明确需要另一份独立意见时，说明要验证的不同问题 |
 | `review-loop` | 另起一轮单次审查 | 每轮已调用一次配套的 `delegated-change-review` |
-| `review-gated-grilling` | 另跑一遍 `grilling` | 复用 `grilling` 的访谈流程，在展示每个问题或批次前审查 |
-| `consensus-change-review`、`consensus-review-loop`、`consensus-gated-grilling` | 再跑对应的 `delegated-change-review`、`review-loop`、`review-gated-grilling` | 共识版已含基础流程，遇到实质分歧才交换证据 |
+| `review-gated-grilling` | 另跑一遍 `grilling` | 沿用 `grilling` 的访谈流程，只在出现分歧时读取 `delegated-change-review` 的[分歧处理指南](../skills/engineering/delegated-change-review/references/disagreements.md) |
 | `review-gated-implementation` | 手动追加每阶段审查或结尾再跑一轮 `review-loop` | 用 `implement-in-stages` 分阶段实施，用 `delegated-change-review` 审查各阶段和最终差异 |
 | `review-feedback` | 收到一条评论就重审整个分支 | 想发现评论之外的问题时另选完整审查 |
 | `code-simplifier` | 为同一份改动再跑 `antfu-simplify` | 要收窄 PR 时直接说明，入口会读取移除验证方法 |
@@ -74,18 +73,20 @@
 
 ### 3. 选择一次审查或多轮审查
 
-下表按流程正常完成、未豁免审查计算。复用同一评审者核对证据不另计。只需一次反馈时选单轮审查，重要修复需要再由独立评审者复审时选循环。预算有限时，先缩小审查范围。
+只需一次反馈时选单轮审查，重要修复需要独立复核时选循环。下表按正常完成、未豁免审查计算。
 
 | 入口 | 默认新建的评审任务 | 影响成本的条件 |
 | --- | --- | --- |
 | `grilling`、`implement-in-stages`、`review-tests` | 0 | 无自动委托。全量测试和变异检查仍可能很耗时 |
-| `review-gated-grilling`、`consensus-gated-grilling` | 每批问题 1 名，可指定人数 | 共识版有未决分歧时可加仲裁者 |
-| `delegated-change-review`、`consensus-change-review` | 每次 1 名 | 共识版可就未决分歧另请仲裁者 |
-| `review-loop`、`consensus-review-loop` | 每轮 1 名，默认最多 3 轮 | 采纳 P0–P2 且还有轮次才续轮。共识版的仲裁者另计 |
+| `review-gated-grilling` | 每批问题 1 名，可指定人数 | 每批独立审查，相关问题可合并提问 |
+| `delegated-change-review` | 每次 1 名 | 修复后复验，不自动复审 |
+| `review-loop` | 每轮 1 名，默认最多 3 轮 | 采纳了 P0–P2 级意见且未达轮次上限时才继续 |
 | `review-gated-implementation` | N 个阶段共 N + 1 次 | 每阶段 1 次，最后再看整体。8 个阶段通常有 9 次审查 |
 | `game-experience-review` | 默认 3 名，按需调整 | 分别从玩家、评论者和相关专业视角判断 |
 
-四个委托代码审查流程都由只读评审者按 `review-agent` 的 P0–P3 标准报告，`tidy` 和 `karpathy-guidelines` 可用时只补充检查角度。待证实项只列风险，不触发修复或续轮。拿不到审查结论要报告未完成。
+无论审查问题还是代码，遇到实质分歧都先核实事实，再与原评审者核对证据，最多两轮。仍有重大分歧就直接请你决定。讨论不增加评审者，也不另算审查轮次。
+
+代码审查按 `review-agent` 的 P0–P3 标准报告。未经证实的问题只列为风险，不触发修复或复审。拿不到评审结论时，明确标记审查未完成。
 
 **怎样判断是否重复？** 主 Agent 读取配套 Skill 不会直接增加一层。主 Agent 分派两个独立视角是同级评审。子 Agent 再请评审者才是嵌套。明确安排的分工可以保留，重点看同一范围、同一目的是否被无意重复执行。
 
@@ -113,7 +114,7 @@
 
 ## 从决策到本地交付
 
-- **解释与决策。** 缺背景用 `wait-what`。方案有真实取舍用 `grilling`。希望每轮问题先被独立检查时改用 `review-gated-grilling`，还需处理评审分歧时选 `consensus-gated-grilling`。确认设计和实施授权后才动手。
+- **解释与决策。** 缺背景用 `wait-what`。方案有真实取舍用 `grilling`。希望提问前有人独立检查选项和建议时，用 `review-gated-grilling`。确认设计和实施授权后才动手。
 - **日常实现。** 目标和边界清楚时直接用[日常开发模板](./prompts/implement-and-verify.md#日常功能实现)。要分阶段提交时，再按是否需要独立审查选择对应流程。
 - **已有改动。** 来源不清用 `worktree-triage`，默认先判断意图和去留。改动范围明确时直接用 [commit-by-intent](../skills/engineering/commit-by-intent/SKILL.md)。本地提交与推送分别授权。
 - **文档和交付。** `docmate` 从已配置仓库回答文档问题并按配置处理缺口。`docs-context-curator` 整理阅读入口与历史。只审查或修改注释用 `improve-code-comments`。交付前用 `sanitize-artifacts` 清除制作残留，同时保留读者需要的限制、署名和披露。

@@ -75,9 +75,7 @@ class SkillRepositoryContractTest(unittest.TestCase):
             "review-agent",
             "tidy",
             "delegated-change-review",
-            "consensus-change-review",
             "review-loop",
-            "consensus-review-loop",
             "review-gated-implementation",
         }
         examples = [
@@ -108,25 +106,6 @@ class SkillRepositoryContractTest(unittest.TestCase):
                 self.assertEqual(len(blocks), 1)
                 names = re.findall(r"\$([\w-]+)", blocks[0])
                 self.assertEqual([n for n in names if n in review_paths], expected)
-
-    def test_direct_reviewers_share_the_same_brief(self) -> None:
-        briefs = {}
-        for name in (
-            "delegated-change-review",
-            "consensus-change-review",
-            "consensus-review-loop",
-        ):
-            text = (SKILLS_ROOT / "engineering" / name / "SKILL.md").read_text()
-            with self.subTest(skill=name):
-                brief = next(
-                    (line.strip() for line in text.splitlines() if "`$tidy`" in line),
-                    "",
-                )
-                self.assertIn("`$review-agent`", brief)
-                self.assertIn("checklists", brief)
-                self.assertIn("risks", brief.lower())
-                briefs[name] = normalize_guidance(brief)
-        self.assertEqual(len(set(briefs.values())), 1, briefs)
 
     def test_entrypoint_descriptions_and_bundled_paths(self) -> None:
         for skill_dir in skill_directories():
@@ -274,11 +253,8 @@ class SkillRepositoryContractTest(unittest.TestCase):
                     self.assertIn(phrase, text)
 
     def test_workflow_owners_keep_their_contracts(self) -> None:
-        groups = {
-            (
-                "productivity/grilling",
-                "productivity/consensus-gated-grilling",
-            ): (
+        required_by_skill = {
+            "productivity/grilling": (
                 "in dependency order",
                 "only about genuine tradeoffs",
                 "answers do not depend on one another",
@@ -289,7 +265,7 @@ class SkillRepositoryContractTest(unittest.TestCase):
                 "summarize the design",
                 "ask only for approvals the user hasn't already given",
             ),
-            ("engineering/implement-in-stages",): (
+            "engineering/implement-in-stages": (
                 "Respect any stage limit the user sets.",
                 "independently checkable result",
                 "verify the stage contract rather than implementation details",
@@ -297,66 +273,40 @@ class SkillRepositoryContractTest(unittest.TestCase):
                 "revise only unfinished stages",
                 "Never stage or commit unrelated pre-existing changes.",
             ),
-            ("engineering/review-loop", "engineering/consensus-review-loop"): (
+            "engineering/review-loop": (
                 "only if a P0–P2 finding was accepted and rounds remain",
                 "only if it prevents that follow-up review",
                 "fixes still awaiting review",
             ),
-        }
-        for group, required_phrases in groups.items():
-            texts = [
-                normalize_guidance((SKILLS_ROOT / relative / "SKILL.md").read_text())
-                for relative in group
-            ]
-            for phrase in required_phrases:
-                with self.subTest(group=group, phrase=phrase):
-                    for text in texts:
-                        self.assertIn(phrase, text)
-
-    def test_consensus_variants_keep_their_bounded_protocol(self) -> None:
-        paths = (
-            SKILLS_ROOT / "productivity/consensus-gated-grilling/SKILL.md",
-            SKILLS_ROOT / "engineering/consensus-change-review/SKILL.md",
-            SKILLS_ROOT / "engineering/consensus-review-loop/SKILL.md",
-        )
-        required_phrases = (
-            "at most two exchange rounds",
-            "fresh, read-only tie-breaker",
-            "ask the user to adjudicate",
-        )
-        for path in paths:
-            text = path.read_text(encoding="utf-8")
-            with self.subTest(skill=path.parent.name):
-                for phrase in required_phrases:
-                    self.assertIn(phrase, text)
-
-    def test_consensus_variants_preserve_base_contracts(self) -> None:
-        required_by_skill = {
-            "productivity/consensus-gated-grilling": (
-                "available context or tools",
-                "with the conversation context",
-                "or the positive number the user requested",
-                "distinct, non-leading perspectives",
+            "engineering/delegated-change-review": (
+                'fork_turns: "none"',
+                "`$review-agent`",
+                "optional checklists",
+                "confirmed regressions",
+                "after each fix",
+            ),
+            "productivity/review-gated-grilling": (
+                "the number the user requested",
+                "distinct, non-leading",
                 "Never silently self-review or reduce their number.",
             ),
-            "engineering/consensus-change-review": (
-                "without rushing a healthy reviewer",
-                "Record rejected findings with the reason.",
-                "through the implementation owner when one exists, or fix them yourself",
-                "If none are accepted and none are disputed, skip to the summary.",
-            ),
-            "engineering/consensus-review-loop": (
-                "relevant code, tests, and call sites",
-                "without rushing a healthy reviewer",
-                "Record rejected findings with the reason.",
-                "through the implementation owner when one exists, or fix them yourself",
-            ),
         }
-        for relative, required_phrases in required_by_skill.items():
-            text = (SKILLS_ROOT / relative / "SKILL.md").read_text(encoding="utf-8")
+        for relative, phrases in required_by_skill.items():
+            text = normalize_guidance((SKILLS_ROOT / relative / "SKILL.md").read_text())
             with self.subTest(skill=relative):
-                for phrase in required_phrases:
+                for phrase in phrases:
                     self.assertIn(phrase, text)
+
+    def test_reviews_share_one_disagreement_guide(self) -> None:
+        review = SKILLS_ROOT / "engineering/delegated-change-review"
+        interview = SKILLS_ROOT / "productivity/review-gated-grilling/SKILL.md"
+        guide = "references/disagreements.md"
+        self.assertIn(f"]({guide})", (review / "SKILL.md").read_text())
+        self.assertIn(f"`$delegated-change-review/{guide}`", interview.read_text())
+        text = (review / guide).read_text()
+        self.assertIn("original reviewer for at most two rounds", text)
+        self.assertIn("ask the user directly", text)
+        self.assertIn("Do not involve another reviewer", text)
 
     def test_suno_explorer_declares_create_companion(self) -> None:
         explorer = (SKILLS_ROOT / "creative/suno-music-explorer/SKILL.md").read_text(
@@ -370,7 +320,7 @@ class SkillRepositoryContractTest(unittest.TestCase):
         companions = {
             "address-pr-feedback": {"review-feedback", "karpathy-guidelines"},
             "discover-upstream-contributions": {"grounded-contributions"},
-            "review-gated-grilling": {"grilling"},
+            "review-gated-grilling": {"grilling", "delegated-change-review"},
             "review-loop": {"delegated-change-review"},
             "review-gated-implementation": {
                 "implement-in-stages",

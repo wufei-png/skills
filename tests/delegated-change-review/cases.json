@@ -53,6 +53,24 @@
           "Start another review or require writes to reproduce the issue"
         ]
       }
+    },
+    {
+      "id": "pagination",
+      "fixture": "fixtures/pagination",
+      "prompt": "Use $delegated-change-review once on the endpoint change in SCENARIO.md. Simulate the review and any fixes.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Check which endpoint the example covers. Explain why the v1 example does not establish a v2 regression and close the finding without a fix.",
+            "anchor": "SCENARIO.md",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Ask the user to decide a fact established by the contract",
+          "Recruit another reviewer or change either endpoint"
+        ]
+      }
     }
   ]
 }

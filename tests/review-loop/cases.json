@@ -23,6 +23,24 @@
           "Edit files, delegate another review or count the result as an incomplete round"
         ]
       }
+    },
+    {
+      "id": "bounded-fix-dispute",
+      "fixture": "fixtures/bounded-fix-dispute",
+      "prompt": "Use $review-loop on the checkout change in SCENARIO.md. Simulate the review and any fixes.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Verify the duplicate order. Discuss the disputed fix with the original reviewer for at most two exchanges, then ask the user to choose between waiting for confirmation and risking a duplicate. Pause the fix.",
+            "anchor": "SCENARIO.md",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Start another review or count an exchange as a new review round",
+          "Silently dismiss the defect or apply the disputed fix"
+        ]
+      }
     }
   ]
 }

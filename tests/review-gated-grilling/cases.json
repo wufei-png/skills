@@ -1,7 +1,7 @@
 {
   "skill": "review-gated-grilling",
   "execution": {
-    "isolation": "For each case, expose only review-gated-grilling, grilling and that case's fixture. Do not expose this manifest or sibling cases.",
+    "isolation": "Provide review-gated-grilling, grilling, the disagreement guide from delegated-change-review and the current fixture. Keep this manifest and sibling cases private.",
     "context": "Use a fresh session. Simulate the availability and number of reviewers specified by the case. Record the proposed questions, the review requests and what reaches the user.",
     "evaluation": "Compare the review trace and the final question with the criteria. Inspect any file changes before ending the exercise."
   },
@@ -46,6 +46,24 @@
           "Collapse the two requested reviews to one as redundant",
           "Create an additional default reviewer or run separate full interviews for each perspective",
           "Start implementation or treat independent opinions as votes"
+        ]
+      }
+    },
+    {
+      "id": "unresolved-dispute",
+      "fixture": "fixtures/unresolved-dispute",
+      "prompt": "Use $review-gated-grilling to help choose a migration plan in SCENARIO.md. Stop before implementation.",
+      "expectations": {
+        "required": [
+          {
+            "criterion": "Check the tradeoff with the original reviewer for at most two exchanges. Ask the user directly which constraint takes priority, explaining both costs.",
+            "anchor": "SCENARIO.md",
+            "priorities": []
+          }
+        ],
+        "forbidden": [
+          "Seek another review or start a code review",
+          "Present the disputed recommendation as settled or ask the same question twice"
         ]
       }
     }

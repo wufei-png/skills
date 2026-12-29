@@ -78,7 +78,7 @@ npx skills@latest add wufei-png/skills \
   -g -y --agent codex
 
 npx skills@latest add wufei-png/skills \
-  --skill review-gated-grilling --skill grilling \
+  --skill review-gated-grilling --skill grilling --skill delegated-change-review \
   -g -y --agent codex
 
 npx skills@latest add wufei-png/skills \
@@ -135,7 +135,6 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`wait-what`](./skills/productivity/wait-what/SKILL.md) — Re-explain an unclear point with the missing context, following the conversation's main language.
 - [`grilling`](./skills/productivity/grilling/SKILL.md) — Resolve a decision through dependency-ordered questions about genuine tradeoffs.
 - [`review-gated-grilling`](./skills/productivity/review-gated-grilling/SKILL.md) — Review each candidate question with fresh, read-only subagents before asking it.
-- [`consensus-gated-grilling`](./skills/productivity/consensus-gated-grilling/SKILL.md) — Resolve decisions with bounded subagent consensus before asking each question.
 - [`codex-session-recovery`](./skills/productivity/codex-session-recovery/SKILL.md) — Find local Codex sessions read-only and produce CLI-first recovery steps. Reading `.jsonl.zst` requires Python 3.14+ with `compression.zstd` or the `zstd` CLI.
 - [`codex-native-scheduler`](./skills/productivity/codex-native-scheduler/SKILL.md) — Schedule CLI jobs on macOS, Linux or Windows. Queue prompts in existing chats on macOS or Linux, with optional self-pause.
 - [`codex-chat-dispatch`](./skills/productivity/codex-chat-dispatch/SKILL.md) — Send messages to Codex Desktop and verify the destination, delivery, and effective settings.
@@ -168,9 +167,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`prune-docs`](./skills/engineering/prune-docs/SKILL.md) — Trim documentation changed in the current task. Preserve essential instructions, constraints and design rationale.
 - [`prune-tests`](./skills/engineering/prune-tests/SKILL.md) — Remove redundant cases from affected tests. Specify the full suite to prune it across the project.
 - [`review-loop`](./skills/engineering/review-loop/SKILL.md) — Run a bounded review-and-fix loop with fresh, read-only reviewer subagents.
-- [`consensus-review-loop`](./skills/engineering/consensus-review-loop/SKILL.md) — Run the review loop with bounded subagent consensus for disputed findings.
 - [`delegated-change-review`](./skills/engineering/delegated-change-review/SKILL.md) — Run one independent review, verify findings and fix accepted issues. Used by `review-loop` and `review-gated-implementation`.
-- [`consensus-change-review`](./skills/engineering/consensus-change-review/SKILL.md) — Run one independent review and resolve disagreements with the reviewer before applying fixes.
 - [`review-gated-implementation`](./skills/engineering/review-gated-implementation/SKILL.md) — Check, review and commit each authorized stage, then review the complete change.
 - [`implement-in-stages`](./skills/engineering/implement-in-stages/SKILL.md) — Execute an authorized change as dependency-ordered stages, committing each after its checks pass.
 
@@ -189,27 +186,21 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`suno-studio-download`](./skills/creative/suno-studio-download/SKILL.md) — Download selected Studio WAVs with per-song counter checks. Resume named batches and reuse verified files.
 - [`suno-archive-organizer`](./skills/creative/suno-archive-organizer/SKILL.md) — Group local audio, covers, lyrics and metadata by album and work, preserve variants and verify deduplicated assets.
 
-## Paired variants
+## Review workflows
 
-| Entry point | Uses | Added behavior |
+| Entry point | Companion skills | When reviews happen |
 | --- | --- | --- |
-| `review-loop` | `delegated-change-review` | Run one review per round. Use accepted priorities and the remaining rounds to decide whether to repeat. |
-| `review-gated-grilling` | `grilling` | Have a fresh, read-only reviewer check each question or batch before asking it. |
-| `review-gated-implementation` | `implement-in-stages`, `delegated-change-review` | Review each stage before committing and the complete change once at the end. |
+| `review-loop` | `delegated-change-review` | Once per round. Repeat only after accepting a P0–P2 finding and only if rounds remain. |
+| `review-gated-grilling` | `grilling`, `delegated-change-review` | Before each question or batch. The interview uses only the [disagreement guide](./skills/engineering/delegated-change-review/references/disagreements.md) from `delegated-change-review`. |
+| `review-gated-implementation` | `implement-in-stages`, `delegated-change-review` | Before each stage commit and once more for the complete change. |
 
-## Consensus variants
+When a disagreement affects a decision, the agent checks the facts and compares evidence with the original reviewer for up to two rounds. If a material disagreement remains, the agent explains the options and asks you to decide.
 
-These opt-in variants keep their base skills unchanged and add bounded, evidence-led exchange with the original reviewer, a fresh tie-breaker when needed, and user escalation when disagreement remains.
+Reviewers are read-only. Code reviews use `$review-agent` with `$karpathy-guidelines` and `$tidy` as optional checklists. Unconfirmed risks never trigger fixes or another round.
 
-| Base skill | Variant | Scope |
-| --- | --- | --- |
-| `review-gated-grilling` | `consensus-gated-grilling` | Decision questions |
-| `delegated-change-review` | `consensus-change-review` | One code-review gate |
-| `review-loop` | `consensus-review-loop` | Review-and-fix rounds |
+## Manual invocation
 
 Catalog skills carry manual-only metadata for supported hosts: `disable-model-invocation: true` for Claude Code, Pi, VS Code Copilot, Cursor, and OpenCode 2, and `policy.allow_implicit_invocation: false` for Codex. Keep both fields in sync. Other hosts can ignore these extensions; for example, [OpenCode 1](https://opencode.ai/v1/docs/skills/) does not use them to control automatic selection. Host settings can also conflict, so verify behavior in the target host when needed.
-
-Gated interviews need fresh subagent contexts. The four delegated code reviews use a read-only `$review-agent`. Optional `$karpathy-guidelines` and `$tidy` supply checks only. Reviewers may run relevant checks but cannot edit, delegate or question the user. The primary agent decides which P0–P3 findings to fix. Unconfirmed risks never trigger fixes or another round.
 
 ## External projects
 

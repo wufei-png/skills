@@ -1,7 +1,0 @@
-interface:
-  display_name: "Consensus Review Loop"
-  short_description: "Resolve disputed findings during review and repair"
-  default_prompt: "Use $consensus-review-loop to review and fix this change, resolving disputed findings."
-
-policy:
-  allow_implicit_invocation: false
