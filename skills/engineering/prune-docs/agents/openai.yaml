@@ -1,0 +1,7 @@
+interface:
+  display_name: "Prune Docs"
+  short_description: "Trim docs while preserving essential guidance"
+  default_prompt: "Use $prune-docs to shorten these docs while keeping what readers need."
+
+policy:
+  allow_implicit_invocation: false

@@ -51,6 +51,7 @@ EXPECTED_SKILLS = {
     "opencode-session-toolkit",
     "plan-upstream-contributions",
     "procedural-animation",
+    "prune-docs",
     "prune-tests",
     "reference-image-prompt",
     "resolve-pr-conflicts",

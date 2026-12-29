@@ -18,6 +18,7 @@
 | 解决 PR 或 MR 冲突 | `resolve-pr-conflicts` | 解决冲突，按需更新描述 | 验证后提交并推送 |
 | 继续跟进已有 PR | `follow-up-pr`，裁决意见时搭配 `review-feedback` | 默认只读，报告上次检查以来的变化 | 需另有授权 |
 | 检查测试 | `review-tests` | 默认修复测试和辅助文件，生产代码保持原样 | 无 |
+| 精简文档 | `prune-docs` | 默认精简本次改动的文档，保留必要步骤、约束和设计依据 | 无 |
 | 精简测试 | `prune-tests` | 默认只精简本次改动涉及的测试，保留能独立发现问题的用例 | 无 |
 | 简化刚写的代码 | `code-simplifier` | 默认就地精简，保留可观察行为 | 需另有授权 |
 | 审查后修复 | `delegated-change-review`、`review-loop` 及其共识变体 | 评审者只读，主 Agent 负责修复和复验 | 默认无 |

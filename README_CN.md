@@ -163,6 +163,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`resolve-pr-conflicts`](./skills/engineering/resolve-pr-conflicts/SKILL.md) — 解决 GitHub PR 或 GitLab MR 的合并冲突，验证并推送，按需更新描述。
 - [`follow-up-pr`](./skills/engineering/follow-up-pr/SKILL.md) — 跟进已有 GitHub PR，核对新增意见、合并阻塞和获准操作的实际结果。意见裁决由 `review-feedback` 负责。
 - [`review-tests`](./skills/engineering/review-tests/SKILL.md) — 默认检查本次改动影响的测试，无当前改动时检查全套。修复测试缺陷、补回归并合并已证实的重复用例。
+- [`prune-docs`](./skills/engineering/prune-docs/SKILL.md) — 精简本次改动涉及的文档，保留必要步骤、约束和设计依据。
 - [`prune-tests`](./skills/engineering/prune-tests/SKILL.md) — 精简本次改动涉及的测试，保留能独立发现问题的用例。精简全套需明确指定。
 - [`review-loop`](./skills/engineering/review-loop/SKILL.md) — 使用全新、只读审查子 Agent 运行有轮次上限的审查与修复循环。
 - [`consensus-review-loop`](./skills/engineering/consensus-review-loop/SKILL.md) — 为有争议的 finding 增加有上限的 subagent 共识协商。

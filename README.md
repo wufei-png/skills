@@ -163,6 +163,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`resolve-pr-conflicts`](./skills/engineering/resolve-pr-conflicts/SKILL.md) — Resolve GitHub PR or GitLab MR conflicts, verify and push the result, and update the description as needed.
 - [`follow-up-pr`](./skills/engineering/follow-up-pr/SKILL.md) — Resume a GitHub PR, check blockers and verify authorized remote actions. Uses `review-feedback` for comment assessment.
 - [`review-tests`](./skills/engineering/review-tests/SKILL.md) — Fix test defects, fill regression gaps and consolidate proven duplicates. Defaults to affected tests, or the full suite when there is no current change.
+- [`prune-docs`](./skills/engineering/prune-docs/SKILL.md) — Trim documentation changed in the current task. Preserve essential instructions, constraints and design rationale.
 - [`prune-tests`](./skills/engineering/prune-tests/SKILL.md) — Remove redundant cases from affected tests. Specify the full suite to prune it across the project.
 - [`review-loop`](./skills/engineering/review-loop/SKILL.md) — Run a bounded review-and-fix loop with fresh, read-only reviewer subagents.
 - [`consensus-review-loop`](./skills/engineering/consensus-review-loop/SKILL.md) — Run the review loop with bounded subagent consensus for disputed findings.
