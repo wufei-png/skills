@@ -1,0 +1,7 @@
+interface:
+  display_name: "Prepare Artifacts"
+  short_description: "Prepare clean deliverables with natural English prose"
+  default_prompt: "Use $prepare-artifacts to prepare the selected deliverables for their intended audience."
+
+policy:
+  allow_implicit_invocation: false

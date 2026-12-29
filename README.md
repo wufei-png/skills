@@ -37,6 +37,7 @@ To trace design decisions, check retries or edit English PR drafts, see the [pst
 | Decide or implement | Use `grilling` for genuine tradeoffs. For authorized local commits, use `implement-in-stages`, or `review-gated-implementation` for independent stage and final reviews. |
 | Simplify or review code | `code-simplifier` preserves behavior. `delegated-change-review` runs one independent review and fixes accepted findings. `review-loop` can repeat. |
 | Simplify current changes | `simplify-changes` combines code, documentation, and test simplification. |
+| Prepare deliverables | Use `prepare-artifacts` for English prose or `prepare-artifacts-cn` for Chinese prose. |
 | Assess feedback already received | `review-feedback` checks the supplied comments or report. It edits only when authorized. |
 | Address PR feedback | `address-pr-feedback` commits and pushes scoped fixes, updates the PR description as needed, replies to reviewers, and resolves settled threads. |
 | Resolve merge conflicts | `resolve-pr-conflicts` resolves PR or MR conflicts and pushes the verified result. |
@@ -99,6 +100,18 @@ npx skills@latest add wufei-png/skills \
   -g -y --agent codex
 ```
 
+Install the artifact preparation entry points with `sanitize-artifacts`. Both also require the external `anti-defensive-writing` skill. Install the external `humanizer` for English or `humanizer-zh` for Chinese separately.
+
+```bash
+npx skills@latest add wufei-png/skills \
+  --skill prepare-artifacts --skill sanitize-artifacts \
+  -g -y --agent codex
+
+npx skills@latest add wufei-png/skills \
+  --skill prepare-artifacts-cn --skill sanitize-artifacts \
+  -g -y --agent codex
+```
+
 `suno-music-explorer` delegates each submission to `suno-create`, so install them together:
 
 ```bash
@@ -152,6 +165,8 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`opencode-session-toolkit`](./skills/productivity/opencode-session-toolkit/SKILL.md) — Inspect, search, diagnose, and export local sessions in the legacy OpenCode SQLite schema.
 - [`disk-cleanup`](./skills/productivity/disk-cleanup/SKILL.md) — Analyze disk usage and reclaim space on request. Uses `cleanup-merged-worktrees` for merged Git worktrees.
 - [`sanitize-artifacts`](./skills/productivity/sanitize-artifacts/SKILL.md) — Remove prompt, conversation, and production residue from selected deliverables without hiding material audience information.
+- [`prepare-artifacts`](./skills/productivity/prepare-artifacts/SKILL.md) — Prepare English deliverables with `anti-defensive-writing`, `humanizer`, and `sanitize-artifacts`.
+- [`prepare-artifacts-cn`](./skills/productivity/prepare-artifacts-cn/SKILL.md) — Prepare Chinese deliverables with `anti-defensive-writing`, `humanizer-zh`, and `sanitize-artifacts`.
 - [`skill-manual-only`](./skills/productivity/skill-manual-only/SKILL.md) — Set and verify host-specific manual-only metadata, report conflicts, and fill required OpenAI plugin interface fields when needed.
 
 ### Engineering

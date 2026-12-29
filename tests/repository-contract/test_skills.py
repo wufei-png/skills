@@ -327,6 +327,8 @@ class SkillRepositoryContractTest(unittest.TestCase):
                 "delegated-change-review",
             },
             "suno-music-explorer": {"suno-create"},
+            "prepare-artifacts": {"sanitize-artifacts"},
+            "prepare-artifacts-cn": {"sanitize-artifacts"},
             "simplify-changes": {
                 "karpathy-guidelines",
                 "code-simplifier",

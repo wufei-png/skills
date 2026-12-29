@@ -47,6 +47,8 @@ EXPECTED_SKILLS = {
     "karpathy-guidelines",
     "opencode-session-toolkit",
     "plan-upstream-contributions",
+    "prepare-artifacts",
+    "prepare-artifacts-cn",
     "procedural-animation",
     "prune-docs",
     "prune-tests",
