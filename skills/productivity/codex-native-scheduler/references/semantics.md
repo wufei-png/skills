@@ -3,8 +3,9 @@
 ## Scheduling and count
 
 Each job uses exactly one of `--at`, `--every`, `--daily-at`, or
-`--weekly-at`. Schedules have minute precision. Native timers only wake the
-runner; the stored semantic schedule decides which occurrence is due.
+`--weekly-at`. Calendar times use minute precision. An `--every` interval is a
+whole number of minutes measured from the time the schedule is set, including
+the seconds. Native timers wake the runner, which checks the stored schedule.
 Occurrence claims deduplicate repeated native wakes, and multiple missed
 occurrences coalesce into one catch-up run without shifting an interval's
 anchor.

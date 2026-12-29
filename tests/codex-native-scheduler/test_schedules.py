@@ -42,19 +42,20 @@ class ScheduleTests(unittest.TestCase):
 
     def test_every_keeps_anchor_and_coalesces(self) -> None:
         utc = dt.UTC
-        schedule = {
-            "kind": "every",
-            "seconds": 3600,
-            "anchor": "2026-07-20T10:00:00+00:00",
-        }
+        start = dt.datetime(2026, 7, 20, 9, 0, 20, tzinfo=utc)
+        schedule = make_schedule(
+            at=None, every="1h", daily_at=None, weekly_at=None, now=start
+        )
+        first_wake = start + dt.timedelta(hours=1)
+        self.assertEqual(latest_due(schedule, first_wake), first_wake)
         now = dt.datetime(2026, 7, 20, 13, 45, tzinfo=utc)
         self.assertEqual(
             latest_due(schedule, now),
-            dt.datetime(2026, 7, 20, 13, tzinfo=utc),
+            dt.datetime(2026, 7, 20, 13, 0, 20, tzinfo=utc),
         )
         self.assertEqual(
             next_due(schedule, now),
-            dt.datetime(2026, 7, 20, 14, tzinfo=utc),
+            dt.datetime(2026, 7, 20, 14, 0, 20, tzinfo=utc),
         )
         self.assertEqual(
             count_missed(

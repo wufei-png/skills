@@ -392,6 +392,10 @@ class Store:
                 path.unlink()
         atomic_write_json(run_dir / "run.json", tombstone)
 
+    def apply_retention(self, job: dict[str, Any]) -> None:
+        for candidate in self.retention_candidates(job):
+            self.prune_run(candidate)
+
     def retention_candidates(
         self,
         job: dict[str, Any],

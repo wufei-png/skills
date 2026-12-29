@@ -118,10 +118,7 @@ def prepare_workspace(
     if job["session_mode"] == "resume_fixed":
         generation = int(workspace.get("generation", 1))
         name = f"fixed-{generation}"
-        branch = (
-            f"codex-schedule/{_branch_component(job.get('name') or job['id'])}"
-            f"-fixed-{generation}"
-        )
+        branch = f"codex-schedule/{job['id']}-{name}"
     else:
         name = run_id
         branch = (
@@ -243,11 +240,11 @@ def worktree_risks(
     return risks
 
 
-def remove_safe_worktrees(
+def ensure_worktrees_removable(
     job: dict[str, Any],
     *,
     state_root: Path,
-) -> list[str]:
+) -> None:
     risks = worktree_risks(job, state_root=state_root)
     if risks:
         detail = "; ".join(f"{risk['path']} ({risk['reason']})" for risk in risks)
@@ -255,6 +252,14 @@ def remove_safe_worktrees(
             "refusing to delete worktrees with user work; preserve or remove "
             f"them explicitly first: {detail}"
         )
+
+
+def remove_safe_worktrees(
+    job: dict[str, Any],
+    *,
+    state_root: Path,
+) -> list[str]:
+    ensure_worktrees_removable(job, state_root=state_root)
     removed = []
     for path in managed_worktrees(job, state_root=state_root):
         metadata = _worktree_metadata(job, path, state_root=state_root)

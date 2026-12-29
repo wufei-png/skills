@@ -8,7 +8,7 @@ import time
 from typing import Any
 
 from .errors import SchedulerError
-from .util import ceil_minute, iso, parse_at, parse_duration, parse_iso
+from .util import iso, parse_at, parse_duration, parse_iso
 
 WEEKDAYS = {
     "mon": 0,
@@ -63,7 +63,8 @@ def make_schedule(
         return {"kind": "at", "at": iso(parse_at(at, now=now))}
     if every is not None:
         seconds = parse_duration(every)
-        anchor = ceil_minute(now + dt.timedelta(seconds=seconds))
+        # A relative timer can wake before the next whole minute.
+        anchor = now + dt.timedelta(seconds=seconds)
         return {"kind": "every", "seconds": seconds, "anchor": iso(anchor)}
     if daily_at is not None:
         hour, minute = parse_clock(daily_at)

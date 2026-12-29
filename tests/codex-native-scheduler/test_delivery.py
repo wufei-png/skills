@@ -255,7 +255,7 @@ class QueueDeliveryTests(unittest.TestCase):
         self.assertEqual(self.invoke("show", job_id)["pending_run_id"], following["id"])
 
     def test_cli_failure_without_a_clear_rejection_keeps_the_receipt(self) -> None:
-        job_id = self.create()
+        job_id = self.create("--retain-runs", "1")
         self.send.return_value = subprocess.CompletedProcess(
             [], 2, "", "error: connection closed while waiting for queue confirmation"
         )
@@ -264,6 +264,12 @@ class QueueDeliveryTests(unittest.TestCase):
         self.assertEqual(unknown["status"], "delivery_unknown")
         self.assertEqual(self.invoke("show", job_id)["pending_run_id"], unknown["id"])
         self.assertEqual(self.tick(job_id, 1)["status"], "skipped_pending")
+        self.assertEqual(self.tick(job_id, 2)["status"], "skipped_pending")
+        runs = self.store.list_runs(job_id)
+        self.assertEqual(
+            [r["status"] for r in runs if not r.get("tombstone")],
+            ["skipped_pending", "delivery_unknown"],
+        )
         self.send.assert_called_once()
 
     def test_resume_warning_keeps_the_queue_receipt(self) -> None:

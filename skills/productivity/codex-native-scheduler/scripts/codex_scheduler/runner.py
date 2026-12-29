@@ -155,19 +155,17 @@ def execute_run(
         run["error"] = "run was stopped before workspace preparation"
         store.save_run(run)
         return run
-    if preferred_cwd is not None:
+    if preferred_cwd is not None and job_snapshot["workspace"]["mode"] == "worktree":
         cwd = preferred_cwd
-        workspace_record = {
-            "mode": job_snapshot["workspace"]["mode"],
-            "cwd": str(cwd),
-            "reused_from_retry": True,
-        }
+        workspace_record = {"mode": "worktree", "cwd": str(cwd)}
     else:
         cwd, workspace_record = prepare_workspace(
             job_snapshot,
             run["id"],
             state_root=store.root,
         )
+    if preferred_cwd is not None:
+        workspace_record["reused_from_retry"] = True
     atomic_write_json(run_dir / "workspace.json", workspace_record)
     if _mark_cancel_requested(run_dir):
         run["status"] = "cancelled"
@@ -400,8 +398,7 @@ def _finish_job_state(
             terminal = True
         job["updated_at"] = iso()
         store.save_job(job)
-        for candidate in store.retention_candidates(job):
-            store.prune_run(candidate)
+        store.apply_retention(job)
         if terminal:
             backend_for(job["backend"], state_root=store.root).unregister(job)
     return job
@@ -457,6 +454,7 @@ def _run_with_overlap(
                         error="previous delivery is awaiting acknowledgement",
                     )
                     store.save_run(run)
+                    store.apply_retention(current)
                     return run
                 count = current["limits"].get("count")
                 if (

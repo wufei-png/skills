@@ -43,6 +43,7 @@ from .util import (
 )
 from .workspaces import (
     ensure_direct_workspace,
+    ensure_worktrees_removable,
     remove_safe_worktrees,
     worktree_settings,
 )
@@ -618,6 +619,7 @@ def dispatch(args: argparse.Namespace) -> Any:
         active = active_runs(store, job["id"])
         if active and not args.stop:
             raise SchedulerError("job has active runs; pass --stop to stop them")
+        ensure_worktrees_removable(job, state_root=store.root)
         unregister_job(store, job)
         for run in active:
             stop_run(store, run["id"])

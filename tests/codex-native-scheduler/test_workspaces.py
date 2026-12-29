@@ -1,14 +1,18 @@
 from __future__ import annotations
 
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
-from support import job
+from support import job, store_with_job
 
 # isort: split
+from codex_scheduler.cli import dispatch, parser
 from codex_scheduler.errors import SchedulerError
+from codex_scheduler.runner import retry_run, run_now
 from codex_scheduler.workspaces import (
     ensure_direct_workspace,
     prepare_workspace,
@@ -51,16 +55,21 @@ class WorkspaceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             repository = self.make_repository(root)
-            metadata = job(repository)
+            fake = Path(__file__).with_name("fixtures") / "fake_codex.py"
+            metadata = job(repository, command=[sys.executable, str(fake)])
             metadata["workspace"]["is_git"] = True
             metadata["workspace"]["allow_dirty"] = False
+            store = store_with_job(root, metadata)
+            original = run_now(store, metadata["id"])
+            self.assertEqual(original["status"], "succeeded")
             (repository / "file.txt").write_text("became dirty\n")
-            with self.assertRaises(SchedulerError):
-                prepare_workspace(
-                    metadata,
-                    "run-one",
-                    state_root=root / "state",
-                )
+            for result in (
+                run_now(store, metadata["id"]),
+                retry_run(store, original["id"]),
+            ):
+                self.assertEqual(result["status"], "failed")
+                self.assertIn("uncommitted changes", result["error"])
+                self.assertEqual(result["attempts"], 0)
 
     def test_worktree_latest_resolves_local_branch(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -126,16 +135,22 @@ class WorkspaceTests(unittest.TestCase):
                 base_policy="latest",
                 base_ref=None,
             )
+            store = store_with_job(root, metadata)
             cwd, _ = prepare_workspace(
                 metadata,
                 "run-one",
-                state_root=root / "state",
+                state_root=store.root,
             )
             (cwd / "file.txt").write_text("dirty\n")
             risks = worktree_risks(metadata, state_root=root / "state")
             self.assertEqual(risks[0]["reason"], "uncommitted changes")
-            with self.assertRaises(SchedulerError):
-                remove_safe_worktrees(metadata, state_root=root / "state")
+            args = parser().parse_args(
+                ["--state-dir", str(store.root), "delete", metadata["id"], "--yes"]
+            )
+            with mock.patch("codex_scheduler.cli.unregister_job") as unregister:
+                with self.assertRaisesRegex(SchedulerError, "uncommitted changes"):
+                    dispatch(args)
+                unregister.assert_not_called()
 
             git(cwd, "add", "file.txt")
             git(cwd, "commit", "-m", "scheduled change")
@@ -151,7 +166,7 @@ class WorkspaceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             repository = self.make_repository(root)
-            metadata = job(repository)
+            metadata = job(repository, session_mode="resume_fixed")
             metadata["workspace"] = worktree_settings(
                 repository,
                 base_policy="snapshot",
@@ -168,6 +183,11 @@ class WorkspaceTests(unittest.TestCase):
             )
             self.assertEqual(removed, [record["path"]])
             self.assertFalse(cwd.exists())
+            metadata["id"] = "job-20260720T100000Z-00000002"
+            _, replacement = prepare_workspace(
+                metadata, "run-two", state_root=root / "state"
+            )
+            self.assertNotEqual(replacement["branch"], record["branch"])
 
 
 if __name__ == "__main__":
