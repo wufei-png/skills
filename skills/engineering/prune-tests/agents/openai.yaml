@@ -1,0 +1,7 @@
+interface:
+  display_name: "Prune Tests"
+  short_description: "Remove redundant tests without losing useful coverage"
+  default_prompt: "Use $prune-tests to simplify these tests and remove redundant cases."
+
+policy:
+  allow_implicit_invocation: false

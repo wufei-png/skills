@@ -208,6 +208,7 @@ class SkillRepositoryContractTest(unittest.TestCase):
     def test_adapted_skills_ship_the_recorded_upstream_notices(self) -> None:
         for skill, notices in (
             ("productivity/wait-what", ("mattpocock-skills-MIT.txt",)),
+            ("engineering/prune-tests", ("sorrycc-skills-MIT.txt",)),
             ("engineering/improve-code-comments", ("vinta-ai-workflows-MIT.txt",)),
             (
                 "engineering/create-github-pr",

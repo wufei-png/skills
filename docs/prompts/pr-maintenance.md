@@ -48,7 +48,7 @@
 ## 精简代码和测试后推送
 
 ```text
-用 $code-simplifier 精简 <PR 链接> 的实现，参考 $prune-tests 的判定标准，只删本 PR 改动的冗余测试。有改动就提交并推送到原分支。
+用 $code-simplifier 精简 <PR 链接> 的实现，用 $prune-tests 只精简本 PR 改动的测试。有改动就提交并推送到原分支。
 ```
 
 ## 再做一次独立审查并推送
@@ -60,7 +60,7 @@
 ## 只审查并发表评论
 
 ```text
-用 $review-agent 审核 <PR 链接>，参考 $karpathy-guidelines、$code-simplifier、$prune-tests 和 $tidy 的检查标准。
+用 $review-agent 审核 <PR 链接>，参考 $karpathy-guidelines 和 $tidy，重点检查实现复杂度和重复测试。
 审查结束后，由你对确认且未被指出的问题发表普通评论，返回链接。存疑项只告诉我，不选 Approve 或 Request changes。
 ```
 

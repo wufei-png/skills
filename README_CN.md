@@ -162,7 +162,8 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`address-pr-feedback`](./skills/engineering/address-pr-feedback/SKILL.md) — 处理待办审核意见，推送修复并回复审核者。依赖 `review-feedback` 和 `karpathy-guidelines`。
 - [`resolve-pr-conflicts`](./skills/engineering/resolve-pr-conflicts/SKILL.md) — 解决 GitHub PR 或 GitLab MR 的合并冲突，验证并推送，按需更新描述。
 - [`follow-up-pr`](./skills/engineering/follow-up-pr/SKILL.md) — 跟进已有 GitHub PR，核对新增意见、合并阻塞和获准操作的实际结果。意见裁决由 `review-feedback` 负责。
-- [`review-tests`](./skills/engineering/review-tests/SKILL.md) — 默认检查本次改动影响的测试，没有当前改动时检查整个测试套件。修复已确认的测试缺陷、补回归并合并已证实的重复用例。只有明确要求精简全套且修复通过后，才使用已安装的 [`prune-tests`](https://github.com/sorrycc/skills/tree/master/skills/prune-tests)。
+- [`review-tests`](./skills/engineering/review-tests/SKILL.md) — 默认检查本次改动影响的测试，无当前改动时检查全套。修复测试缺陷、补回归并合并已证实的重复用例。
+- [`prune-tests`](./skills/engineering/prune-tests/SKILL.md) — 精简本次改动涉及的测试，保留能独立发现问题的用例。精简全套需明确指定。
 - [`review-loop`](./skills/engineering/review-loop/SKILL.md) — 使用全新、只读审查子 Agent 运行有轮次上限的审查与修复循环。
 - [`consensus-review-loop`](./skills/engineering/consensus-review-loop/SKILL.md) — 为有争议的 finding 增加有上限的 subagent 共识协商。
 - [`delegated-change-review`](./skills/engineering/delegated-change-review/SKILL.md) — 独立审查一次改动，核实并修复采纳项。也供 `review-gated-implementation` 调用。
@@ -231,6 +232,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 
 | 迁移内容                      | 来源快照                                                                                                                                                                                                          |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `prune-tests` | 借鉴 [sorrycc/skills@de5ab15](https://github.com/sorrycc/skills/tree/de5ab15197014935539a1a4229f5add2625315eb/skills/prune-tests) 的独立缺陷检测标准，按指定范围精简，按需使用变异测试。[MIT 声明](./LICENSES/sorrycc-skills-MIT.txt) |
 | `worktree-triage` | 沿用 `git-intent-audit` 按意图整理改动的思路，补充原会话缺失时的去留判断。上游 MIT 声明随 Skill 分发。 [`async/auto-git@0f11d52`](https://github.com/async/auto-git/tree/0f11d52b4a91ea504f07a19a957d4b18f3a9c227/skills/git-intent-audit) · [MIT 声明](./LICENSES/auto-git-MIT.txt) |
 | `create-github-pr` | 从 `antfu-create-pr` 改编 PR 准备和评审证据流程，从 `pr-polish.md` 引入提交树一致性检查。两份上游 MIT 声明均随 skill 分发。 [`antfu/skills@0ecc25a`](https://github.com/antfu/skills/tree/0ecc25a6dcc805074133f7315fb6965450c70990/skills/antfu-create-pr) · [`mblode/agent-skills@d548dde`](https://github.com/mblode/agent-skills/blob/d548dde71e28e06857f555d3d4bbb6c1d0322869/skills/pr-creator/references/pr-polish.md) · [Anthony Fu 的 MIT 声明](./LICENSES/antfu-skills-MIT.txt) · [Matthew Blode 的 MIT 声明](./LICENSES/mblode-agent-skills-MIT.txt) |
 | `reference-image-prompt` | 复用六份 Unimage 指南，对参考图分析、提示词编写、草稿验证和视觉质检作了适配。上游 MIT 声明随 Skill 分发。 [`huanmu-team/unimage@db916e7`](https://github.com/huanmu-team/unimage/tree/db916e7ea2764e99e8c379adcb63a8c32f06e7ee) · [来源归档](./docs/archive/reference-image-prompt/VENDOR.md) · [MIT 声明](./LICENSES/unimage-MIT.txt) |

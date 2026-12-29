@@ -18,6 +18,7 @@
 | 解决 PR 或 MR 冲突 | `resolve-pr-conflicts` | 解决冲突，按需更新描述 | 验证后提交并推送 |
 | 继续跟进已有 PR | `follow-up-pr`，裁决意见时搭配 `review-feedback` | 默认只读，报告上次检查以来的变化 | 需另有授权 |
 | 检查测试 | `review-tests` | 默认修复测试和辅助文件，生产代码保持原样 | 无 |
+| 精简测试 | `prune-tests` | 默认只精简本次改动涉及的测试，保留能独立发现问题的用例 | 无 |
 | 简化刚写的代码 | `code-simplifier` | 默认就地精简，保留可观察行为 | 需另有授权 |
 | 审查后修复 | `delegated-change-review`、`review-loop` 及其共识变体 | 评审者只读，主 Agent 负责修复和复验 | 默认无 |
 | 分批提交 | `commit-by-intent` | 保留无关改动及其暂存状态 | 按意图提交 |
@@ -65,7 +66,7 @@
 | --- | --- |
 | 用 `$review-tests` 只读审核 tests/。 | 不修改，不精简 |
 | 用 `$review-tests` 审核全套测试（exhaustive）。 | 修复确认的问题、补回归、合并已证实重复的用例。不会自动调用 `prune-tests` |
-| 用 `$review-tests` 检查并精简整个测试套件。 | 受影响的测试通过后，才调用可用的外部 `prune-tests`。不可用时说明缺口，限于已证实的重复 |
+| 用 `$review-tests` 检查并精简整个测试套件。 | 修复通过后调用 `prune-tests` 精简全套。未安装时说明缺口，只合并已证实的重复用例 |
 
 [实施与简化模板](./prompts/implement-and-verify.md) · [只读评审与反馈复核](./prompts/review-changes.md)
 

@@ -33,7 +33,7 @@ Correct assertions, mocks and isolation. Add missing regressions. Require indepe
 
 Run affected checks. If a valid test exposes a production bug, keep the failure and report it separately. Defer cleanup until checks pass.
 
-For explicitly requested suite-wide pruning, use `$prune-tests`. If unavailable, report the gap and keep the default scope. Preserve uncertain cases and rerun affected checks after cleanup.
+For explicitly requested suite-wide pruning, pass the full suite to `$prune-tests`. If unavailable, report the gap and limit cleanup to proven duplicates within reviewed behaviors. Verify affected checks pass after cleanup.
 
 ## Report
 
