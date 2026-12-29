@@ -6,8 +6,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
-from datetime import datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
@@ -414,43 +414,20 @@ class ScanCodexSessionsTest(unittest.TestCase):
         self.assertIn("active-main", self.ids(result))
         self.assertNotIn("archived-main", self.ids(result))
 
-    def test_date_filter_defaults_to_local_timezone(self):
-        local_midnight = datetime(2026, 6, 12, tzinfo=self.scanner.local_timezone())
-        before_local_midnight = local_midnight - timedelta(minutes=30)
-        path = (
-            self.codex_home
-            / "sessions"
-            / "2026"
-            / "06"
-            / "11"
-            / "rollout-2026-06-11T23-30-00-before-local-midnight.jsonl"
+    @unittest.skipUnless(hasattr(time, "tzset"), "tzset is unavailable")
+    def test_date_filter_uses_local_offset_on_each_date(self):
+        self.addCleanup(time.tzset)
+        self.enterContext(patch.dict("os.environ", {"TZ": "America/New_York"}))
+        time.tzset()
+        (self.codex_home / "session_index.jsonl").write_text(
+            '{"id":"winter","updated_at":"2026-01-01T04:30:00Z"}\n'
+            '{"id":"summer","updated_at":"2026-07-01T04:30:00Z"}\n'
         )
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(
-            "\n".join(
-                [
-                    (
-                        '{"timestamp":"%s","type":"session_meta",'
-                        '"payload":{"id":"before-local-midnight","cwd":"%s","source":"cli"}}'
-                    )
-                    % (before_local_midnight.isoformat(), PROJECT_CWD),
-                    (
-                        '{"timestamp":"%s","type":"response_item",'
-                        '"payload":{"type":"message","role":"user",'
-                        '"content":[{"type":"input_text","text":"timezone boundary session"}]}}'
-                    )
-                    % (before_local_midnight.isoformat(),),
-                ]
-            ),
-            encoding="utf-8",
-        )
-
-        result = self.scan(since="2026-06-12", timezone=None)
-
-        self.assertNotIn("before-local-midnight", self.ids(result))
-        self.assertEqual(
-            str(self.scanner.local_timezone()), result["filters"]["timezone"]
-        )
+        # 04:30 UTC is 23:30 the previous day in winter, 00:30 in summer.
+        for day, expected in (("2026-01-01", []), ("2026-07-01", ["summer"])):
+            with self.subTest(day=day):
+                result = self.scan(cwd=None, since=day, until=day, timezone=None)
+                self.assertEqual(self.ids(result), expected)
 
     def test_naive_transcript_timestamps_do_not_crash_date_filtering(self):
         path = (

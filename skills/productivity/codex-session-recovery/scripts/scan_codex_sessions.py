@@ -9,7 +9,7 @@ import subprocess
 import sys
 from contextlib import contextmanager
 from dataclasses import dataclass, field
-from datetime import datetime, time, tzinfo
+from datetime import UTC, datetime, time, tzinfo
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -113,21 +113,18 @@ def default_codex_home() -> Path:
     return Path(os.environ.get("CODEX_HOME", "~/.codex")).expanduser()
 
 
-def local_timezone() -> tzinfo:
-    return datetime.now().astimezone().tzinfo or ZoneInfo("UTC")
-
-
-def timezone_from_option(value: str | None) -> tzinfo:
+def timezone_from_option(value: str | None) -> tzinfo | None:
     if value:
         try:
             return ZoneInfo(value)
         except Exception as exc:
             raise ScannerInputError(f"invalid timezone {value!r}") from exc
-    return local_timezone()
+    return None
 
 
-def timezone_label(value: str | None, resolved: tzinfo) -> str:
-    return value or str(resolved)
+def localize_naive(stamp: datetime, tz: tzinfo | None) -> datetime:
+    # Let the OS choose the local offset on this date, including daylight saving.
+    return stamp.astimezone() if tz is None else stamp.replace(tzinfo=tz)
 
 
 def parse_timestamp(value: Any) -> datetime | None:
@@ -140,7 +137,7 @@ def parse_timestamp(value: Any) -> datetime | None:
 
 
 def parse_boundary(
-    value: str | None, tz: tzinfo, end_of_day: bool = False
+    value: str | None, tz: tzinfo | None, end_of_day: bool = False
 ) -> datetime | None:
     if value is None:
         return None
@@ -150,9 +147,9 @@ def parse_boundary(
         raise ScannerInputError(f"invalid date or datetime {value!r}") from exc
     if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
         parsed_time = time.max if end_of_day else time.min
-        return datetime.combine(parsed.date(), parsed_time, tzinfo=tz)
+        parsed = datetime.combine(parsed.date(), parsed_time)
     if parsed.tzinfo is None:
-        return parsed.replace(tzinfo=tz)
+        return localize_naive(parsed, tz)
     return parsed
 
 
@@ -254,7 +251,7 @@ def id_from_filename(path: Path) -> str | None:
     return None
 
 
-def timestamp_from_filename(path: Path, tz: tzinfo) -> datetime | None:
+def timestamp_from_filename(path: Path, tz: tzinfo | None) -> datetime | None:
     match = re.search(
         r"rollout-(\d{4}-\d{2}-\d{2})T(\d{2})-(\d{2})-(\d{2})-", path.name
     )
@@ -269,11 +266,11 @@ def timestamp_from_filename(path: Path, tz: tzinfo) -> datetime | None:
         parsed_time = time(int(hour), int(minute), int(second))
     except ValueError:
         return None
-    return datetime.combine(parsed_date, parsed_time, tzinfo=tz)
+    return localize_naive(datetime.combine(parsed_date, parsed_time), tz)
 
 
 def apply_filename_timestamp(
-    record: MutableRecord, path: Path, fallback_timezone: tzinfo
+    record: MutableRecord, path: Path, fallback_timezone: tzinfo | None
 ) -> None:
     if record.started_at is not None or record.updated_at is not None:
         return
@@ -354,7 +351,7 @@ def record_from_index_line(
     path: Path,
     line_number: int,
     warnings: list[str],
-    fallback_timezone: tzinfo,
+    fallback_timezone: tzinfo | None,
 ) -> MutableRecord | None:
     identities = identity_values(obj)
     thread_id = identities[0] if identities else None
@@ -427,16 +424,16 @@ def normalize_event_timestamp(
     path: Path,
     line_number: int,
     stamp: datetime | None,
-    fallback_timezone: tzinfo,
+    fallback_timezone: tzinfo | None,
 ) -> datetime | None:
     noted = note_naive_timestamp(record, warnings, path, line_number, stamp)
     if noted is not None and noted.tzinfo is None:
-        return noted.replace(tzinfo=fallback_timezone)
+        return localize_naive(noted, fallback_timezone)
     return noted
 
 
 def parse_jsonl(
-    path: Path, include_archived: bool, fallback_timezone: tzinfo
+    path: Path, include_archived: bool, fallback_timezone: tzinfo | None
 ) -> tuple[list[MutableRecord], list[str]]:
     archived = is_archived_path(path)
     if archived and not include_archived:
@@ -600,21 +597,21 @@ def matches_query(record: MutableRecord, query: str | None) -> bool:
 
 
 def normalize_stamp(
-    record: MutableRecord, stamp: datetime, fallback_timezone: tzinfo
+    record: MutableRecord, stamp: datetime, fallback_timezone: tzinfo | None
 ) -> datetime:
     if stamp.tzinfo is not None:
         return stamp
     warning = "naive timestamp interpreted using filter timezone"
     if warning not in record.warnings:
         record.warnings.append(warning)
-    return stamp.replace(tzinfo=fallback_timezone)
+    return localize_naive(stamp, fallback_timezone)
 
 
 def matches_dates(
     record: MutableRecord,
     since: datetime | None,
     until: datetime | None,
-    fallback_timezone: tzinfo,
+    fallback_timezone: tzinfo | None,
     include_unknown_time: bool = False,
 ) -> bool:
     stamp = record.updated_at or record.started_at
@@ -734,7 +731,7 @@ def scan(options: dict[str, Any]) -> dict[str, Any]:
     show_paths = bool(options.get("show_paths", False))
     timezone_option = options.get("timezone")
     resolved_timezone = timezone_from_option(timezone_option)
-    resolved_timezone_label = timezone_label(timezone_option, resolved_timezone)
+    resolved_timezone_label = timezone_option or str(datetime.now().astimezone().tzinfo)
     since = parse_boundary(options.get("since"), resolved_timezone)
     until = parse_boundary(options.get("until"), resolved_timezone, end_of_day=True)
     limit = positive_limit(options.get("limit", 20))
@@ -805,7 +802,7 @@ def scan(options: dict[str, Any]) -> dict[str, Any]:
             )
         ]
 
-    floor = datetime.min.replace(tzinfo=resolved_timezone)
+    floor = datetime.min.replace(tzinfo=UTC)
     filtered.sort(
         key=lambda item: (
             item.score,
