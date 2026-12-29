@@ -109,12 +109,11 @@ class SkillRepositoryContractTest(unittest.TestCase):
                 names = re.findall(r"\$([\w-]+)", blocks[0])
                 self.assertEqual([n for n in names if n in review_paths], expected)
 
-    def test_delegated_workflows_share_the_same_reviewer_brief(self) -> None:
+    def test_direct_reviewers_share_the_same_brief(self) -> None:
         briefs = {}
         for name in (
             "delegated-change-review",
             "consensus-change-review",
-            "review-loop",
             "consensus-review-loop",
         ):
             text = (SKILLS_ROOT / "engineering" / name / "SKILL.md").read_text()
@@ -274,11 +273,10 @@ class SkillRepositoryContractTest(unittest.TestCase):
                 for phrase in required_phrases:
                     self.assertIn(phrase, text)
 
-    def test_variants_keep_their_shared_contracts(self) -> None:
+    def test_workflow_owners_keep_their_contracts(self) -> None:
         groups = {
             (
                 "productivity/grilling",
-                "productivity/review-gated-grilling",
                 "productivity/consensus-gated-grilling",
             ): (
                 "in dependency order",
@@ -291,10 +289,7 @@ class SkillRepositoryContractTest(unittest.TestCase):
                 "summarize the design",
                 "ask only for approvals the user hasn't already given",
             ),
-            (
-                "engineering/implement-in-stages",
-                "engineering/review-gated-implementation",
-            ): (
+            ("engineering/implement-in-stages",): (
                 "Respect any stage limit the user sets.",
                 "independently checkable result",
                 "verify the stage contract rather than implementation details",
@@ -371,13 +366,23 @@ class SkillRepositoryContractTest(unittest.TestCase):
         self.assertIn("Requires suno-create.", explorer)
         self.assertIn("hand off directly to `$suno-create` and stop", explorer)
 
-    def test_catalog_install_examples_include_required_companions(self) -> None:
-        bundles = (
-            {"address-pr-feedback", "review-feedback", "karpathy-guidelines"},
-            {"discover-upstream-contributions", "grounded-contributions"},
-            {"review-gated-implementation", "delegated-change-review"},
-            {"suno-music-explorer", "suno-create"},
-        )
+    def test_workflows_and_install_examples_include_required_companions(self) -> None:
+        companions = {
+            "address-pr-feedback": {"review-feedback", "karpathy-guidelines"},
+            "discover-upstream-contributions": {"grounded-contributions"},
+            "review-gated-grilling": {"grilling"},
+            "review-loop": {"delegated-change-review"},
+            "review-gated-implementation": {
+                "implement-in-stages",
+                "delegated-change-review",
+            },
+            "suno-music-explorer": {"suno-create"},
+        }
+        for name, required in companions.items():
+            with self.subTest(skill=name):
+                (entry,) = SKILLS_ROOT.glob(f"*/{name}/SKILL.md")
+                body = entry.read_text().split("---", 2)[2]
+                self.assertLessEqual(required, set(re.findall(r"\$([\w-]+)", body)))
         for readme in ("README.md", "README_CN.md"):
             text = (ROOT / readme).read_text(encoding="utf-8")
             commands = [
@@ -386,9 +391,9 @@ class SkillRepositoryContractTest(unittest.TestCase):
                 for line in block.replace("\\\n", " ").splitlines()
                 if " add wufei-png/skills " in line
             ]
-            for bundle in bundles:
-                with self.subTest(readme=readme, bundle=bundle):
-                    self.assertIn(bundle, commands)
+            for name, required in companions.items():
+                with self.subTest(readme=readme, skill=name):
+                    self.assertIn({name, *required}, commands)
 
     def test_manual_evaluation_cases_reference_real_fixtures(self) -> None:
         manifests = sorted(ROOT.glob("tests/**/cases.json"))

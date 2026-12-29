@@ -1,45 +1,16 @@
 ---
 name: review-gated-implementation
-description: Check, independently review and commit each authorized stage, then review the complete change. Requires delegated-change-review.
+description: Independently review each authorized stage before committing and review the complete change. Requires implement-in-stages and delegated-change-review.
 disable-model-invocation: true
 ---
 
 # Review-Gated Implementation
 
-## Plan
+Load `$implement-in-stages` and `$delegated-change-review` before editing. If either is unavailable, report the missing dependency and stop. Follow the staged workflow with these reviews.
 
-Respect any stage limit the user sets. If it would force unrelated work together, explain the tradeoff.
+Record `START_BASE=$(git rev-parse HEAD)` and the initial worktree status to exclude unrelated changes.
 
-Record `START_BASE=$(git rev-parse HEAD)` and the current worktree status so the final review can exclude unrelated pre-existing changes.
+- Record `STAGE_BASE=$(git rev-parse HEAD)` before each stage. Before committing, run `$delegated-change-review` once on the inspected staged diff. Supply the stage goal, acceptance criteria, non-goals, `STAGE_BASE` and check results.
+- After the final checks, run `$delegated-change-review` once on the task-related diff from `START_BASE`.
 
-Consult the `karpathy-guidelines` skill when available.
-
-Order stages by dependency. Each stage must deliver one meaningful, independently checkable result using only earlier stages. Define acceptance criteria that verify the stage contract rather than implementation details. Each stage should justify independent review and one commit that leaves the repository valid.
-
-Prefer vertical slices. Prove uncertain integration paths early. For wide or compatibility-sensitive changes, add the new form, migrate callers in safe batches, then remove the old form.
-
-Use a preparatory-refactor stage only when it creates a materially safer seam for later work. Use an integration-only stage only when independently valid intermediate states are genuinely impossible.
-
-Briefly describe each stage’s outcome, dependencies, and checks.
-
-If implementation evidence invalidates the plan, revise only unfinished stages.
-
-## Execute
-
-Work one stage at a time in the current tree. Isolate the stage diff from any other staged work. Never stage or commit unrelated pre-existing changes.
-
-Reproduce bugs before editing when possible. Verify the fix with the same input.
-
-For each stage:
-
-1. Record `STAGE_BASE=$(git rev-parse HEAD)` and implement only that stage. Run its checks and compare the actual result with the acceptance criteria.
-2. Stage and inspect the exact diff to commit.
-3. Use `$delegated-change-review` once on the staged diff. Include the stage goal, acceptance criteria, non-goals, `STAGE_BASE`, and check results.
-4. If the review leads to fixes, restage them, inspect the updated diff, and rerun the stage checks.
-5. Commit only after all required checks pass and the review is either complete or explicitly waived by the user.
-
-After the final stage, verify the complete change against the task and run all applicable checks. Use `$delegated-change-review` once on the task-related diff from `START_BASE`. Rerun the checks after any fixes and commit only if they pass.
-
-## Report
-
-Summarize commits, review decisions, checks and remaining risks or blockers.
+Include the review decisions and any incomplete gates in the implementation report.

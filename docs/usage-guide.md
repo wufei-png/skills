@@ -36,9 +36,10 @@
 | 已选择 | 通常可以省掉 | 判断依据 |
 | --- | --- | --- |
 | `delegated-change-review` | 单独再跑 `review-agent` 或 `tidy` | 明确需要另一份独立意见时，说明要验证的不同问题 |
-| `review-loop` | 每轮再调用 `delegated-change-review` | 只有需要处理争议时才换成 `consensus-review-loop` |
+| `review-loop` | 另起一轮单次审查 | 每轮已调用一次配套的 `delegated-change-review` |
+| `review-gated-grilling` | 另跑一遍 `grilling` | 复用 `grilling` 的访谈流程，在展示每个问题或批次前审查 |
 | `consensus-change-review`、`consensus-review-loop`、`consensus-gated-grilling` | 再跑对应的 `delegated-change-review`、`review-loop`、`review-gated-grilling` | 共识版已含基础流程，遇到实质分歧才交换证据 |
-| `review-gated-implementation` | 手动追加每阶段审查或结尾再跑一轮 `review-loop` | 需安装配套的 `delegated-change-review`，由流程调用。另有专项验收时再补 |
+| `review-gated-implementation` | 手动追加每阶段审查或结尾再跑一轮 `review-loop` | 用 `implement-in-stages` 分阶段实施，用 `delegated-change-review` 审查各阶段和最终差异 |
 | `review-feedback` | 收到一条评论就重审整个分支 | 想发现评论之外的问题时另选完整审查 |
 | `code-simplifier` | 为同一份改动再跑 `antfu-simplify` | 要收窄 PR 时直接说明，入口会读取移除验证方法 |
 | `suno-music-explorer` | 再用 `suno-create` 提交相同歌曲 | 需安装配套的 `suno-create`。回执不明确时先核对记录 |

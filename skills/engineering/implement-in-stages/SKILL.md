@@ -32,9 +32,10 @@ For each stage:
 
 1. Implement only that stage. Run its checks and compare the actual result with the acceptance criteria.
 2. Stage and inspect the exact diff to commit.
-3. Commit only after all required checks pass.
+3. Run any pre-commit review specified by the calling workflow. After fixes, restage, inspect the updated diff and rerun the stage checks.
+4. Commit only after all required checks pass and any required review is complete or explicitly waived by the user.
 
-After the final stage, check the complete change against the task, run the full applicable checks, and commit any resulting verified fixes.
+After the final stage, check the complete change against the task and run all applicable checks. Run any final review specified by the calling workflow. Rerun the checks after fixes and commit them only if they pass.
 
 ## Report
 

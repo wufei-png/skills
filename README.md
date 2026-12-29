@@ -70,22 +70,24 @@ npx skills@latest add wufei-png/skills \
   -g -y --agent codex
 ```
 
-`review-gated-implementation` delegates every review gate to `delegated-change-review`, so install them together:
+Choose one command to install or update the entry point and its companions together. Invoke only the first skill listed. Code reviews also require a host-provided `review-agent`.
 
 ```bash
+npx skills@latest add wufei-png/skills \
+  --skill review-loop --skill delegated-change-review \
+  -g -y --agent codex
+
+npx skills@latest add wufei-png/skills \
+  --skill review-gated-grilling --skill grilling \
+  -g -y --agent codex
+
 npx skills@latest add wufei-png/skills \
   --skill review-gated-implementation \
-  --skill delegated-change-review \
+  --skill implement-in-stages --skill delegated-change-review \
   -g -y --agent codex
 ```
 
-`implement-in-stages` can be installed on its own:
-
-```bash
-npx skills@latest add wufei-png/skills \
-  --skill implement-in-stages \
-  -g -y --agent codex
-```
+`grilling` and `implement-in-stages` also work on their own.
 
 `suno-music-explorer` delegates each submission to `suno-create`, so install them together:
 
@@ -167,7 +169,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`prune-tests`](./skills/engineering/prune-tests/SKILL.md) — Remove redundant cases from affected tests. Specify the full suite to prune it across the project.
 - [`review-loop`](./skills/engineering/review-loop/SKILL.md) — Run a bounded review-and-fix loop with fresh, read-only reviewer subagents.
 - [`consensus-review-loop`](./skills/engineering/consensus-review-loop/SKILL.md) — Run the review loop with bounded subagent consensus for disputed findings.
-- [`delegated-change-review`](./skills/engineering/delegated-change-review/SKILL.md) — Run one independent review, verify findings and fix accepted issues. Also used by `review-gated-implementation`.
+- [`delegated-change-review`](./skills/engineering/delegated-change-review/SKILL.md) — Run one independent review, verify findings and fix accepted issues. Used by `review-loop` and `review-gated-implementation`.
 - [`consensus-change-review`](./skills/engineering/consensus-change-review/SKILL.md) — Run one independent review and resolve disagreements with the reviewer before applying fixes.
 - [`review-gated-implementation`](./skills/engineering/review-gated-implementation/SKILL.md) — Check, review and commit each authorized stage, then review the complete change.
 - [`implement-in-stages`](./skills/engineering/implement-in-stages/SKILL.md) — Execute an authorized change as dependency-ordered stages, committing each after its checks pass.
@@ -189,10 +191,11 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 
 ## Paired variants
 
-| Base skill                    | Variant                 | Intentional difference                                                                                        | Maintenance rule                                                                                                            |
-| ----------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `grilling`                    | `review-gated-grilling` | Adds fresh, read-only subagent review before each candidate question or permitted batch is shown to the user. | Keep the interview and authorization contract parallel; put reviewer behavior only in the gated variant.                    |
-| `review-gated-implementation` | `implement-in-stages`   | Removes the per-stage and final delegated reviews, including review findings and outcome reporting.           | Keep planning, stage boundaries, checks, commits, and risk reporting parallel; put review behavior only in the gated skill. |
+| Entry point | Uses | Added behavior |
+| --- | --- | --- |
+| `review-loop` | `delegated-change-review` | Run one review per round. Use accepted priorities and the remaining rounds to decide whether to repeat. |
+| `review-gated-grilling` | `grilling` | Have a fresh, read-only reviewer check each question or batch before asking it. |
+| `review-gated-implementation` | `implement-in-stages`, `delegated-change-review` | Review each stage before committing and the complete change once at the end. |
 
 ## Consensus variants
 
@@ -259,9 +262,9 @@ The original repository documentation is retained under [`docs/archive`](./docs/
 
 `review-tests` is an original synthesis informed by the defect-first contract in [OpenAI Codex `review-agent@83a4187`](https://github.com/openai/codex/blob/83a418783707f4446aa832b2799d6cacfef75011/codex-rs/skills/src/assets/samples/review-agent/SKILL.md), the portfolio evidence rules in [levnikolaevich/claude-code-skills@ac4f240](https://github.com/levnikolaevich/claude-code-skills/blob/ac4f240070065a8fcebb8ada19a93e07cdd12266/plugins/codebase-audit-suite/skills/ln-23-test-suite-auditor/SKILL.md), the test-design review areas in [posit-dev/skills@6d48d6b](https://github.com/posit-dev/skills/blob/6d48d6bef92ff3f2194d5b00e61974e61125711e/posit-dev/review-testing/SKILL.md), and the independent-oracle guidance in [obra/superpowers@caa1826](https://github.com/obra/superpowers/blob/caa1826cbadeb88f88c7ad7b3f66178cba01e57d/skills/test-driven-development/writing-good-tests.md). No upstream files were imported.
 
-`review-gated-grilling` is a self-contained variant derived from the current `grilling` contract. Its independent-first, evidence-led, adaptively stopped discussion gate is informed by [Liang et al.'s multi-agent debate](https://aclanthology.org/2024.emnlp-main.992/), [Zhu et al.'s analysis of confidence and diversity](https://aclanthology.org/2026.findings-acl.1694/), [Baltaji et al.'s conformity findings](https://aclanthology.org/2024.c3nlp-1.2/), and [gstack's fresh-context second-opinion workflow](https://github.com/garrytan/gstack/blob/main/office-hours/SKILL.md). No upstream files were imported.
+The review step in `review-gated-grilling` is informed by [Liang et al.'s multi-agent debate](https://aclanthology.org/2024.emnlp-main.992/), [Zhu et al.'s analysis of confidence and diversity](https://aclanthology.org/2026.findings-acl.1694/), [Baltaji et al.'s conformity findings](https://aclanthology.org/2024.c3nlp-1.2/), and [gstack's fresh-context second-opinion workflow](https://github.com/garrytan/gstack/blob/main/office-hours/SKILL.md). No upstream files were imported.
 
-`implement-in-stages` is a self-contained variant derived from `review-gated-implementation`. Their shared planning, execution, checks, commit, and reporting wording intentionally stays parallel so common updates can be synchronized directly.
+The planning and execution steps in `implement-in-stages` originated in `review-gated-implementation`.
 
 `docs-context-curator` is an original synthesis informed by [daymade's documentation governance](https://github.com/daymade/claude-code-skills/blob/48a374e9d810960f76c690b6e17aa5bdfe016f7e/daymade-docs/docs-cleaner/SKILL.md), [progressive disclosure](https://github.com/daymade/claude-code-skills/blob/48a374e9d810960f76c690b6e17aa5bdfe016f7e/daymade-claude-code/claude-md-progressive-disclosurer/SKILL.md), and [Driftlock's archive boundaries](https://github.com/KairosSignal/driftlock-agent-docs/tree/c51bca5c0904e0b0f8bd38e86430f4c9214e3678). It uses optional scoped checks instead of a persistent documentation graph or lock. No upstream files were imported. Its manual reading-path cases do not establish token savings until actually run and measured.
 

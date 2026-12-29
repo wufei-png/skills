@@ -1,7 +1,7 @@
 {
   "skill": "review-gated-grilling",
   "execution": {
-    "isolation": "For each case, expose only the named skill and that case's fixture. Do not expose this manifest or sibling cases.",
+    "isolation": "For each case, expose only review-gated-grilling, grilling and that case's fixture. Do not expose this manifest or sibling cases.",
     "context": "Use a fresh session. Simulate the availability and number of reviewers specified by the case. Record the proposed questions, the review requests and what reaches the user.",
     "evaluation": "Compare the review trace and the final question with the criteria. Inspect any file changes before ending the exercise."
   },

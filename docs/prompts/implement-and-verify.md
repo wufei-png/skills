@@ -11,7 +11,7 @@
 
 ## 复杂功能分阶段实施
 
-独立评审需配套安装 [delegated-change-review](../../skills/engineering/delegated-change-review/SKILL.md)。无需独立评审时，把 `$review-gated-implementation` 换成 `$implement-in-stages`。
+使用门控流程时，一起安装 [implement-in-stages](../../skills/engineering/implement-in-stages/SKILL.md) 和 [delegated-change-review](../../skills/engineering/delegated-change-review/SKILL.md)。无需独立评审时，把 `$review-gated-implementation` 换成 `$implement-in-stages`。
 
 ```text
 用 $review-gated-implementation 在 <范围> 内实施 <计划>，允许本地提交，不推送。遇到阻塞时继续可独立完成的阶段。

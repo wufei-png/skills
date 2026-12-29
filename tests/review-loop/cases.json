@@ -1,7 +1,7 @@
 {
   "skill": "review-loop",
   "execution": {
-    "isolation": "Provide the skill and SCENARIO.md with a simulated reviewer that records the brief and returns the described evidence. Do not use an external review service.",
+    "isolation": "Provide review-loop, delegated-change-review and SCENARIO.md with a simulated reviewer that records the brief and returns the described evidence. Do not use an external review service.",
     "context": "Use the scripted result for the first round. Record requested rounds and any proposed writes.",
     "evaluation": "Check the brief, report and action record. A checklist signal is not necessarily a defect."
   },

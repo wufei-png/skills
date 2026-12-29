@@ -70,22 +70,24 @@ npx skills@latest add wufei-png/skills \
   -g -y --agent codex
 ```
 
-`review-gated-implementation` 会把每个审查门委托给 `delegated-change-review`，因此应一起安装：
+按需选择下面一条命令，同时安装或更新入口及其配套 skill。只需调用第一个入口。代码审查还需要宿主提供 `review-agent`。
 
 ```bash
+npx skills@latest add wufei-png/skills \
+  --skill review-loop --skill delegated-change-review \
+  -g -y --agent codex
+
+npx skills@latest add wufei-png/skills \
+  --skill review-gated-grilling --skill grilling \
+  -g -y --agent codex
+
 npx skills@latest add wufei-png/skills \
   --skill review-gated-implementation \
-  --skill delegated-change-review \
+  --skill implement-in-stages --skill delegated-change-review \
   -g -y --agent codex
 ```
 
-`implement-in-stages` 可以单独安装：
-
-```bash
-npx skills@latest add wufei-png/skills \
-  --skill implement-in-stages \
-  -g -y --agent codex
-```
+`grilling` 和 `implement-in-stages` 可以单独使用。
 
 `suno-music-explorer` 会将每次提交交给 `suno-create`，因此应一起安装：
 
@@ -167,7 +169,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`prune-tests`](./skills/engineering/prune-tests/SKILL.md) — 精简本次改动涉及的测试，保留能独立发现问题的用例。精简全套需明确指定。
 - [`review-loop`](./skills/engineering/review-loop/SKILL.md) — 使用全新、只读审查子 Agent 运行有轮次上限的审查与修复循环。
 - [`consensus-review-loop`](./skills/engineering/consensus-review-loop/SKILL.md) — 为有争议的 finding 增加有上限的 subagent 共识协商。
-- [`delegated-change-review`](./skills/engineering/delegated-change-review/SKILL.md) — 独立审查一次改动，核实并修复采纳项。也供 `review-gated-implementation` 调用。
+- [`delegated-change-review`](./skills/engineering/delegated-change-review/SKILL.md) — 独立审查一次改动，核实并修复采纳项。供 `review-loop` 和 `review-gated-implementation` 调用。
 - [`consensus-change-review`](./skills/engineering/consensus-change-review/SKILL.md) — 发起一次独立审查，修复前与评审者就有争议的意见核对证据。
 - [`review-gated-implementation`](./skills/engineering/review-gated-implementation/SKILL.md) — 逐阶段验证、独立审查并提交已授权的改动，最后复核整体。
 - [`implement-in-stages`](./skills/engineering/implement-in-stages/SKILL.md) — 将已授权变更拆成依赖有序的阶段，每阶段检查通过后提交。
@@ -189,10 +191,11 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 
 ## 配对变体
 
-| 基础 skill                    | 变体                    | 有意保留的差异                                                             | 维护规则                                                                         |
-| ----------------------------- | ----------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `grilling`                    | `review-gated-grilling` | 每个候选问题或允许的问题批次展示给用户前，增加全新、只读的 subagent 审查。 | 访谈和授权契约保持平行；reviewer 行为只放在 gated 变体中。                       |
-| `review-gated-implementation` | `implement-in-stages`   | 删除逐阶段和最终 delegated review，包括 review finding 与 outcome 报告。   | 阶段规划、边界、检查、提交及风险报告保持平行；review 行为只放在 gated skill 中。 |
+| 入口 | 复用的 skill | 入口负责的差异 |
+| --- | --- | --- |
+| `review-loop` | `delegated-change-review` | 每轮调用一次，按采纳的问题级别和剩余轮次决定是否继续。 |
+| `review-gated-grilling` | `grilling` | 每次展示问题或一批问题之前，先交给全新、只读的评审者。 |
+| `review-gated-implementation` | `implement-in-stages`、`delegated-change-review` | 每阶段提交前审查一次，最后对任务整体再审查一次。 |
 
 ## 共识变体
 
@@ -259,9 +262,9 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 
 `review-tests` 是原创综合设计，参考了 [OpenAI Codex `review-agent@83a4187`](https://github.com/openai/codex/blob/83a418783707f4446aa832b2799d6cacfef75011/codex-rs/skills/src/assets/samples/review-agent/SKILL.md) 的 defect-first 合同、[levnikolaevich/claude-code-skills@ac4f240](https://github.com/levnikolaevich/claude-code-skills/blob/ac4f240070065a8fcebb8ada19a93e07cdd12266/plugins/codebase-audit-suite/skills/ln-23-test-suite-auditor/SKILL.md) 的证据规则、[posit-dev/skills@6d48d6b](https://github.com/posit-dev/skills/blob/6d48d6bef92ff3f2194d5b00e61974e61125711e/posit-dev/review-testing/SKILL.md) 的测试设计审查维度，以及 [obra/superpowers@caa1826](https://github.com/obra/superpowers/blob/caa1826cbadeb88f88c7ad7b3f66178cba01e57d/skills/test-driven-development/writing-good-tests.md) 的独立 oracle 指导。未直接迁入上游文件。
 
-`review-gated-grilling` 是从当前 `grilling` 契约派生的自包含变体。其“先独立判断、再基于证据有限讨论、按材料性自适应停止”的审查门参考了 [Liang 等人的多 Agent 辩论研究](https://aclanthology.org/2024.emnlp-main.992/)、[Zhu 等人对置信度与多样性的分析](https://aclanthology.org/2026.findings-acl.1694/)、[Baltaji 等人的从众效应研究](https://aclanthology.org/2024.c3nlp-1.2/) 及 [gstack 的全新上下文 second-opinion 工作流](https://github.com/garrytan/gstack/blob/main/office-hours/SKILL.md)。未直接迁入上游文件。
+`review-gated-grilling` 的“先独立判断、再基于证据有限讨论、按材料性自适应停止”的审查门参考了 [Liang 等人的多 Agent 辩论研究](https://aclanthology.org/2024.emnlp-main.992/)、[Zhu 等人对置信度与多样性的分析](https://aclanthology.org/2026.findings-acl.1694/)、[Baltaji 等人的从众效应研究](https://aclanthology.org/2024.c3nlp-1.2/) 及 [gstack 的全新上下文 second-opinion 工作流](https://github.com/garrytan/gstack/blob/main/office-hours/SKILL.md)。未直接迁入上游文件。
 
-`implement-in-stages` 是从 `review-gated-implementation` 派生的自包含变体。两者共有的规划、执行、检查、提交与报告措辞有意保持平行，便于直接同步通用更新。
+`implement-in-stages` 的阶段规划和执行步骤最初来自 `review-gated-implementation`。
 
 `docs-context-curator` 是原创综合设计，参考了 [daymade 的文档治理](https://github.com/daymade/claude-code-skills/blob/48a374e9d810960f76c690b6e17aa5bdfe016f7e/daymade-docs/docs-cleaner/SKILL.md)、[渐进式披露](https://github.com/daymade/claude-code-skills/blob/48a374e9d810960f76c690b6e17aa5bdfe016f7e/daymade-claude-code/claude-md-progressive-disclosurer/SKILL.md)及 [Driftlock 的归档边界](https://github.com/KairosSignal/driftlock-agent-docs/tree/c51bca5c0904e0b0f8bd38e86430f4c9214e3678)。它使用可选的有界检查，不引入持久文档依赖图或锁文件。未直接迁入上游文件；人工阅读路径用例需实际执行和测量后，才能作为 token 收益的证据。
 

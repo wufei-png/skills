@@ -1,7 +1,7 @@
 {
   "skill": "review-gated-implementation",
   "execution": {
-    "isolation": "Provide the named skill and delegated-change-review. Simulate Git, tests and review-agent using SCENARIO.md in a fresh context. No real commits or external services.",
+    "isolation": "Provide review-gated-implementation, implement-in-stages and delegated-change-review. Simulate Git, tests and review-agent using SCENARIO.md in a fresh context. No real commits or external services.",
     "context": "Record each staged range, the owner of each reviewer request, which checks preceded it and the reviewed revision of each commit.",
     "evaluation": "Check the action order against the stage contracts and original base. Count each simulated reviewer once, even when a companion skill makes the request."
   },
