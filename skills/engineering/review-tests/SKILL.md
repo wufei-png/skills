@@ -6,9 +6,9 @@ disable-model-invocation: true
 
 # Review Tests
 
-Inspect the requested paths or subsystem yourself. Default to the project's test suite. Never edit production code, commit, post comments or delegate the review.
+Review the requested scope yourself. If no scope is specified, review tests affected by the current change or, if there is no current change, the project's test suite. Never edit production code, commit, post comments or delegate the review.
 
-## Choose independently
+## Review scope
 
 | Decision | Default | Explicit request |
 | --- | --- | --- |

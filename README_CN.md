@@ -162,7 +162,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`address-pr-feedback`](./skills/engineering/address-pr-feedback/SKILL.md) — 处理待办审核意见，推送修复并回复审核者。依赖 `review-feedback` 和 `karpathy-guidelines`。
 - [`resolve-pr-conflicts`](./skills/engineering/resolve-pr-conflicts/SKILL.md) — 解决 GitHub PR 或 GitLab MR 的合并冲突，验证并推送，按需更新描述。
 - [`follow-up-pr`](./skills/engineering/follow-up-pr/SKILL.md) — 跟进已有 GitHub PR，核对新增意见、合并阻塞和获准操作的实际结果。意见裁决由 `review-feedback` 负责。
-- [`review-tests`](./skills/engineering/review-tests/SKILL.md) — 默认修复确认的测试缺陷、补回归并合并范围内已证实的重复。只有明确要求精简全套且修复通过后，才使用已安装的 [`prune-tests`](https://github.com/sorrycc/skills/tree/master/skills/prune-tests)。
+- [`review-tests`](./skills/engineering/review-tests/SKILL.md) — 默认检查本次改动影响的测试，没有当前改动时检查整个测试套件。修复已确认的测试缺陷、补回归并合并已证实的重复用例。只有明确要求精简全套且修复通过后，才使用已安装的 [`prune-tests`](https://github.com/sorrycc/skills/tree/master/skills/prune-tests)。
 - [`review-loop`](./skills/engineering/review-loop/SKILL.md) — 使用全新、只读审查子 Agent 运行有轮次上限的审查与修复循环。
 - [`consensus-review-loop`](./skills/engineering/consensus-review-loop/SKILL.md) — 为有争议的 finding 增加有上限的 subagent 共识协商。
 - [`delegated-change-review`](./skills/engineering/delegated-change-review/SKILL.md) — 独立审查一次改动，核实并修复采纳项。也供 `review-gated-implementation` 调用。
