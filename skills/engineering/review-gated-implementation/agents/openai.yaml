@@ -1,7 +1,7 @@
 interface:
   display_name: "Review-Gated Implementation"
   short_description: "Review each stage and the complete change"
-  default_prompt: "Use $review-gated-implementation to execute this authorized change as dependency-ordered stages, checking, reviewing and committing each, then reviewing the complete change."
+  default_prompt: "Use $review-gated-implementation to implement this change, independently review each stage before committing, and review the final result."
 
 policy:
   allow_implicit_invocation: false

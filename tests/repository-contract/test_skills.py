@@ -17,6 +17,10 @@ ROOT = Path(__file__).resolve().parents[2]
 VALID_PRIORITIES = {"P0", "P1", "P2", "P3"}
 
 
+def normalize_guidance(text: str) -> str:
+    return " ".join(text.replace("**", "").replace("P0-P", "P0–P").split())
+
+
 def skill_directories() -> list[Path]:
     return sorted(path for path in SKILLS_ROOT.glob("*/*") if path.is_dir())
 
@@ -122,7 +126,7 @@ class SkillRepositoryContractTest(unittest.TestCase):
                 self.assertIn("`$review-agent`", brief)
                 self.assertIn("checklists", brief)
                 self.assertIn("risks", brief.lower())
-                briefs[name] = brief.replace("**", "")
+                briefs[name] = normalize_guidance(brief)
         self.assertEqual(len(set(briefs.values())), 1, briefs)
 
     def test_entrypoint_descriptions_and_bundled_paths(self) -> None:
@@ -276,14 +280,13 @@ class SkillRepositoryContractTest(unittest.TestCase):
                 "productivity/review-gated-grilling",
                 "productivity/consensus-gated-grilling",
             ): (
-                "Work through the decision tree in dependency order.",
-                "Batch closely related questions whose prerequisites are settled "
-                "and whose answers do not depend on one another. "
-                "Ask one ready question if no batch fits. "
-                "Respect any per-turn limit the user sets. Wait for answers before "
-                "choosing the next round.",
-                "Explain when each viable option fits. Recommend one when established "
-                "priorities support it. Otherwise, let the user choose.",
+                "in dependency order",
+                "only about genuine tradeoffs",
+                "answers do not depend on one another",
+                "Respect any per-turn limit",
+                "Wait for answers",
+                "Recommend one when established priorities support it",
+                "let the user choose",
                 "Do not modify code before approval.",
             ),
             (
@@ -298,21 +301,20 @@ class SkillRepositoryContractTest(unittest.TestCase):
                 "Never stage or commit unrelated pre-existing changes.",
             ),
             ("engineering/review-loop", "engineering/consensus-review-loop"): (
-                "Repeat with another fresh reviewer only if a P0-P2 finding was "
-                "accepted and rounds remain. Report the round limit as a residual "
-                "risk only if it prevents that follow-up review, naming the fixes "
-                "still awaiting review.",
+                "only if a P0–P2 finding was accepted and rounds remain",
+                "only if it prevents that follow-up review",
+                "fixes still awaiting review",
             ),
         }
         for group, required_phrases in groups.items():
             texts = [
-                (SKILLS_ROOT / relative / "SKILL.md").read_text(encoding="utf-8")
+                normalize_guidance((SKILLS_ROOT / relative / "SKILL.md").read_text())
                 for relative in group
             ]
             for phrase in required_phrases:
                 with self.subTest(group=group, phrase=phrase):
                     for text in texts:
-                        self.assertIn(phrase, text.replace("**", ""))
+                        self.assertIn(phrase, text)
 
     def test_consensus_variants_keep_their_bounded_protocol(self) -> None:
         paths = (

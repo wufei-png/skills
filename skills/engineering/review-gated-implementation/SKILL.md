@@ -42,4 +42,4 @@ After the final stage, verify the complete change against the task and run all a
 
 ## Report
 
-Report the commits, checks and results, review outcomes, deferred findings, and remaining risks or blockers.
+Summarize commits, review decisions, checks and remaining risks or blockers.
