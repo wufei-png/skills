@@ -48,9 +48,11 @@ Assume the model knows the domain and standard procedures. Keep only instruction
 
 Base each skill's scope and defaults on real use cases. Leave one-off requirements in the user's prompt. Rely on clear authorization already given.
 
+Keep descriptions and default prompts focused on the task and its consequential actions. Leave execution details in the skill body.
+
 Refer to existing skills where their capabilities are needed. State shared instructions once.
 
-Write in the order the work happens. Use short, direct sentences. Say what to do and keep only constraints that affect decisions or actions. Let the task determine the length and structure. A few sentences can be a complete skill.
+Write in the order the work happens. Use short, direct sentences. Say what to do and keep only constraints that affect decisions or actions. Let the task determine the length and structure. A few sentences can be a complete skill. Use emphasis sparingly for decision criteria that are easy to overlook.
 
 Put occasional details in `references/` and load them only when relevant. Use `scripts/` for repetitive, error-prone operations.
 
