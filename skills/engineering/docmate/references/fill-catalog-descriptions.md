@@ -1,13 +1,12 @@
 # Fill DocMate Catalog Descriptions
 
-Copy this prompt into your own agent and provide the actual path to your
-installed `docmate.catalog.json`.
+Copy this prompt into your own agent. Include a path to override DocMate's default catalog.
 
 ```text
-Fill missing DocMate repository descriptions in the docmate.catalog.json file I provide.
+Fill in missing repository descriptions in docmate.catalog.json.
 
 Rules:
-- Read the docmate.catalog.json file from the path I provide. If I did not provide a path, ask for the exact path before doing anything else.
+- Use the path I provide or follow DocMate's catalog lookup rules. Ask for a path only if you can't locate the catalog.
 - Before writing any change, create a backup beside the catalog file using the same filename with a timestamp suffix, for example docmate.catalog.json.backup-YYYYMMDD-HHMMSS.
 - Only modify repos[].description. Do not modify any other field.
 - Keep the existing repo order. Write the final JSON with 2-space indentation.
