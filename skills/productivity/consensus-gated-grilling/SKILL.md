@@ -23,4 +23,4 @@ Before each candidate question or permitted batch:
 
 Use accepted reviewer corrections to revise the candidate. If the requested reviewers are unavailable, disclose that and ask whether to retry or continue without the gate. Never silently self-review or reduce their number.
 
-When no material decision remains, summarize the design and ask once for confirmation and, when relevant, implementation authorization. Do not modify code before approval.
+Once the decisions are settled, summarize the design. Before implementing, ask only for approvals the user hasn't already given.

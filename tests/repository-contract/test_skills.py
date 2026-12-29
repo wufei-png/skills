@@ -288,7 +288,8 @@ class SkillRepositoryContractTest(unittest.TestCase):
                 "Wait for answers",
                 "Recommend one when established priorities support it",
                 "let the user choose",
-                "Do not modify code before approval.",
+                "summarize the design",
+                "ask only for approvals the user hasn't already given",
             ),
             (
                 "engineering/implement-in-stages",
@@ -342,7 +343,6 @@ class SkillRepositoryContractTest(unittest.TestCase):
                 "or the positive number the user requested",
                 "distinct, non-leading perspectives",
                 "Never silently self-review or reduce their number.",
-                "when relevant, implementation authorization",
             ),
             "engineering/consensus-change-review": (
                 "without rushing a healthy reviewer",
