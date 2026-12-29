@@ -46,7 +46,7 @@ Python targets 3.11; skill scripts use the standard library, and contract tests 
 
 Assume the model knows the domain and standard procedures. Keep only instructions that change how it acts, including user preferences, decision criteria, essential steps, limits on actions, tool contracts, and required outputs.
 
-Base each skill's scope and defaults on real use cases. Leave one-off requirements in the user's prompt. Rely on clear authorization already given.
+Base each skill's scope and defaults on real use cases. Leave one-off requirements in the user's prompt. Rely on clear authorization already given. Remove requests for clarification or confirmation when the model can decide independently.
 
 Keep descriptions and default prompts focused on the task and its consequential actions. Leave execution details in the skill body.
 
