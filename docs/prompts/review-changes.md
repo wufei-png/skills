@@ -44,6 +44,6 @@
 ## 复盘开放的 PR
 
 ```text
-用 $review-agent 复盘 <作者> 在 <仓库> 的全部开放 PR，含草稿。参考 $karpathy-guidelines、$tidy 和 $prune-tests 检查 scope creep、过度防御和重复测试。
+用 $review-agent 复盘 <作者> 在 <仓库> 的全部开放 PR，含草稿。重点检查范围扩张、过度防御、重复测试和非必要文档。
 结合触发条件和实际影响，逐项建议保留、收窄或撤回。单列低频高损失的风险、未验证项和无法读取的 PR。
 ```

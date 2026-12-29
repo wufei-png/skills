@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Discover Upstream Contributions
 
-Read and apply $grounded-contributions to evaluate candidates throughout the investigation.
+Read and apply `$grounded-contributions` to evaluate candidates throughout the investigation.
 
 ## Understand the project
 

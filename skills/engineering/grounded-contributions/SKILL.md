@@ -1,6 +1,6 @@
 ---
 name: grounded-contributions
-description: Assess whether an idea, issue, proposal, or PR is worth contributing upstream. Guide implementation and review based on user impact, project fit, and maintenance cost.
+description: Assess upstream contribution opportunities and guide implementation and review based on user needs, project conventions, and maintenance cost.
 disable-model-invocation: true
 ---
 
@@ -36,7 +36,7 @@ Confirm maintainer support before introducing public APIs, configuration options
 
 ## Scope tests and documentation
 
-Assess what the change requires. Add tests or documentation **only when needed**, and keep edits to existing material focused on those needs.
+Add tests or documentation **only when needed**. Keep edits to existing tests and docs minimal.
 
 Fill gaps in coverage only for critical behavior and real regressions. Reuse existing test infrastructure. Distinguish one-off checks from tests worth keeping.
 
