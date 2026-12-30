@@ -1,6 +1,6 @@
 ---
 name: docmate
-description: "Answer questions about project documentation, check claims against code, and fix gaps on request."
+description: "Answer questions about project documentation, verify claims against code, and fix documentation gaps via PR or MR when authorized by the user or project settings."
 disable-model-invocation: true
 ---
 

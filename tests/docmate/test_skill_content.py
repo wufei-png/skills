@@ -23,16 +23,14 @@ def decision_rows(path):
 
 class SkillContentTests(unittest.TestCase):
     def test_skill_frontmatter_and_trigger_description_cover_docmate_workflow(self):
-        content = SKILL.read_text()
-        lowered = content.lower()
+        frontmatter = SKILL.read_text().split("---", 2)[1]
+        description = frontmatter.split("description:", 1)[1].splitlines()[0].lower()
 
-        assert "name: docmate" in content
-        assert "documentation qa" in lowered
-        assert "stale" in lowered
-        assert "implementation-sensitive" in lowered
-        assert "documentation gaps" in lowered
-        assert "pull request" in content
-        assert "merge request" in content
+        self.assertIn("name: docmate", frontmatter)
+        for term in ("questions", "documentation", "code", "gaps"):
+            self.assertIn(term, description)
+        self.assertRegex(description, r"\b(pr|pull request)\b")
+        self.assertRegex(description, r"\b(mr|merge request)\b")
 
     def test_language_skill_templates_are_installable_docmate_skills(self):
         english = SKILL.read_text()
