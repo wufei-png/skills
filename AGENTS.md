@@ -60,7 +60,7 @@ Read each sentence again. Would removing it change what the model does?
 
 ## Testing Guidelines
 
-Tests use `unittest`. Keep fixtures deterministic and independent of real user databases or home directories. There is no numeric coverage gate; add focused regression tests for changed scripts and repository-contract tests for packaging rules.
+Tests use `unittest`. Keep fixtures deterministic and independent of real user databases or home directories. Keep tests for repository packaging, CI and critical script behavior. Do not test skill wording or model responses.
 
 ## Commit & Pull Request Guidelines
 
