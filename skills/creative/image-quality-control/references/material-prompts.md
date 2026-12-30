@@ -1,7 +1,5 @@
 # Material-specific prompt modules
 
-Use the module that fits the image and fill in its bracketed fields.
-
 ## Shared structure
 
 Describe the subject, medium, composition and lighting first. Then identify quiet regions, detail-bearing edges, and the intended bright accents. For corrections, explicitly identify the edit target and repeat the invariants.
