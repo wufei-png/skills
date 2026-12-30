@@ -1,0 +1,7 @@
+interface:
+  display_name: "Anti-Defensive Writing"
+  short_description: "Remove unnecessary hedging from drafts"
+  default_prompt: "Use $anti-defensive-writing to make this draft more direct without overstating the evidence."
+
+policy:
+  allow_implicit_invocation: false

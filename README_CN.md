@@ -126,11 +126,11 @@ npx skills@latest add wufei-png/skills \
   -g -y --agent codex
 ```
 
-将交付物整理入口与 `sanitize-artifacts` 一起安装。两个入口均需要另行安装外部 skill `anti-defensive-writing`，英文版还需 `humanizer`，中文版还需 `humanizer-zh`。
+中文入口需另装 [humanizer-zh](https://github.com/op7418/Humanizer-zh)。英文入口使用本仓库的精简版。已有同名 Skill 时，安装前先选择要保留的版本。
 
 ```bash
 npx skills@latest add wufei-png/skills \
-  --skill prepare-artifacts --skill sanitize-artifacts \
+  --skill prepare-artifacts --skill humanizer --skill sanitize-artifacts \
   -g -y --agent codex
 
 npx skills@latest add wufei-png/skills \
@@ -179,8 +179,8 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 
 ### Workflows
 
-- [`prepare-artifacts`](./skills/workflows/prepare-artifacts/SKILL.md) — 组合 `anti-defensive-writing`、`humanizer` 和 `sanitize-artifacts`，整理英文交付物。
-- [`prepare-artifacts-cn`](./skills/workflows/prepare-artifacts-cn/SKILL.md) — 组合 `anti-defensive-writing`、`humanizer-zh` 和 `sanitize-artifacts`，整理中文交付物。
+- [`prepare-artifacts`](./skills/workflows/prepare-artifacts/SKILL.md) — 组合 `humanizer` 和 `sanitize-artifacts`，整理英文交付物。
+- [`prepare-artifacts-cn`](./skills/workflows/prepare-artifacts-cn/SKILL.md) — 组合 `humanizer-zh` 和 `sanitize-artifacts`，整理中文交付物。
 - [`simplify-changes`](./skills/workflows/simplify-changes/SKILL.md) — 精简本次代码、文档和测试。依赖 `karpathy-guidelines`、`code-simplifier`、`prune-docs` 和 `prune-tests`。
 - [`review-and-simplify`](./skills/workflows/review-and-simplify/SKILL.md) — 主 Agent 审查 PR、MR 或本地改动，按意图提交已验证的修复，再精简。
 - [`delegated-change-review-and-simplify`](./skills/workflows/delegated-change-review-and-simplify/SKILL.md) — 委派一次独立审查，按意图提交已验证的修复，再精简 PR、MR 或本地改动。
@@ -191,6 +191,8 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 
 ### Productivity
 
+- [`humanizer`](./skills/productivity/humanizer/SKILL.md) — 润色英文，保留原意和作者的表达习惯。
+- [`anti-defensive-writing`](./skills/productivity/anti-defensive-writing/SKILL.md) — 删去多余的辩解和限定，保留证据边界。
 - [`wait-what`](./skills/productivity/wait-what/SKILL.md) — 沿用当前对话的主要语言，补上背景，重新解释没看懂的内容。
 - [`grilling`](./skills/productivity/grilling/SKILL.md) — 先理清前提，只问需要你权衡的问题。
 - [`review-gated-grilling`](./skills/productivity/review-gated-grilling/SKILL.md) — 提问前，请独立评审者检查问题、选项和建议。
@@ -285,6 +287,8 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 
 | 迁移内容                      | 来源快照                                                                                                                                                                                                          |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `humanizer` | 精简改编自 [blader/humanizer@a7d8ee0](https://github.com/blader/humanizer/blob/a7d8ee075f06e624024beac0d4485b179a5e16ab/SKILL.md) · [MIT](./LICENSES/humanizer-MIT.txt) |
+| `anti-defensive-writing` | 精简改编自 [Kiterlin/anti-defensive-writing@f516147](https://github.com/Kiterlin/anti-defensive-writing/blob/f516147d017a3fe43ae99192cb89d8261b0c8679/SKILL.md) · [MIT](./LICENSES/anti-defensive-writing-MIT.txt) |
 | `prune-tests` | 借鉴 [sorrycc/skills@de5ab15](https://github.com/sorrycc/skills/tree/de5ab15197014935539a1a4229f5add2625315eb/skills/prune-tests) 的独立缺陷检测标准，按指定范围精简，按需使用变异测试。[MIT 声明](./LICENSES/sorrycc-skills-MIT.txt) |
 | `worktree-triage` | 沿用 `git-intent-audit` 按意图整理改动的思路，补充原会话缺失时的去留判断。上游 MIT 声明随 Skill 分发。 [`async/auto-git@0f11d52`](https://github.com/async/auto-git/tree/0f11d52b4a91ea504f07a19a957d4b18f3a9c227/skills/git-intent-audit) · [MIT 声明](./LICENSES/auto-git-MIT.txt) |
 | `create-github-pr` | 从 `antfu-create-pr` 改编 PR 准备和评审证据流程，从 `pr-polish.md` 引入提交树一致性检查。两份上游 MIT 声明均随 skill 分发。 [`antfu/skills@0ecc25a`](https://github.com/antfu/skills/tree/0ecc25a6dcc805074133f7315fb6965450c70990/skills/antfu-create-pr) · [`mblode/agent-skills@d548dde`](https://github.com/mblode/agent-skills/blob/d548dde71e28e06857f555d3d4bbb6c1d0322869/skills/pr-creator/references/pr-polish.md) · [Anthony Fu 的 MIT 声明](./LICENSES/antfu-skills-MIT.txt) · [Matthew Blode 的 MIT 声明](./LICENSES/mblode-agent-skills-MIT.txt) |

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Humanizer"
+  short_description: "Make English prose sound natural"
+  default_prompt: "Use $humanizer to make this English text sound natural while keeping my voice and meaning."
+
+policy:
+  allow_implicit_invocation: false

@@ -23,6 +23,7 @@ EXPECTED_CATEGORIES = ("creative", "engineering", "productivity", "workflows")
 EXPECTED_SKILLS = {
     "address-pr-feedback",
     "ai-image-orders",
+    "anti-defensive-writing",
     "cleanup-merged-worktrees",
     "code-simplifier",
     "codex-chat-dispatch",
@@ -42,6 +43,7 @@ EXPECTED_SKILLS = {
     "grill-and-implement",
     "grilling",
     "grounded-contributions",
+    "humanizer",
     "image-quality-control",
     "implement-in-stages",
     "improve-code-comments",

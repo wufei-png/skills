@@ -4,4 +4,4 @@ description: Polish English deliverables and remove internal notes and chat trac
 disable-model-invocation: true
 ---
 
-Follow $anti-defensive-writing, $humanizer, and $sanitize-artifacts.
+Follow $humanizer and $sanitize-artifacts.

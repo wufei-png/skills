@@ -56,7 +56,7 @@
 | `review-feedback` | 收到一条评论就重审整个分支 | 想发现评论之外的问题时另选完整审查 |
 | `code-simplifier` | 为同一份改动再跑 `antfu-simplify` | 要收窄 PR 时直接说明，入口会读取移除验证方法 |
 | `simplify-changes` | 分别调用 `karpathy-guidelines`、`code-simplifier`、`prune-docs` 和 `prune-tests` | 组合入口遵循这四个 skill |
-| `prepare-artifacts`、`prepare-artifacts-cn` | 分别调用 `anti-defensive-writing`、对应语言的 `humanizer` 和 `sanitize-artifacts` | 按交付物的语言选择入口，并安装外部配套 skill |
+| `prepare-artifacts`、`prepare-artifacts-cn` | 对应语言的润色工具和 `sanitize-artifacts` | 英文用本仓库的 `humanizer`，中文另装 `humanizer-zh`。需要专门精简限定语时可单用 `anti-defensive-writing` |
 | `suno-music-explorer` | 再用 `suno-create` 提交相同歌曲 | 需安装配套的 `suno-create`。回执不明确时先核对记录 |
 
 **举例。** 想要一次独立审查，写“用 $delegated-change-review 检查本次改动”即可。若明确要两份独立意见，可分别指定“检查并发下的行为”和“检查测试能否检出原问题”。写清人数、各自范围和谁负责修复。

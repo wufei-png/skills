@@ -126,11 +126,11 @@ npx skills@latest add wufei-png/skills \
   -g -y --agent codex
 ```
 
-Install the artifact preparation entry points with `sanitize-artifacts`. Both also require the external `anti-defensive-writing` skill. Install the external `humanizer` for English or `humanizer-zh` for Chinese separately.
+For Chinese deliverables, install [humanizer-zh](https://github.com/op7418/Humanizer-zh) separately. The English workflow uses the bundled editor. If you already have a skill with the same name, choose which version to keep.
 
 ```bash
 npx skills@latest add wufei-png/skills \
-  --skill prepare-artifacts --skill sanitize-artifacts \
+  --skill prepare-artifacts --skill humanizer --skill sanitize-artifacts \
   -g -y --agent codex
 
 npx skills@latest add wufei-png/skills \
@@ -179,8 +179,8 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 
 ### Workflows
 
-- [`prepare-artifacts`](./skills/workflows/prepare-artifacts/SKILL.md) — Prepare English deliverables with `anti-defensive-writing`, `humanizer`, and `sanitize-artifacts`.
-- [`prepare-artifacts-cn`](./skills/workflows/prepare-artifacts-cn/SKILL.md) — Prepare Chinese deliverables with `anti-defensive-writing`, `humanizer-zh`, and `sanitize-artifacts`.
+- [`prepare-artifacts`](./skills/workflows/prepare-artifacts/SKILL.md) — Prepare English deliverables with `humanizer` and `sanitize-artifacts`.
+- [`prepare-artifacts-cn`](./skills/workflows/prepare-artifacts-cn/SKILL.md) — Prepare Chinese deliverables with `humanizer-zh` and `sanitize-artifacts`.
 - [`simplify-changes`](./skills/workflows/simplify-changes/SKILL.md) — Simplify current code, documentation, and tests. Requires `karpathy-guidelines`, `code-simplifier`, `prune-docs`, and `prune-tests`.
 - [`review-and-simplify`](./skills/workflows/review-and-simplify/SKILL.md) — Review a PR, MR or local change yourself, commit fixes, then simplify.
 - [`delegated-change-review-and-simplify`](./skills/workflows/delegated-change-review-and-simplify/SKILL.md) — Delegate a PR, MR or local review, commit fixes, then simplify.
@@ -191,6 +191,8 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 
 ### Productivity
 
+- [`humanizer`](./skills/productivity/humanizer/SKILL.md) — Polish English prose while preserving voice and meaning.
+- [`anti-defensive-writing`](./skills/productivity/anti-defensive-writing/SKILL.md) — Cut unnecessary caveats while preserving the limits of the evidence.
 - [`wait-what`](./skills/productivity/wait-what/SKILL.md) — Re-explain an unclear point with the missing context, following the conversation's main language.
 - [`grilling`](./skills/productivity/grilling/SKILL.md) — Resolve a decision through dependency-ordered questions about genuine tradeoffs.
 - [`review-gated-grilling`](./skills/productivity/review-gated-grilling/SKILL.md) — Review each candidate question with fresh, read-only subagents before asking it.
@@ -285,6 +287,8 @@ These skill-backed projects remain in their own repositories because their skill
 
 | Imported content              | Source snapshot                                                                                                                                                                                                                                                           |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `humanizer` | Condensed from [blader/humanizer@a7d8ee0](https://github.com/blader/humanizer/blob/a7d8ee075f06e624024beac0d4485b179a5e16ab/SKILL.md) · [MIT](./LICENSES/humanizer-MIT.txt) |
+| `anti-defensive-writing` | Condensed from [Kiterlin/anti-defensive-writing@f516147](https://github.com/Kiterlin/anti-defensive-writing/blob/f516147d017a3fe43ae99192cb89d8261b0c8679/SKILL.md) · [MIT](./LICENSES/anti-defensive-writing-MIT.txt) |
 | `prune-tests` | Adapts the failure detection criterion from [sorrycc/skills@de5ab15](https://github.com/sorrycc/skills/tree/de5ab15197014935539a1a4229f5add2625315eb/skills/prune-tests) for scoped cleanup with optional mutation testing. [MIT notice](./LICENSES/sorrycc-skills-MIT.txt) |
 | `worktree-triage` | Adapts intent grouping from `git-intent-audit` and adds decisions about unexplained changes. The upstream MIT notice ships with the skill. [`async/auto-git@0f11d52`](https://github.com/async/auto-git/tree/0f11d52b4a91ea504f07a19a957d4b18f3a9c227/skills/git-intent-audit) · [MIT notice](./LICENSES/auto-git-MIT.txt) |
 | `create-github-pr` | Adapts PR preparation and reviewer evidence from `antfu-create-pr` and commit tree verification from `pr-polish.md`. Both upstream MIT notices ship with the skill. [`antfu/skills@0ecc25a`](https://github.com/antfu/skills/tree/0ecc25a6dcc805074133f7315fb6965450c70990/skills/antfu-create-pr) · [`mblode/agent-skills@d548dde`](https://github.com/mblode/agent-skills/blob/d548dde71e28e06857f555d3d4bbb6c1d0322869/skills/pr-creator/references/pr-polish.md) · [Anthony Fu MIT notice](./LICENSES/antfu-skills-MIT.txt) · [Matthew Blode MIT notice](./LICENSES/mblode-agent-skills-MIT.txt) |
