@@ -67,7 +67,7 @@
 
 从仓库开始调研时，用 `discover-upstream-contributions` 生成候选清单。单独评估一个想法、Issue 或 PR 时，用 `grounded-contributions`。
 
-用 `plan-upstream-contributions` 核对认领、关联改动、当前分支和验证条件，产出推进索引及独立提示词。把待复现、待讨论、可实施和已有 PR 的工作分开。保留已有任务编号、会话和证据，延迟下发前重查相关条目。
+用 `plan-upstream-contributions` 核对认领、关联改动、当前分支和验证条件，产出推进索引及独立提示词。区分可实施、待复现、待维护者决策和受硬件限制的任务。说明所需硬件和本地可验证的范围。保留已有任务编号、会话和证据，延迟下发前重查相关条目。
 
 > 用 $plan-upstream-contributions 把这份调研补进现有索引。
 
