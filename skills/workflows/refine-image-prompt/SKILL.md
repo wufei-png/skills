@@ -4,4 +4,4 @@ description: Revise an image prompt based on visual feedback without editing the
 disable-model-invocation: true
 ---
 
-Follow $reference-image-prompt and $image-quality-control. Revise only the prompt.
+Follow $reference-image-prompt with $image-quality-control for the visual review. Revise only the prompt.

@@ -26,7 +26,7 @@ in [affected transparent area]. Preserve existing light sources and paths and
 the intended variation in surrounding materials.
 ```
 
-For an edit, state the framing and relevant existing features, such as material shape, water level or background geometry, as invariants. Do not infer a specific percentage improvement from this wording.
+For an edit, state the framing and relevant existing features, such as material shape, water level or background geometry, as invariants.
 
 ## Painterly oil, pastel and opaque paint
 

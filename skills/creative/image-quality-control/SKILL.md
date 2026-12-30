@@ -4,38 +4,12 @@ description: Check artwork for distracting details and inconsistent style. Edit 
 disable-model-invocation: true
 ---
 
-# Image Quality Control
+Inspect the requested image at thumbnail and original size. Match each reference to its intended role. Separate style from subject and identify intentional texture, highlights and quiet areas.
 
-Review alone does not authorize generation or edits. For requested changes, use the host's imagegen skill or tool and the project's guidance. Say when generation or inspection is unavailable.
+Use the [visual review guide](references/visual-review.md) as needed. Locate distracting detail or drift by region and material. Distinguish defects from expressive marks. Report visible tradeoffs and inspection limits.
 
-## Establish the visual intent
+Generate or edit only on request using the host image tool. For a new scene, start from the selected style reference. For a correction, use the exact target version. State what should change and what must stay fixed. Apply [material guidance](references/material-prompts.md) locally, including the [brush-width template](references/material-prompts.md#brush-width-adjustment) for stroke changes.
 
-1. Check the style guidance, prompts and feedback. Use the exact references the user selected, even if another version looks cleaner.
-2. Separate medium and style from subject and scene. Identify focal features, quiet areas, meaningful highlights, and intentional grain or broken paint.
-3. Label every input as a style reference, edit target, or supporting input.
+Compare matching regions and the full image with the original. Check for lost texture, weakened lighting and unintended changes. Stop smoothing when it weakens the style.
 
-## Generate with appropriate detail
-
-- Consult the applicable portions of [material prompts](references/material-prompts.md) when useful.
-- Describe the desired surface and highlight organization positively before adding concise avoidance instructions. Use broad tonal masses where the style calls for them; keep expressive detail where it serves the image.
-- Apply constraints to the relevant material or region. Do not attach the same scratch, grain, sparkle, or paper-gap treatment to every surface.
-- For changes to stroke width, use the [brush-width template](references/material-prompts.md#brush-width-adjustment).
-- Preserve intentional texture and highlights such as stars, catchlights and foam.
-- For a new scene in a selected style, start from its selected reference rather than chaining unrelated previous variations. For an explicit local correction, attach that exact version as the edit target.
-
-## Review and correct
-
-1. Inspect the actual output at thumbnail and original resolution; use [visual review](references/visual-review.md) when useful. A prompt requirement is a target, not evidence that the output achieved it.
-2. If a defect materially harms the artwork, identify its region, material, and appearance. Distinguish unwanted isolated specks from necessary light, texture, or deliberate abstraction.
-3. When a correction is requested, make a targeted follow-up that states both the correction and the invariants. Avoid expanding the edit into a general style redesign. Reference-based generation is not guaranteed to preserve pixels outside the named region.
-4. Compare the corrected image with its edit target. Check the full images and inspect matching areas at original resolution. Verify the requested change and look for lost brushwork, plastic surfaces, weakened lighting, changed identity, or overly regular highlights.
-5. Keep a promising image with an explicit limitation when the remaining issue is an aesthetic tradeoff. Stop repeated smoothing when it weakens the chosen style; retain alternatives for user judgment.
-
-Use visual inspection for this workflow. Do not require automated speckle detection, quantitative noise thresholds, or candidate-count targets.
-
-## Deliver and record
-
-- Save workspace-bound outputs. Preserve original references, artworks, and prior or approved versions; keep QA crops and contact sheets separate.
-- Record actual prompts, tool arguments, input paths and roles, dimensions, and version relationships as needed by the user or project. Do not guess undisclosed settings or costs.
-- Report visible successes, uncertainties, and style tradeoffs. Do not treat style approval as approval of individual images or claim user approval without it; respect requested review gates.
-- Display each requested image inline when helpful, with stable numbering and a clear label. A contact sheet complements individual images, especially when the user asks to see every output.
+Preserve originals and approved versions. Keep review crops separate. Save requested outputs and record actual inputs, prompts and versions as needed. Approval of a style applies only to that direction.

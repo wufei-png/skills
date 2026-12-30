@@ -1,7 +1,5 @@
 # Visual review
 
-Review actual artwork; do not convert this guide into a mandatory numerical score.
-
 ## At thumbnail size
 
 - Is the subject, action, or spatial mechanism readable without the title?
@@ -20,7 +18,7 @@ Review actual artwork; do not convert this guide into a mandatory numerical scor
 - For brushwork edits, check for unintended changes to stroke width, mark count, or fine texture.
 - Check for changes to composition, color, light paths, silhouette, or important negative spaces.
 - Look for lost transparency, weak volume, or mechanically spaced highlight bands.
-- If a targeted prompt also changes other regions, record the drift; do not claim exact pixel preservation.
+- Record any changes outside the target region.
 
 ## Record a concise outcome
 
