@@ -79,7 +79,7 @@ class SkillRepositoryContractTest(unittest.TestCase):
 
     def test_reference_image_prompt_is_self_contained_and_attributed(self) -> None:
         skill_dir = SKILLS_ROOT / "creative/reference-image-prompt"
-        references = skill_dir / "vendor/unimage/references"
+        references = skill_dir / "references"
         documents = (skill_dir / "SKILL.md", *sorted(references.glob("*.md")))
         for document in documents:
             for target in re.findall(
