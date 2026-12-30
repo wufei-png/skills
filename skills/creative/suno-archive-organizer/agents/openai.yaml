@@ -1,7 +1,7 @@
 interface:
-  display_name: "Suno 作品归档"
+  display_name: "Suno Archive Organizer"
   short_description: "Organize and verify an offline Suno archive"
-  default_prompt: "用 $suno-archive-organizer 按专辑和版本整理本地曲目清单，先列出归档计划和缺失项。"
+  default_prompt: "Use $suno-archive-organizer to organize local tracks by album and version. Show the plan and missing items first."
 
 policy:
   allow_implicit_invocation: false

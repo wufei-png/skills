@@ -1,7 +1,7 @@
 interface:
-  display_name: "Suno 歌曲复核"
+  display_name: "Suno Song Review"
   short_description: "Draft or review a song before generating it in Suno"
-  default_prompt: "用 $suno-song-review 复核这首歌的编曲、歌词和 Suno 设置，提出修改建议。"
+  default_prompt: "Use $suno-song-review to review the arrangement, lyrics and Suno settings and suggest revisions."
 
 policy:
   allow_implicit_invocation: false

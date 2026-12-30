@@ -1,7 +1,7 @@
 interface:
-  display_name: "插画动态设计"
-  short_description: "为插画和音乐视频设计动作、制作动画，逐镜检查动作与节奏"
-  default_prompt: "用 $procedural-animation 根据画面和时间线设计动作，保留指定的静止区域。"
+  display_name: "Procedural Animation"
+  short_description: "Animate illustrations and music videos and review shot timing"
+  default_prompt: "Plan motion for this scene and timeline with $procedural-animation. Keep the specified areas still."
 
 policy:
   allow_implicit_invocation: false

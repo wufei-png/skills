@@ -1,7 +1,7 @@
 interface:
-  display_name: "Suno 偏好分析"
+  display_name: "Suno Preference Analysis"
   short_description: "Find patterns in Suno preferences and settings"
-  default_prompt: "用 $suno-preference-analysis 对照我的点赞、试听反馈和生成记录，分析偏好并建议下一轮尝试的方向。"
+  default_prompt: "Use $suno-preference-analysis to compare my likes, listening notes and generation history. Suggest what to try next."
 
 policy:
   allow_implicit_invocation: false

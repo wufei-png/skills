@@ -1,7 +1,7 @@
 interface:
-  display_name: "Suno 试听迭代"
+  display_name: "Suno Take Review"
   short_description: "Compare Suno takes and plan focused revisions"
-  default_prompt: "用 $suno-take-review 根据音频或试听反馈评估成品，指出值得保留或调整的地方。"
+  default_prompt: "Use $suno-take-review to assess this take from the audio or listening notes. Identify what to keep and what to change."
 
 policy:
   allow_implicit_invocation: false

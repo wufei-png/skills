@@ -14,8 +14,8 @@ Map the sounds at line endings and inside the phrase. Notice where an exact rhym
 
 - Group words by meaning and natural speech. Keep a name or compound together across a breath. Check how many syllables must fit the sung beats after rests and held notes.
 - Read a polyphonic character inside its phrase. For example, `还` in `还在等` and `还给你` carries different sounds. Pay special attention to the title, hook and sustained syllables. Record the intended reading and a playback cue when context leaves doubt.
-- Compare the sung finals and the main rhyme family (辙口), including broad rhymes and deliberate changes. Test whether a high or held note gives the singer a comfortable vowel and enough time to release a nasal ending.
-- With a melody, compare important word tones and phrase contours, allowing for connected speech. Flag a possible 倒字 when the contour could change the meaning. With text alone, flag the word for listening. Use `lw-mandarin` and, where a contour exists, `lw-tone-check` if installed.
+- Compare the sung finals and the main rhyme family, including broad rhymes and deliberate changes. Test whether a high or held note gives the singer a comfortable vowel and enough time to release a nasal ending.
+- With a melody, compare important word tones and phrase contours, allowing for connected speech. Flag a tone mismatch that could change the meaning. With text alone, flag the word for listening. Use `lw-mandarin` and, where a contour exists, `lw-tone-check` if installed.
 
 ### English and mixed passages
 
