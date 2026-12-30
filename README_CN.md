@@ -41,7 +41,6 @@ Codex 定时任务的安装与已有任务升级见[安装指南](./skills/produ
 | 复核收到的意见 | `review-feedback` 逐条核实评论或报告，获准后才改文件。 |
 | 处理 PR 审核意见 | `address-pr-feedback` 修复范围内的问题，提交并推送，按需更新 PR 描述，回复并解决已处理的线程。 |
 | 解决合并冲突 | `resolve-pr-conflicts` 解决 PR 或 MR 冲突，验证后推送。 |
-| 继续跟进 PR | `follow-up-pr` 对照上轮记录检查新反馈、CI 和合并阻塞。需要裁决评论时配套安装 `review-feedback`。 |
 | 检查测试 | `review-tests` 默认修复已确认的问题。只要意见时写明只读。精简全套测试需明确提出。 |
 | 贡献开源项目 | 用 `discover-upstream-contributions` 发现机会，`grounded-contributions` 评估单项贡献，`plan-upstream-contributions` 规划任务，`create-github-pr` 准备 PR 并按要求发布。 |
 | 分批提交 | 改动目的明确时用 `commit-by-intent`。来源不明时先用 `worktree-triage` 判断去留。 |
@@ -222,7 +221,6 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`review-feedback`](./skills/engineering/review-feedback/SKILL.md) — 核实已有评审意见、报告或 GitHub 反馈。默认给出逐项裁决和建议，有授权时再修复采纳项。
 - [`address-pr-feedback`](./skills/engineering/address-pr-feedback/SKILL.md) — 处理待办审核意见，推送修复并回复审核者。依赖 `review-feedback` 和 `karpathy-guidelines`。
 - [`resolve-pr-conflicts`](./skills/engineering/resolve-pr-conflicts/SKILL.md) — 解决 GitHub PR 或 GitLab MR 的合并冲突，验证并推送，按需更新描述。
-- [`follow-up-pr`](./skills/engineering/follow-up-pr/SKILL.md) — 跟进已有 GitHub PR，核对新增意见、合并阻塞和获准操作的实际结果。意见裁决由 `review-feedback` 负责。
 - [`review-tests`](./skills/engineering/review-tests/SKILL.md) — 默认检查本次改动影响的测试，无当前改动时检查全套。修复测试缺陷、补回归并合并已证实的重复用例。
 - [`prune-docs`](./skills/engineering/prune-docs/SKILL.md) — 精简本次改动涉及的文档，保留必要步骤、约束和设计依据。
 - [`prune-tests`](./skills/engineering/prune-tests/SKILL.md) — 精简本次改动涉及的测试，保留能独立发现问题的用例。精简全套需明确指定。

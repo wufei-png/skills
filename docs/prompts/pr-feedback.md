@@ -35,14 +35,14 @@
 ## 接着查新增意见
 
 ```text
-用 $follow-up-pr 处理 <PR 链接> 自 <上次检查点> 以来的新意见。只修本 PR 引入的问题，用 $karpathy-guidelines 和 $code-simplifier 处理根因。
+用 $review-feedback 复核 <PR 链接> 的新增意见。只修本 PR 引入的问题，用 $karpathy-guidelines 和 $code-simplifier 处理根因。
 提交并推送修复，只回复并解决本轮修复的线程。
 ```
 
 ## 继续跟进并处理拒绝项
 
 ```text
-用 $follow-up-pr 处理 <PR 链接> 自 <上次检查点> 以来的新意见，重点检查 Scope Creep。按 $karpathy-guidelines 只修本 PR 引入的问题，有改动就用一个新提交推送。
+用 $review-feedback 复核 <PR 链接> 的新增意见，重点检查 Scope Creep。按 $karpathy-guidelines 只修本 PR 引入的问题，有改动就用一个新提交推送。
 对已修复和明确拒绝的意见，回复并解决对应线程。存疑项只交给我。
 ```
 
@@ -53,4 +53,4 @@
 只在这里报告，不回复远端评论，不改线程状态。
 ```
 
-这五个模板中，续查需安装 `follow-up-pr`，判断意见时需要 [review-feedback](../../skills/engineering/review-feedback/SKILL.md)。简化代码用 [code-simplifier](../../skills/engineering/code-simplifier/SKILL.md)。其中显式写出的 `$karpathy-guidelines` 可按需省略。
+复核意见用 [review-feedback](../../skills/engineering/review-feedback/SKILL.md)。简化代码用 [code-simplifier](../../skills/engineering/code-simplifier/SKILL.md)。其中显式写出的 `$karpathy-guidelines` 可按需省略。

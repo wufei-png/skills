@@ -12,4 +12,4 @@ Fix problems introduced by the PR and any other issues that prevent it from meet
 
 Follow `$karpathy-guidelines` when implementing fixes. Verify the changes, then commit and push them. Update the PR description if it no longer matches the changes.
 
-In each reply, cite the change that addressed the issue or explain why you declined the suggestion. Resolve each thread once every point is settled.
+In each reply, cite the change that addressed the issue or explain why you declined the suggestion. Resolve each thread once every point is settled. Verify the remote result before retrying an uncertain action.
