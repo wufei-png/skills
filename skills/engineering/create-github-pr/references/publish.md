@@ -1,19 +1,9 @@
 # Publish a GitHub PR
 
-Confirm the destination and access. Check outgoing content for private data. Look for an open PR with the same source and target.
+Check for an open PR with the same source and target. If one exists, report any head mismatch, make only requested updates and return its URL.
 
-If one exists, flag any head mismatch. Apply and verify only explicitly requested updates to that PR. Return its URL and stop.
+Refresh checks affected by changed refs. Preview locally because `gh pr create --dry-run` can push. Push the reviewed commit if needed and verify the remote SHA.
 
-For a new PR, confirm the draft state from the request and repository rules.
+Create the PR with the reviewed title, body and draft status. If the result is uncertain, confirm that no matching PR exists before retrying.
 
-Recheck the range and refresh evidence affected by changed refs. Preview locally because `gh pr create --dry-run` can push.
-
-If needed, push the reviewed commit normally and verify the remote SHA.
-
-Run `gh pr create` with `--repo` set to the target repository, `--base` to the target branch and `--head` to the source branch. Qualify a fork branch as `owner:branch` where supported.
-
-Pass the reviewed title with `--title` and the exact body in a temporary file with `--body-file`. Add `--draft` for a draft PR.
-
-After an uncertain result, retry only after a successful lookup rules out a matching PR. Verify the target, source, head SHA, title, body, draft state and rendered evidence. Return the URL or partial result and any gaps.
-
-Monitor CI or handle feedback only as requested. Tie results to the tested head or merge commit.
+Verify the published source, target, head SHA, title, body, draft status and attachments. Return the URL and any unresolved discrepancies.

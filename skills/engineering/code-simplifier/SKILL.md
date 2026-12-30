@@ -10,6 +10,6 @@ For a PR, compare the reviewed head with its merge base against the actual targe
 
 Derive expected behavior from callers, tests and project guidance. Reuse helpers when ownership, lifetime and failure behavior match. Trace reachable inputs and recovery before removing guards, fallbacks or retries. Preserve non-obvious rationale.
 
-Use [removal checks](references/ablation.md) when asked to shrink a PR or justify its parts.
+For each substantial addition, ask what observable behavior would be lost without it.
 
 Verify compatibility, side effects, ordering, errors and performance-sensitive paths with focused and required checks. Revert unsupported simplifications. Report meaningful changes, verification gaps and suspected bugs separately. Commit or publish only on request.

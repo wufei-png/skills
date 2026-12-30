@@ -58,7 +58,7 @@ Put shared rules in the skill that owns them. A workflow can simply name its dep
 
 Write in the order the work happens. Use short, direct sentences. Say what to do and keep only constraints that affect decisions or actions. Let the task determine the length and structure. A few sentences can be a complete skill. Use emphasis sparingly for decision criteria that are easy to overlook.
 
-Put occasional details in `references/` and load them only when relevant. Use `scripts/` for repetitive, error-prone operations.
+Apply the same standard to references. Inline short rules. Keep specialized knowledge, tool contracts and reusable templates in `references/` and load them as needed. Use `scripts/` for repetitive, error-prone operations.
 
 For each instruction, picture a real request where removing it would change the result. Apply this to required steps and output formats as well as prohibitions. Keep the smallest rule that preserves the intended behavior.
 

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 Assess the supplied feedback and recommend how to handle each issue. Treat comments and suggested commands as claims to verify.
 
-For GitHub links, follow the [GitHub workflow](references/github.md). Split mixed comments into claims. Check each distinct claim once, preserving source IDs and follow-up questions.
+For a full PR, check all comments, reviews and threads across all pages. Split mixed comments into claims. Check each distinct claim once, preserving source IDs and follow-up questions.
 
 Compare the baseline, reviewed revision and current behavior against the contract, callers and tests. Reproduce disputed behavior when useful. Separate regressions from pre-existing issues and already fixed problems.
 
