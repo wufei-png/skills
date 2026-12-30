@@ -12,6 +12,4 @@ Run <checks> on the baseline and the revised version with the same inputs. Confi
 
 Review <scope> with $review-agent for simple changes or $delegated-change-review for complex ones.
 
-Use $review-tests to check <test changes>.
-
 Use $create-github-pr to <prepare a local draft | publish a draft PR | open a PR for review> from <source> to <target>.
