@@ -838,15 +838,18 @@ materialize_file() {
 }
 
 stage_skill_payload() {
-  local template="SKILL.md"
-  local file
+  local suffix="" file source
   if [ "$SKILL_LANG" = "zh" ]; then
-    template="SKILL.zh.md"
+    suffix=".zh"
   fi
   STAGED_SKILL_DIR="$(mktemp -d "${TMPDIR:-/tmp}/docmate-skill.XXXXXX")"
-  materialize_file "$SKILL_PATH/$template" "$STAGED_SKILL_DIR/SKILL.md"
+  materialize_file "$SKILL_PATH/SKILL$suffix.md" "$STAGED_SKILL_DIR/SKILL.md"
   for file in "${PAYLOAD_FILES[@]}"; do
-    materialize_file "$SKILL_PATH/$file" "$STAGED_SKILL_DIR/$file"
+    source="$file"
+    if [ "$file" = "agents/openai.yaml" ]; then
+      source="agents/openai$suffix.yaml"
+    fi
+    materialize_file "$SKILL_PATH/$source" "$STAGED_SKILL_DIR/$file"
   done
 }
 
@@ -1873,7 +1876,7 @@ upgrade_skill() {
     fi
   fi
   if [ -z "$SKILL_LANG" ]; then
-    if grep -Fq '## 必读 Catalog 步骤' "$current_skill"; then
+    if grep -Fq -e '## 选择仓库清单' -e '## 必读 Catalog 步骤' "$current_skill"; then
       SKILL_LANG="zh"
     elif grep -Fq '## Required Catalog Step' "$current_skill"; then
       SKILL_LANG="en"

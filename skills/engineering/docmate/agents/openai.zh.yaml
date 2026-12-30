@@ -1,0 +1,7 @@
+interface:
+  display_name: "DocMate"
+  short_description: "解答项目文档问题，对照代码核实说明并修复已确认的文档缺口"
+  default_prompt: "用 $docmate 回答我的文档问题，并对照代码核实相关说法。"
+
+policy:
+  allow_implicit_invocation: false

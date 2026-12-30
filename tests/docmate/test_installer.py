@@ -401,9 +401,11 @@ class InstallerTests(unittest.TestCase):
         result = run_install(home, repo)
 
         assert result.returncode == 0, result.stdout + result.stderr
-        skill = (home / ".agents" / "skills" / "docmate" / "SKILL.md").read_text()
-        assert "Required Catalog Step" in skill
-        assert "必读 Catalog 步骤" not in skill
+        target = home / ".agents/skills/docmate"
+        assert (target / "SKILL.md").read_bytes() == (SKILL / "SKILL.md").read_bytes()
+        assert (target / "agents/openai.yaml").read_bytes() == (
+            SKILL / "agents/openai.yaml"
+        ).read_bytes()
         assert "Deployed English DocMate skill." in result.stdout
 
     def test_non_interactive_language_zh_deploys_chinese_skill(self):
@@ -417,9 +419,13 @@ class InstallerTests(unittest.TestCase):
         result = run_install(home, repo, ["--language", "zh"])
 
         assert result.returncode == 0, result.stdout + result.stderr
-        skill = (home / ".agents" / "skills" / "docmate" / "SKILL.md").read_text()
-        assert "必读 Catalog 步骤" in skill
-        assert "Required Catalog Step" not in skill
+        target = home / ".agents/skills/docmate"
+        assert (target / "SKILL.md").read_bytes() == (
+            SKILL / "SKILL.zh.md"
+        ).read_bytes()
+        assert (target / "agents/openai.yaml").read_bytes() == (
+            SKILL / "agents/openai.zh.yaml"
+        ).read_bytes()
         assert "Deployed Chinese DocMate skill." in result.stdout
 
     def test_yes_without_hosts_uses_global_detected_hosts(self):

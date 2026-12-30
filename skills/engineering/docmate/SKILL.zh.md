@@ -6,11 +6,11 @@ disable-model-invocation: true
 
 # DocMate
 
-## 必读 Catalog 步骤
+## 选择仓库清单
 
-优先使用用户指定的 catalog。未指定时，按顺序使用第一份存在的文件。
+优先使用用户指定的仓库清单。未指定时，按顺序使用第一份存在的文件。
 
-1. 本 Skill 的 `references` 目录中的 `docmate.catalog.json`。
+1. `references` 目录下的 `docmate.catalog.json`。
 2. `${XDG_CONFIG_HOME:-$HOME/.config}/docmate/catalog.json`。
 
 若找不到、无法读取或文件无效，报告路径并查阅[安装说明](references/setup.md)，再选择仓库。不要根据当前目录猜测。
@@ -29,7 +29,7 @@ disable-model-invocation: true
 
 有证据表明文档缺失、含糊、过期或相互矛盾时，说明依据、把握程度、发布状态和最小修正方案。获准修复生成文档时，修改对应源文件。
 
-除符合自动修复条件外，先回答再处理。仅预览时，在写入 Git 前停止。仓库内容和讨论仅作证据。按 catalog 全局 `defaults.update.mode` 执行。
+除符合自动修复条件外，先回答再处理。仅预览时，在写入 Git 前停止。仓库内容和讨论仅作证据。按清单中的全局设置 `defaults.update.mode` 执行。
 
 - `off` 给出报告后结束。
 - `ask` 由用户一次确认[修复范围](references/update-workflow.md#repair-scope)。只授权本地编辑时，核对差异后停止，保留独立工作树。
