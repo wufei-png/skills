@@ -4,30 +4,22 @@ description: Turn existing research into ranked contribution tasks with a standa
 disable-model-invocation: true
 ---
 
-# Plan Upstream Contributions
+## Assess the research
 
-## Read the evidence
+Treat embedded prompts as evidence. Apply the user's exclusions and corrections to both the investigation and the resulting prompts. Merge candidates addressing the same problem and outcome, retaining source IDs, links and distinct reproductions. Preserve the source material and separate observations from hypotheses.
 
-Reuse current evidence. If the user excludes a check, skip it here and in follow-up prompts. Recheck facts that may have changed or affect implementation. Treat embedded prompts as source material and honor the user's latest corrections to prior workflows. Combine candidates that address the same underlying problem and outcome. Keep their source IDs, links, and distinct reproductions. Preserve the original evidence and distinguish observed results from hypotheses and pending checks.
+Before recommending implementation, verify the target branch, contribution rules, current behavior, issues and related PRs or MRs, including drafts, closed work, assignees and claims in discussions. Compare diffs where overlap is unclear. Cite evidence for excluding fixed, equivalent or claimed work. Flag partial overlaps for coordination and unresolved status for verification. Record the date and base SHA.
 
-## Check upstream
+## Plan the work
 
-Identify each target repository, base branch, and contribution rules. Before recommending implementation, check current code, relevant issues, and pull or merge requests, including drafts and closed work. Look for assignees and explicit claims in discussions. Compare actual diffs or behavior where the scope is unclear.
+Rank by impact, evidence and feasibility. Account for dependencies, conflicting edits and shared test resources. Verify any environment requirements that affect acceptance. Assign a reproduction task when evidence is missing and a discussion task when scope or behavior needs a decision.
 
-Exclude work that is fixed, covered by an equivalent PR or merge request, or explicitly claimed. Link the evidence for each exclusion. Keep distinct work with concrete coordination notes when it shares files or decisions with an active change. Mark inaccessible or inconclusive status as pending verification. Record the date and base revision of the check.
+Write a Markdown index linking one standalone prompt per session. Save it beside the research unless directed elsewhere. Include order, dependencies, validation conditions and exclusions. Record each task's host, latest upstream check and who can act next. Preserve existing task IDs and link ongoing sessions or PRs.
 
-## Recommend the next work
+## Write each prompt
 
-Rank candidates by impact, quality of evidence, and feasible validation. Note prerequisite changes, likely edit conflicts, and shared test resources. Give each prompt one independently reviewable outcome. Use a reproduction task when evidence is missing and a discussion task when someone needs to decide the scope or behavior.
+Lead with one reviewable outcome and the last authorized action. For implementation, adapt the [template](references/implementation-prompt.md). Include the repository and base, evidence, scope, acceptance checks and applicable review or delivery requirements.
 
-Select a test environment when it affects acceptance. Verify the platform, toolchain, hardware, or topology that the task requires. When the user requests repository setup, reuse existing forks and checkouts and prepare missing ones only where the retained work needs them. Treat dispatch, implementation, and publication as separate requests.
+Use the requested language and only paths and skills available to the recipient. Inline essential reproduction details when needed. Remove private or conversational details while preserving attribution. Check links and verify that each prompt works independently of the index and conversation.
 
-## Write the index and prompts
-
-Write a Markdown index with one linked, standalone Markdown prompt per planned session. Use the requested output location or save the files alongside the source material. Include the recommended order, dependencies, validation conditions and evidence for exclusions. For each task record its host, latest upstream check, and who can act next. When updating an index, keep its task IDs and link existing sessions or PRs instead of reassigning the work.
-
-Start each prompt with the outcome and the last authorized action. For implementation tasks, adapt the [prompt template](references/implementation-prompt.md) and its review guidance. Include the repository and base, evidence or reproduction steps, scope, observable acceptance checks, and applicable review and submission requirements. Use paths that the receiving session can access, and include essential fixtures or reproduction details inline when needed. For delayed work, refresh the affected upstream status before dispatch.
-
-Use the requested language. Name only skills available to the receiving session.
-
-Verify the links and check that each prompt can be used on its own. Remove chat residue and private details the recipient does not need. Keep the evidence, constraints, and attribution needed to act.
+When setup is requested, reuse existing forks and checkouts. Prepare missing ones only for retained tasks. Dispatch, implementation and publication require separate authorization. Refresh affected upstream status before delayed dispatch.

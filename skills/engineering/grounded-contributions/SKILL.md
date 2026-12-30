@@ -4,55 +4,19 @@ description: Assess whether an upstream contribution meets a user need, fits the
 disable-model-invocation: true
 ---
 
-# Grounded Contributions
+Identify who encounters the problem and why it matters. Look for real usage, a broken contract or a comparable project solving the same need. A synthetic reproduction can establish a defect without establishing its importance.
 
-## Establish the need
+Check current upstream behavior, contribution rules and maintainer decisions. Determine which project owns the problem. Check for overlapping work and explicit claims.
 
-Identify who encounters the problem and under what conditions. Look for at least one source of evidence:
+Compare the smallest viable change with leaving things alone. Weigh user benefit against complexity, performance, compatibility and maintenance. Seek maintainer agreement for new public APIs, configuration or major design changes.
 
-- A concrete need from users, downstream projects, or integrations.
-- A discrepancy with a specification, public contract, or compatibility requirement.
-- A practice proven in comparable projects that solves a specific problem here.
+Reproduce defects where possible. Support performance claims with repeatable measurements. Keep lasting tests and documentation to essential behavior, regressions and user guidance.
 
-Favor needs maintainers have endorsed. An existing issue is optional when the evidence is strong.
+Recommend one outcome with evidence and a next step.
 
-Distinguish observed failures, plausible exceptions on supported paths, and purely synthetic edge cases. A synthetic reproduction can demonstrate a defect but cannot establish its practical importance on its own.
+- Proceed when the benefit justifies the cost.
+- Discuss first when scope, design or coordination needs agreement.
+- Defer when key evidence is missing.
+- Drop speculative, misdirected or duplicate work.
 
-## Check upstream
-
-Read the contribution guidelines, relevant implementation, tests, and past maintainer decisions. Check whether the problem persists on the current target branch.
-
-Distinguish defects from intended behavior and unsupported usage. Determine whether the fix belongs in this project, a dependency, or the caller.
-
-Check related issues, PRs, and explicit claims. Distinguish duplicate work from partial overlap that calls for coordination.
-
-## Assess the design
-
-Compare the proposed change with leaving the behavior as is. Weigh user benefit against complexity, runtime overhead, compatibility risk, and ongoing maintenance.
-
-Reuse existing project patterns and choose the smallest complete solution. Require a concrete benefit for new defensive checks, fallbacks, hot-path copies, or extra state. Keep each contribution focused on one outcome and leave unrelated refactoring separate.
-
-Confirm maintainer support before introducing public APIs, configuration options, protocol extensions, or major design changes.
-
-## Scope tests and documentation
-
-Add tests or documentation **only when needed**. Keep edits to existing tests and docs minimal.
-
-Fill gaps in coverage only for critical behavior and real regressions. Reuse existing test infrastructure. Distinguish one-off checks from tests worth keeping.
-
-Document only what readers need to understand or use the change. Follow the project's structure, terminology, and style. Write naturally, directly, and concisely.
-
-## Verify the behavior
-
-Reproduce the original problem where feasible. Check the affected paths for regressions. Support performance claims with repeatable measurements and describe the conditions and limits.
-
-Separate observed results from inferences and open questions.
-
-## Decide
-
-- Proceed when the evidence supports the need, the design fits the project, and the benefit justifies the cost.
-- Discuss first when a worthwhile change needs agreement on design, scope, compatibility, or coordination.
-- Defer when evidence of practical value, reachability, or a key verification result is missing.
-- Drop speculative or duplicate work, fixes aimed at the wrong project, and changes whose costs outweigh their benefits.
-
-For a standalone assessment, give the decision, key evidence, and next step. When reviewing a change, identify what to keep, revise, or remove. During implementation, revisit the decision when new evidence could change it.
+Revisit the decision if implementation or review uncovers new evidence.

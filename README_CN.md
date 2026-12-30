@@ -184,7 +184,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`simplify-changes`](./skills/workflows/simplify-changes/SKILL.md) — 精简本次代码、文档和测试。依赖 `karpathy-guidelines`、`code-simplifier`、`prune-docs` 和 `prune-tests`。
 - [`review-and-simplify`](./skills/workflows/review-and-simplify/SKILL.md) — 主 Agent 审查 PR、MR 或本地改动，按意图提交已验证的修复，再精简。
 - [`delegated-change-review-and-simplify`](./skills/workflows/delegated-change-review-and-simplify/SKILL.md) — 委派一次独立审查，按意图提交已验证的修复，再精简 PR、MR 或本地改动。
-- [`plan-contributions`](./skills/workflows/plan-contributions/SKILL.md) — 从上游调研到贡献索引和独立任务提示词。
+- [`plan-contributions`](./skills/workflows/plan-contributions/SKILL.md) — 调研仓库并生成排序后的贡献任务和独立提示词。
 - [`grill-and-implement`](./skills/workflows/grill-and-implement/SKILL.md) — 厘清设计取舍，再分阶段实施、验证并在本地提交。
 - [`refine-image-prompt`](./skills/workflows/refine-image-prompt/SKILL.md) — 对照参考图和实际样图，定位偏差并修改提示词。
 - [`prepare-pr`](./skills/workflows/prepare-pr/SKILL.md) — 按意图提交待交付的改动，起草 GitHub PR。
