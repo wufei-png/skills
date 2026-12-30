@@ -90,11 +90,11 @@ npx skills@latest add wufei-png/skills \
 
 `grilling` 和 `implement-in-stages` 可以单独使用。
 
-一起安装精简入口及四个配套 skill：
+一起安装精简入口及三个配套 skill：
 
 ```bash
 npx skills@latest add wufei-png/skills \
-  --skill simplify-changes --skill karpathy-guidelines \
+  --skill simplify-changes \
   --skill code-simplifier --skill prune-docs --skill prune-tests \
   -g -y --agent codex
 ```
@@ -105,7 +105,7 @@ npx skills@latest add wufei-png/skills \
 npx skills@latest add wufei-png/skills \
   --skill review-and-simplify --skill delegated-change-review-and-simplify \
   --skill delegated-change-review --skill commit-by-intent --skill simplify-changes \
-  --skill karpathy-guidelines --skill code-simplifier --skill prune-docs --skill prune-tests \
+  --skill code-simplifier --skill prune-docs --skill prune-tests \
   -g -y --agent codex
 
 npx skills@latest add wufei-png/skills \
@@ -181,7 +181,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 
 - [`prepare-artifacts`](./skills/workflows/prepare-artifacts/SKILL.md) — 组合 `humanizer` 和 `sanitize-artifacts`，整理英文交付物。
 - [`prepare-artifacts-cn`](./skills/workflows/prepare-artifacts-cn/SKILL.md) — 组合 `humanizer-zh` 和 `sanitize-artifacts`，整理中文交付物。
-- [`simplify-changes`](./skills/workflows/simplify-changes/SKILL.md) — 精简本次代码、文档和测试。依赖 `karpathy-guidelines`、`code-simplifier`、`prune-docs` 和 `prune-tests`。
+- [`simplify-changes`](./skills/workflows/simplify-changes/SKILL.md) — 精简本次代码、文档和测试。依赖 `code-simplifier`、`prune-docs` 和 `prune-tests`。
 - [`review-and-simplify`](./skills/workflows/review-and-simplify/SKILL.md) — 主 Agent 审查 PR、MR 或本地改动，按意图提交已验证的修复，再精简。
 - [`delegated-change-review-and-simplify`](./skills/workflows/delegated-change-review-and-simplify/SKILL.md) — 委派一次独立审查，按意图提交已验证的修复，再精简 PR、MR 或本地改动。
 - [`plan-contributions`](./skills/workflows/plan-contributions/SKILL.md) — 调研仓库并生成排序后的贡献任务和独立提示词。
@@ -256,7 +256,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 
 出现影响决策的分歧时，先核实事实，再与原评审者核对证据，最多两轮。若仍有重大分歧，主 Agent 会说明各选项的影响，直接请你决定。
 
-评审者只读。代码审查使用 `$review-agent`，可参考 `$karpathy-guidelines` 和 `$tidy`。未经证实的问题只列为风险，不触发修复或复审。
+评审者只读。代码审查使用 `$review-agent`。未经证实的问题只列为风险，不触发修复或复审。
 
 ## 手动调用
 

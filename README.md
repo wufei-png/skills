@@ -90,11 +90,11 @@ npx skills@latest add wufei-png/skills \
 
 `grilling` and `implement-in-stages` also work on their own.
 
-Install the simplification entry point with its four companions:
+Install the simplification entry point with its three companions:
 
 ```bash
 npx skills@latest add wufei-png/skills \
-  --skill simplify-changes --skill karpathy-guidelines \
+  --skill simplify-changes \
   --skill code-simplifier --skill prune-docs --skill prune-tests \
   -g -y --agent codex
 ```
@@ -105,7 +105,7 @@ Install a workflow with its companions. Both review options require a host-provi
 npx skills@latest add wufei-png/skills \
   --skill review-and-simplify --skill delegated-change-review-and-simplify \
   --skill delegated-change-review --skill commit-by-intent --skill simplify-changes \
-  --skill karpathy-guidelines --skill code-simplifier --skill prune-docs --skill prune-tests \
+  --skill code-simplifier --skill prune-docs --skill prune-tests \
   -g -y --agent codex
 
 npx skills@latest add wufei-png/skills \
@@ -181,7 +181,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 
 - [`prepare-artifacts`](./skills/workflows/prepare-artifacts/SKILL.md) — Prepare English deliverables with `humanizer` and `sanitize-artifacts`.
 - [`prepare-artifacts-cn`](./skills/workflows/prepare-artifacts-cn/SKILL.md) — Prepare Chinese deliverables with `humanizer-zh` and `sanitize-artifacts`.
-- [`simplify-changes`](./skills/workflows/simplify-changes/SKILL.md) — Simplify current code, documentation, and tests. Requires `karpathy-guidelines`, `code-simplifier`, `prune-docs`, and `prune-tests`.
+- [`simplify-changes`](./skills/workflows/simplify-changes/SKILL.md) — Simplify current code, documentation, and tests. Requires `code-simplifier`, `prune-docs`, and `prune-tests`.
 - [`review-and-simplify`](./skills/workflows/review-and-simplify/SKILL.md) — Review a PR, MR or local change yourself, commit fixes, then simplify.
 - [`delegated-change-review-and-simplify`](./skills/workflows/delegated-change-review-and-simplify/SKILL.md) — Delegate a PR, MR or local review, commit fixes, then simplify.
 - [`plan-contributions`](./skills/workflows/plan-contributions/SKILL.md) — Research a repository and turn the findings into ranked tasks and prompts.
@@ -256,7 +256,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 
 When a disagreement affects a decision, the agent checks the facts and compares evidence with the original reviewer for up to two rounds. If a material disagreement remains, the agent explains the options and asks you to decide.
 
-Reviewers are read-only. Code reviews use `$review-agent` with `$karpathy-guidelines` and `$tidy` as optional checklists. Unconfirmed risks never trigger fixes or another round.
+Reviewers are read-only. Code reviews use `$review-agent`. Unconfirmed risks never trigger fixes or another round.
 
 ## Manual invocation
 

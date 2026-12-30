@@ -20,7 +20,7 @@
 | 精简文档 | `prune-docs` | 默认精简本次改动的文档，保留必要步骤、约束和设计依据 | 无 |
 | 精简测试 | `prune-tests` | 默认只精简本次改动涉及的测试，保留能独立发现问题的用例 | 无 |
 | 简化刚写的代码 | `code-simplifier` | 默认就地精简，保留可观察行为 | 需另有授权 |
-| 精简本次代码、文档和测试 | `simplify-changes` | 按四个配套 skill 的范围精简 | 需另有授权 |
+| 精简本次代码、文档和测试 | `simplify-changes` | 精简本次改动涉及的部分 | 需另有授权 |
 | 整理交付物 | `prepare-artifacts`（英文）、`prepare-artifacts-cn`（中文） | 润色指定交付物并清理制作残留 | 无 |
 | 审查后修复 | `delegated-change-review`、`review-loop` | 评审者只读，主 Agent 负责修复和复验 | 默认无 |
 | 分批提交 | `commit-by-intent` | 保留无关改动及其暂存状态 | 按意图提交 |
@@ -55,7 +55,7 @@
 | `review-gated-implementation` | 手动追加每阶段审查或结尾再跑一轮 `review-loop` | 用 `implement-in-stages` 分阶段实施，用 `delegated-change-review` 审查各阶段和最终差异 |
 | `review-feedback` | 收到一条评论就重审整个分支 | 想发现评论之外的问题时另选完整审查 |
 | `code-simplifier` | 为同一份改动再跑 `antfu-simplify` | 要收窄 PR 时直接说明，入口会读取移除验证方法 |
-| `simplify-changes` | 分别调用 `karpathy-guidelines`、`code-simplifier`、`prune-docs` 和 `prune-tests` | 组合入口遵循这四个 skill |
+| `simplify-changes` | 分别调用 `code-simplifier`、`prune-docs` 和 `prune-tests` | 组合入口已包含这三项 |
 | `prepare-artifacts`、`prepare-artifacts-cn` | 对应语言的润色工具和 `sanitize-artifacts` | 英文用本仓库的 `humanizer`，中文另装 `humanizer-zh`。需要专门精简限定语时可单用 `anti-defensive-writing` |
 | `suno-music-explorer` | 再用 `suno-create` 提交相同歌曲 | 需安装配套的 `suno-create`。回执不明确时先核对记录 |
 
@@ -106,7 +106,7 @@
 
 **怎样判断是否重复？** 主 Agent 读取配套 Skill 不会直接增加一层。主 Agent 分派两个独立视角是同级评审。子 Agent 再请评审者才是嵌套。明确安排的分工可以保留，重点看同一范围、同一目的是否被无意重复执行。
 
-[提交前检查模板](./prompts/review-changes.md#提交前检查测试与代码) · [分阶段实施模板](./prompts/implement-and-verify.md#复杂功能分阶段实施)
+[专项测试与代码联合审查](./prompts/review-changes.md#专项测试与代码联合审查) · [分阶段实施模板](./prompts/implement-and-verify.md#复杂功能分阶段实施)
 
 ### 4. 创建 PR，或者跟进已有 PR
 

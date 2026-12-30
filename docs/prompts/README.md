@@ -19,7 +19,7 @@ Copy a Chinese prompt and fill in the angle-bracket placeholders. Remove the `[�
 - [处理 PR 意见与限定授权范围 / Address PR feedback and control scope](./pr-feedback.md)
   - [继续查新意见并回复、解决线程](./pr-feedback.md#继续跟进并处理拒绝项)
   - [只根据已给意见修复推送，不回复](./pr-feedback.md#只处理上面给出的意见)
-- [提交前检查测试与代码 / Check tests and code before committing](./review-changes.md#提交前检查测试与代码)
+- [专项测试与代码联合审查 / Combined test and code review](./review-changes.md#专项测试与代码联合审查)
 - [日常功能实现 / Implement a feature](./implement-and-verify.md#日常功能实现) · [按复杂度选择审查方式](./implement-and-verify.md#按改动复杂度选择审查方式)
 - [复杂功能分阶段实施 / Implement in stages](./implement-and-verify.md#复杂功能分阶段实施)
 - [项目探索、限轮实验与索引续查 / Project exploration and experiments](./project-exploration.md)

@@ -4,7 +4,7 @@ description: Have an independent reviewer check each design question before aski
 disable-model-invocation: true
 ---
 
-Follow $grilling. If unavailable, report the gap and stop.
+Follow $grilling.
 
 Before each question or batch, give one fresh, read-only reviewer the conversation context, draft questions, options and any recommendation. Honor a requested reviewer count and assign complementary perspectives.
 

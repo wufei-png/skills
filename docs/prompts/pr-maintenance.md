@@ -60,13 +60,13 @@
 ## 再做一次独立审查并推送
 
 ```text
-用 $delegated-change-review 复审 <PR 链接> 的最新差异，重点检查 Scope Creep 和多余的防御性代码。用 $karpathy-guidelines 指导修复，提交并推送到原分支，不代发评论。
+用 $delegated-change-review 复审 <PR 链接> 的最新差异，重点检查 Scope Creep 和多余的防御性代码。提交并推送到原分支，不代发评论。
 ```
 
 ## 只审查并发表评论
 
 ```text
-用 $review-agent 审核 <PR 链接>，参考 $karpathy-guidelines 和 $tidy，重点检查实现复杂度和重复测试。
+用 $review-agent 审核 <PR 链接>，重点检查实现复杂度和重复测试。
 审查结束后，由你对确认且未被指出的问题发表普通评论，返回链接。存疑项只告诉我，不选 Approve 或 Request changes。
 ```
 

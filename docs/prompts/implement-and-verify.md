@@ -55,6 +55,6 @@
 ## 按改动复杂度选择审查方式
 
 ```text
-按 $karpathy-guidelines 实现 <目标>，验证 <关键行为>。简单改动按 $review-agent 自审，跨模块或高风险改动用 $delegated-change-review。按需选用 $tidy 或 $ai-slop-cleaner。
+按 $karpathy-guidelines 实现 <目标>，验证 <关键行为>。简单改动按 $review-agent 自审，跨模块或高风险改动用 $delegated-change-review。
 自审后直接修复明确的问题，做到 <允许的最后一步>。
 ```

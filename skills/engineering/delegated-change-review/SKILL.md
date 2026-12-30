@@ -4,7 +4,7 @@ description: Get one independent review, then fix and test confirmed issues.
 disable-model-invocation: true
 ---
 
-Start one fresh, read-only subagent with `fork_turns: "none"` and $review-agent. Supply the scope, goal, acceptance criteria, base and check results. Have it return questions with its findings. Use $karpathy-guidelines and $tidy as optional checklists.
+Start one fresh, read-only subagent with `fork_turns: "none"` and $review-agent. Supply the scope, goal, acceptance criteria, base and check results. Have it return questions with its findings.
 
 Wait for a conclusion. If unavailable, report the review as incomplete and stop.
 
