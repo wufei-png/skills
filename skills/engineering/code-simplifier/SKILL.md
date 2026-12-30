@@ -4,22 +4,12 @@ description: Simplify changed code while preserving behavior.
 disable-model-invocation: true
 ---
 
-# Code Simplifier
+Simplify the selected code or current task changes. For reviews and plans, stop at proposed cuts and checks.
 
-Work on the user's selected code or the current task's changes. For a review or plan only, describe proposed cuts and checks without editing.
+For a PR, compare the reviewed head with its merge base against the actual target. Locally, include staged, unstaged and relevant untracked changes. Preserve unrelated edits and staging within shared files.
 
-## Establish the boundary
+Derive expected behavior from callers, tests and project guidance. Reuse helpers when ownership, lifetime and failure behavior match. Trace reachable inputs and recovery before removing guards, fallbacks or retries. Preserve non-obvious rationale.
 
-Identify the behavior to preserve from callers, tests and project instructions. For a PR, compare the actual target's merge base with the reviewed head. For local changes, inspect staged and unstaged edits and relevant untracked files. Leave unrelated work and staging intact, even in the same file.
+Use [removal checks](references/ablation.md) when asked to shrink a PR or justify its parts.
 
-## Simplify
-
-- Reuse helpers only when ownership, lifetimes and failure behavior match. Preserve the rationale for non-obvious constraints.
-- Before removing a guard, fallback or retry, trace reachable inputs, failure signals and recovery. Preserve supported compatibility and failure behavior. Report suspected bugs separately.
-- Only when asked to shrink a PR or justify the necessity of its parts, use [removal checks](references/ablation.md).
-
-## Verify
-
-Check the diff against the original behavior, including public APIs, output, side effects, performance-sensitive paths, ordering and errors. Run focused checks and any required project checks. Undo only your own unsupported changes. If validation is incomplete, state what remains unverified.
-
-Summarize meaningful simplifications, checks and any risky cuts left out. Commit or publish only when explicitly requested.
+Verify compatibility, side effects, ordering, errors and performance-sensitive paths with focused and required checks. Revert unsupported simplifications. Report meaningful changes, verification gaps and suspected bugs separately. Commit or publish only on request.

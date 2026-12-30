@@ -5,12 +5,8 @@ license: MIT-0
 disable-model-invocation: true
 ---
 
-# Review Loop
+Run $delegated-change-review once per round, up to the user's limit or three rounds by default. Review the current diff against the original base with the same scope and acceptance criteria. Pass the latest check results.
 
-Use the user's positive round limit, or `3` by default.
+Stop on an incomplete review. Repeat only after accepting a P0–P2 finding and while rounds remain.
 
-Run `$delegated-change-review` once per round on the current diff against the original base. Keep the scope and acceptance criteria fixed and pass the latest check results. If the skill is unavailable or the review is incomplete, stop and report the gap.
-
-Repeat **only if a P0–P2 finding was accepted and rounds remain**. Report the round limit as a residual risk only if it prevents that follow-up review, naming the fixes still awaiting review.
-
-Summarize decisions, fixes, checks and any remaining gaps or risks. Include round details only when they explain a decision.
+Consolidate the review results into one report. If the limit prevented a follow-up, identify the fixes still awaiting review.

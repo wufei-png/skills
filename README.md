@@ -41,7 +41,7 @@ To trace design decisions, check retries or edit English PR drafts, see the [pst
 | Assess feedback already received | `review-feedback` checks the supplied comments or report. It edits only when authorized. |
 | Address PR feedback | `address-pr-feedback` commits and pushes scoped fixes, updates the PR description as needed, replies to reviewers, and resolves settled threads. |
 | Resolve merge conflicts | `resolve-pr-conflicts` resolves PR or MR conflicts and pushes the verified result. |
-| Check tests | `review-tests` fixes confirmed defects by default. Ask for findings only to leave files untouched. Request suite-wide pruning explicitly. |
+| Check tests | `review-tests` fixes confirmed defects by default. Ask for a read-only review to get findings only. |
 | Contribute upstream | Use `discover-upstream-contributions` to find opportunities, `grounded-contributions` to assess a change, `plan-upstream-contributions` to plan tasks, and `create-github-pr` to prepare a PR and publish on request. |
 | Commit changes | Use `commit-by-intent` for known changes. Start with `worktree-triage` when their purpose is unclear. |
 | Reclaim space | Use `cleanup-merged-worktrees` after a merge or `disk-cleanup` to investigate disk usage and reclaim space on request. |
@@ -223,7 +223,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`review-feedback`](./skills/engineering/review-feedback/SKILL.md) — Assess existing comments, reports or linked GitHub feedback. Recommend a disposition for each claim and fix accepted items when authorized.
 - [`address-pr-feedback`](./skills/engineering/address-pr-feedback/SKILL.md) — Handle outstanding PR feedback, push fixes, and reply to reviewers. Requires `review-feedback` and `karpathy-guidelines`.
 - [`resolve-pr-conflicts`](./skills/engineering/resolve-pr-conflicts/SKILL.md) — Resolve GitHub PR or GitLab MR conflicts, verify and push the result, and update the description as needed.
-- [`review-tests`](./skills/engineering/review-tests/SKILL.md) — Fix test defects, fill regression gaps and consolidate proven duplicates. Defaults to affected tests, or the full suite when there is no current change.
+- [`review-tests`](./skills/engineering/review-tests/SKILL.md) — Fix defects in the selected or affected tests. Add only essential regression coverage.
 - [`prune-docs`](./skills/engineering/prune-docs/SKILL.md) — Trim documentation changed in the current task. Preserve essential instructions, constraints and design rationale.
 - [`prune-tests`](./skills/engineering/prune-tests/SKILL.md) — Remove redundant cases from affected tests. Specify the full suite to prune it across the project.
 - [`review-loop`](./skills/engineering/review-loop/SKILL.md) — Run a bounded review-and-fix loop with fresh, read-only reviewer subagents.

@@ -4,11 +4,10 @@ description: Have an independent reviewer check each design question before aski
 disable-model-invocation: true
 ---
 
-Follow `$grilling` for the interview. If it is unavailable, report the missing skill and stop. Review each question or batch before asking.
+Follow $grilling. If unavailable, report the gap and stop.
 
-1. Draft the question, options, tradeoffs and any supported recommendation.
-2. Start one fresh, read-only reviewer with the conversation context, or the number the user requested. Give each a distinct, non-leading perspective. Reviewers must not edit files or question the user.
-   If any reviewer is unavailable, say so and ask whether to retry or proceed without review. Never silently self-review or reduce their number.
-3. Have each reviewer independently check whether the question is needed, which options are missing and how the tradeoffs affect the recommendation. Ask for the strongest counterargument and what would change their view.
-4. Weigh the evidence. If a disagreement could change the question or recommendation, read and follow only `$delegated-change-review/references/disagreements.md`.
-5. Revise the question as needed. Skip it if the user has already settled it.
+Before each question or batch, give one fresh, read-only reviewer the conversation context, draft questions, options and any recommendation. Honor a requested reviewer count and assign complementary perspectives.
+
+Ask which questions are necessary, what options are missing and what counterargument could change the recommendation. Resolve material disagreements using $delegated-change-review/references/disagreements.md. Revise or drop questions accordingly.
+
+If a reviewer is unavailable, ask whether to retry or proceed without review.

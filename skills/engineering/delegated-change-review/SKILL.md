@@ -4,12 +4,12 @@ description: Get one independent review, then fix and test confirmed issues.
 disable-model-invocation: true
 ---
 
-# Delegated Change Review
+Start one fresh, read-only subagent with `fork_turns: "none"` and $review-agent. Supply the scope, goal, acceptance criteria, base and check results. Have it return questions with its findings. Use $karpathy-guidelines and $tidy as optional checklists.
 
-1. Start one fresh, read-only subagent with `fork_turns: "none"` and `$review-agent`. Give it the scope, goal, acceptance criteria, base and check results. Have it inspect relevant code, tests and call sites without editing, delegating or contacting the user.
-2. Keep the `$review-agent` scope and format. Use `$karpathy-guidelines` and `$tidy` only as optional checklists. Reserve P0–P3 for confirmed regressions introduced by this change. Report uncertainties as risks without triggering fixes or another review.
-3. Wait for the review to finish. If you cannot get a conclusion, stop and report the review as incomplete.
-4. Verify each finding yourself. [Resolve material disagreements](references/disagreements.md) before accepting or rejecting a finding or its proposed fix. Explain any rejections.
-5. Have the implementation owner fix accepted issues one at a time, or do it yourself if there is no owner. Rerun the relevant checks after each fix.
+Wait for a conclusion. If unavailable, report the review as incomplete and stop.
 
-Summarize decisions, accepted priorities, fixes, checks and remaining risks. Return these to the calling workflow for a single report when applicable.
+Verify each finding yourself. [Resolve material disagreements](references/disagreements.md) before deciding. Explain rejections and report uncertainties as risks.
+
+Have the implementation owner fix confirmed regressions one at a time, or fix them yourself if there is no owner. Rerun relevant checks after each fix.
+
+Report decisions, accepted priorities, fixes, checks and remaining risks once, through the calling workflow when applicable.

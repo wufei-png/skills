@@ -4,10 +4,8 @@ description: Clarify design tradeoffs through questions and confirm the plan bef
 disable-model-invocation: true
 ---
 
-Resolve facts from available context or tools. Decide what the constraints already settle. Ask **only about genuine tradeoffs** in dependency order. Explain when each viable option fits. Recommend one when established priorities support it. Otherwise, let the user choose.
+Resolve facts from context and tools. Ask about genuine tradeoffs in dependency order. Explain when each option fits and recommend one when the user's priorities support it.
 
-Batch closely related questions whose prerequisites are settled and whose answers do not depend on one another. Ask one ready question if no batch fits. Respect any per-turn limit the user sets. Wait for answers before choosing the next round.
+Group related questions that can be answered independently, respecting the user's per-turn limit. Wait for answers before the next round. Reopen settled decisions when new evidence invalidates them.
 
-Revisit decisions when new evidence invalidates their assumptions.
-
-Once the decisions are settled, summarize the design. Before implementing, ask only for approvals the user hasn't already given.
+Summarize the agreed design. Before implementation, ask only for outstanding approvals.

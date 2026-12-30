@@ -1,47 +1,15 @@
 ---
 name: review-tests
-description: Fix test defects, fill regression gaps, and merge duplicate tests. Skip edits on request.
+description: Review and fix test defects. Add coverage only for critical gaps or demonstrated regressions.
 disable-model-invocation: true
 ---
 
-# Review Tests
+Review the specified tests yourself, defaulting to those affected by the task. For an exhaustive review, inspect every test in scope.
 
-Review the requested scope yourself. If no scope is specified, review tests affected by the current change or, if there is no current change, the project's test suite. Never edit production code, commit, post comments or delegate the review.
+Derive expected behavior independently of the implementation. Identify failures the tests would miss and false failures caused by mocks, shared logic, snapshots or test order. Run focused checks without installing dependencies.
 
-## Review scope
+For read-only reviews, stop at findings. Otherwise fix confirmed defects in tests and their support files. Leave fixes in the working tree. Add a test only for an uncovered critical behavior or demonstrated regression. Require independent evidence for snapshot changes. Leave disputed cases unchanged.
 
-| Decision | Default | Explicit request |
-| --- | --- | --- |
-| Depth | Map the scope and inspect the highest risks in depth. | `exhaustive` inspects every in-scope test. |
-| Edits | Repair confirmed defects in tests and their support files. | Read-only or findings-only skips all edits and pruning. |
-| Cleanup after passing checks | Consolidate proven duplicates within reviewed behaviors. | Suite-wide pruning requires an explicit request, even after exhaustive review. |
+Rerun affected checks. If a valid test exposes a production bug, keep the failing test and report the bug separately.
 
-## Check the evidence
-
-For each behavior, identify a plausible failure and ask whether the tests would catch it. Prioritize high-impact risks and complex or frequently changed paths.
-
-- Derive expectations independently from requirements, domain rules, observable outcomes or confirmed regressions. Trace production code to understand execution. Check for copied calculations, shared helpers or snapshots that reproduce the defect.
-- Verify observable results, state and side effects. Look for mocked subjects, inaccurate substitutes and assertions coupled to private details that could break after a harmless refactor.
-- Check boundaries, denial, concurrency, timeouts, retries and recovery. For a missing test, name the exposed branch and search for existing protection at the chosen depth.
-- Check independence across test order, time, randomness and external availability. Before merging cases, identify the distinct failure each protects.
-
-Start with static inspection. Use focused checks to settle uncertainties and establish the baseline. Do not install dependencies or run destructive commands. Report only actionable defects with a concrete missed failure, false assurance or recurring maintenance cost. Counts and coverage alone prove none of these. For read-only requests, go straight to the report.
-
-## Repair when permitted
-
-Correct assertions, mocks and isolation. Add missing regressions. Require independent evidence for snapshot or golden updates. Leave disputed cases unchanged, state what would resolve them and continue independent fixes.
-
-Run affected checks. If a valid test exposes a production bug, keep the failure and report it separately. Defer cleanup until checks pass.
-
-For explicitly requested suite-wide pruning, pass the full suite to `$prune-tests`. If unavailable, report the gap and limit cleanup to proven duplicates within reviewed behaviors. Verify affected checks pass after cleanup.
-
-## Report
-
-Group fixed and open findings by root cause, highest risk first. Use `[P1] Imperative title — path:line`, explain what escaped, and state the fix or blocker.
-
-- P0 — unsafe to release under any circumstances.
-- P1 — severe false assurance or lost protection for critical behavior.
-- P2 — material defect requiring ordinary corrective work.
-- P3 — smaller, demonstrated maintenance or confidence cost.
-
-With no confirmed defects, begin with `No findings.` Summarize trustworthiness, actual scope and depth, commands, results and residual risks. Distinguish baseline failures, newly exposed bugs and unrun checks.
+Report fixes and open findings by impact, with locations, missed failures and verification gaps.

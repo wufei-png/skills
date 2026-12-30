@@ -4,12 +4,8 @@ description: Remove outdated or redundant documentation while keeping essential 
 disable-model-invocation: true
 ---
 
-# Prune Docs
+Default to documentation changed in this task.
 
-Use the requested scope. By default, edit only documentation changed in the current task.
+Cut repetition and filler. Confirm guidance is obsolete before removing it. Keep essential steps, constraints, compatibility notes, non-obvious rationale and examples that add information.
 
-Ask **what readers would lose** if a passage disappeared. Keep essential steps, constraints, compatibility notes, and the reasons behind non-obvious decisions.
-
-Cut repetition and filler. Verify that guidance is obsolete before removing it. Keep examples that explain something the surrounding text leaves unclear.
-
-Write plainly and concisely in the project's voice. Follow its structure and terminology. Check links and references affected by the edits.
+Match the project's voice, structure and terminology. Check affected links and references.

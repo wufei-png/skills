@@ -4,13 +4,9 @@ description: Implement changes in stages with independent reviews before each co
 disable-model-invocation: true
 ---
 
-# Review-Gated Implementation
+Follow $implement-in-stages with $delegated-change-review. Confirm both are available before editing. Record the initial HEAD and worktree status to exclude unrelated changes.
 
-Load `$implement-in-stages` and `$delegated-change-review` before editing. If either is unavailable, report the missing dependency and stop. Follow the staged workflow with these reviews.
+- Before each stage commit, review the staged diff once against the stage's starting HEAD. Include the stage goal, acceptance criteria, non-goals and check results.
+- After final checks, review the complete task diff once against the initial HEAD.
 
-Record `START_BASE=$(git rev-parse HEAD)` and the initial worktree status to exclude unrelated changes.
-
-- Record `STAGE_BASE=$(git rev-parse HEAD)` before each stage. Before committing, run `$delegated-change-review` once on the inspected staged diff. Supply the stage goal, acceptance criteria, non-goals, `STAGE_BASE` and check results.
-- After the final checks, run `$delegated-change-review` once on the task-related diff from `START_BASE`.
-
-Include the review decisions and any incomplete gates in the implementation report.
+Include review decisions and incomplete reviews in the final report.
