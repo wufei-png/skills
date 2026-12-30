@@ -50,13 +50,17 @@ Base each skill's scope and defaults on real use cases. Leave one-off requiremen
 
 Keep descriptions and default prompts focused on the task and its consequential actions. Leave execution details in the skill body.
 
-Refer to existing skills where their capabilities are needed. State shared instructions once.
+Before adding a skill, try expressing the task with an existing skill and a short prompt. Keep a separate entry point when it changes a recurring decision or action.
+
+Put shared rules in the skill that owns them. A workflow can simply name its dependencies in order. Add instructions only where the handoff matters, such as reusing fresh research, committing fixes before simplification or combining reports. Review the full chain for repeated work.
 
 Write in the order the work happens. Use short, direct sentences. Say what to do and keep only constraints that affect decisions or actions. Let the task determine the length and structure. A few sentences can be a complete skill. Use emphasis sparingly for decision criteria that are easy to overlook.
 
 Put occasional details in `references/` and load them only when relevant. Use `scripts/` for repetitive, error-prone operations.
 
-Read each sentence again. Would removing it change what the model does?
+For each instruction, picture a real request where removing it would change the result. Apply this to required steps and output formats as well as prohibitions. Keep the smallest rule that preserves the intended behavior.
+
+After a substantial rewrite, compare the old and new instructions against representative requests. Check what the agent would do, what it would deliver and where it would stop. For instance, a local PR draft and a published draft PR require different actions.
 
 ## Testing Guidelines
 
