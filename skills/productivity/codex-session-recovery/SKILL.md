@@ -1,6 +1,6 @@
 ---
 name: codex-session-recovery
-description: Find local Codex sessions and provide CLI resume or fork commands. Use Desktop recovery only on explicit request.
+description: Find local Codex sessions and get commands to resume or fork them. Recover Desktop chats only on request.
 disable-model-invocation: true
 ---
 

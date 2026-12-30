@@ -1,7 +1,7 @@
 interface:
   display_name: "Review Loop"
-  short_description: "Bounded delegated review and fix loop"
-  default_prompt: "Use $review-loop to review and fix the current changes."
+  short_description: "Review and fix changes with a new reviewer each round"
+  default_prompt: "Use $review-loop to review and fix these changes with a fresh reviewer each round."
 
 policy:
   allow_implicit_invocation: false

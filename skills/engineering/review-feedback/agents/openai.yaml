@@ -1,7 +1,7 @@
 interface:
   display_name: "Review Feedback"
   short_description: "Check received feedback against the current code"
-  default_prompt: "Use $review-feedback to assess the supplied feedback and recommend what to accept, reject, or defer, with evidence for each claim."
+  default_prompt: "Use $review-feedback to assess each comment against the code and explain your recommendation."
 
 policy:
   allow_implicit_invocation: false

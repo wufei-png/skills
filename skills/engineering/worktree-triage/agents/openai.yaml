@@ -1,7 +1,7 @@
 interface:
   display_name: "Worktree Triage"
   short_description: "Assess unexplained Git changes and recommend next steps"
-  default_prompt: "Use $worktree-triage to assess the current changes and recommend what to commit, fix, discard, or keep."
+  default_prompt: "Use $worktree-triage to explain the uncommitted changes and recommend what to do with each."
 
 policy:
   allow_implicit_invocation: false

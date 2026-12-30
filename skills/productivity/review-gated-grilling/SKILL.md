@@ -1,6 +1,6 @@
 ---
 name: review-gated-grilling
-description: Have an independent reviewer check each question or batch before asking. Requires grilling and the disagreement guide from delegated-change-review.
+description: Have an independent reviewer check each design question before asking the user.
 disable-model-invocation: true
 ---
 

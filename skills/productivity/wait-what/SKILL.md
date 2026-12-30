@@ -1,6 +1,6 @@
 ---
 name: wait-what
-description: Re-explain a point the user did not understand, with the missing context and clear, consistent terms.
+description: Explain an unclear point in simpler terms and fill in missing context.
 disable-model-invocation: true
 ---
 

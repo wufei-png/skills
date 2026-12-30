@@ -1,6 +1,6 @@
 ---
 name: review-gated-implementation
-description: Independently review each authorized stage before committing and review the complete change. Requires implement-in-stages and delegated-change-review.
+description: Implement changes in stages with independent reviews before each commit and after the final stage.
 disable-model-invocation: true
 ---
 

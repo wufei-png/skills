@@ -1,6 +1,6 @@
 ---
 name: suno-preference-analysis
-description: Compare Suno likes, explicit choices and listening notes with clip-linked settings to suggest musical directions and gaps in the available evidence.
+description: Compare listening feedback with Suno settings to identify preferences and suggest what to try next.
 disable-model-invocation: true
 ---
 

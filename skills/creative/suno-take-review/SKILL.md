@@ -1,6 +1,6 @@
 ---
 name: suno-take-review
-description: Assess or compare generated Suno takes using audio or listener feedback. Recommend what to keep and what to change.
+description: Evaluate Suno takes using audio or listener feedback and recommend what to keep or revise.
 disable-model-invocation: true
 ---
 

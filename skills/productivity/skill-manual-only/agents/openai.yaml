@@ -1,7 +1,7 @@
 interface:
   display_name: "Manual-only Skills"
-  short_description: "Set manual-only metadata for selected skills"
-  default_prompt: "Use $skill-manual-only to set and verify host-specific manual-only metadata for the skills I specify, preserving other content and reporting conflicts."
+  short_description: "Disable automatic invocation for selected skills"
+  default_prompt: "Use $skill-manual-only to disable automatic invocation for these skills and verify the settings."
 
 policy:
   allow_implicit_invocation: false

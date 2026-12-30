@@ -1,7 +1,7 @@
 interface:
   display_name: "Code Simplifier"
   short_description: "Simplify changed code without changing behavior"
-  default_prompt: "Use $code-simplifier to simplify the current changes, preserve behavior, and verify the result."
+  default_prompt: "Use $code-simplifier to simplify the changed code and verify that its behavior stays the same."
 
 policy:
   allow_implicit_invocation: false

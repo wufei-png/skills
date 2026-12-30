@@ -1,7 +1,7 @@
 interface:
   display_name: "Game Experience Review"
-  short_description: "Review games through independent player perspectives"
-  default_prompt: "Use $game-experience-review to assess this game's experience with three independent, read-only perspectives, inspect relevant code and evidence, and recommend testable improvements."
+  short_description: "Assess gameplay from multiple player perspectives"
+  default_prompt: "Use $game-experience-review to review this game from three independent perspectives and suggest improvements to test."
 
 policy:
   allow_implicit_invocation: false

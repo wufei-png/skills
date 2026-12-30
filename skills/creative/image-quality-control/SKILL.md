@@ -1,6 +1,6 @@
 ---
 name: image-quality-control
-description: Inspect raster artwork for distracting detail and style drift. Apply targeted corrections only when requested.
+description: Check artwork for distracting details and inconsistent style. Edit only on request.
 disable-model-invocation: true
 ---
 

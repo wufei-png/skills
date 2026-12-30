@@ -1,6 +1,6 @@
 ---
 name: follow-up-pr
-description: Resume an existing GitHub PR from a checkpoint. Identify new feedback, CI and merge blockers, then verify authorized pushes, replies and thread resolutions. Requires review-feedback for assessing comments.
+description: Report new GitHub PR feedback, CI results, and merge blockers since the last checkpoint.
 disable-model-invocation: true
 ---
 

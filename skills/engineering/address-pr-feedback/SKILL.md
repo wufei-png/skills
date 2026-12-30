@@ -1,6 +1,6 @@
 ---
 name: address-pr-feedback
-description: Address GitHub PR feedback, push fixes, reply to reviewers, and resolve threads. Requires review-feedback and karpathy-guidelines.
+description: Address GitHub PR feedback, push fixes, reply to reviewers, and resolve settled threads.
 disable-model-invocation: true
 ---
 

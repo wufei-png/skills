@@ -1,7 +1,7 @@
 interface:
   display_name: "Address PR Feedback"
-  short_description: "Push scoped fixes, reply to reviewers, and resolve threads"
-  default_prompt: "Use $address-pr-feedback to address outstanding feedback on this PR, commit and push fixes, reply to reviewers, and resolve settled threads."
+  short_description: "Push PR fixes, reply to reviewers, and resolve threads"
+  default_prompt: "Use $address-pr-feedback to push verified fixes for this PR, reply to reviewers, and resolve settled threads."
 
 policy:
   allow_implicit_invocation: false

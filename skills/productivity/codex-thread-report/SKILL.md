@@ -1,6 +1,6 @@
 ---
 name: codex-thread-report
-description: Prepare a concise handoff for an existing Codex thread. Send it only on explicit request.
+description: Draft a handoff for an existing Codex thread. Send it only on request.
 disable-model-invocation: true
 ---
 

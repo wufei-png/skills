@@ -1,6 +1,6 @@
 ---
 name: delegated-change-review
-description: Get one independent code review, verify the findings, then fix and test accepted issues.
+description: Get one independent review, then fix and test confirmed issues.
 disable-model-invocation: true
 ---
 

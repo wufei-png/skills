@@ -1,7 +1,7 @@
 interface:
   display_name: "Suno Studio Download"
-  short_description: "Download or resume checked Studio WAV batches"
-  default_prompt: "Use $suno-studio-download to download the selected Suno song links as whole-song WAV files, checking download counters before and after each song."
+  short_description: "Download full songs from Suno Studio as WAV files"
+  default_prompt: "Use $suno-studio-download to download the selected songs as full-length WAV files."
 
 policy:
   allow_implicit_invocation: false

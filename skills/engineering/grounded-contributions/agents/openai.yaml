@@ -1,7 +1,7 @@
 interface:
   display_name: "Grounded Contributions"
   short_description: "Assess whether a change is worth contributing upstream"
-  default_prompt: "Use $grounded-contributions to assess this contribution and recommend a next step based on the evidence."
+  default_prompt: "Use $grounded-contributions to assess whether this change is worth contributing upstream."
 
 policy:
   allow_implicit_invocation: false

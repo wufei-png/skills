@@ -1,6 +1,6 @@
 ---
 name: review-loop
-description: Run a bounded review and fix loop with a fresh reviewer each round. Requires delegated-change-review.
+description: Review and fix changes with a fresh reviewer each round. The default limit is three rounds.
 license: MIT-0
 disable-model-invocation: true
 ---

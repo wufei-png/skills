@@ -1,6 +1,6 @@
 ---
 name: suno-music-explorer
-description: Explore musical directions from a blank or bounded brief through authorized Suno trials, listening and human selection. Requires suno-create.
+description: Generate and compare Suno takes within the approved budget to explore musical directions. Requires suno-create.
 disable-model-invocation: true
 ---
 

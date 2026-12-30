@@ -1,7 +1,7 @@
 interface:
   display_name: "Grilling"
-  short_description: "Clarify decisions through genuine tradeoffs"
-  default_prompt: "Use $grilling to resolve this decision through dependency-ordered questions."
+  short_description: "Clarify design tradeoffs through focused questions"
+  default_prompt: "Use $grilling to ask about unresolved tradeoffs and confirm the design."
 
 policy:
   allow_implicit_invocation: false

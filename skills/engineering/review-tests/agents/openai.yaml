@@ -1,7 +1,7 @@
 interface:
   display_name: "Review Tests"
   short_description: "Review tests and fix confirmed defects"
-  default_prompt: "Use $review-tests to review tests and fix confirmed test defects."
+  default_prompt: "Use $review-tests to check these tests and fix confirmed defects."
 
 policy:
   allow_implicit_invocation: false

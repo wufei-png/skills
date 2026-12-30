@@ -1,6 +1,6 @@
 ---
 name: discover-upstream-contributions
-description: Find, verify, and rank upstream contribution opportunities from real usage, open issues, project plans, and code. Produce a Markdown shortlist. Requires grounded-contributions.
+description: Investigate a repository and rank upstream contributions by evidence of user need and project fit.
 disable-model-invocation: true
 ---
 

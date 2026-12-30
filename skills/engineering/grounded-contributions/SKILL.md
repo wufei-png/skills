@@ -1,6 +1,6 @@
 ---
 name: grounded-contributions
-description: Assess upstream contribution opportunities and guide implementation and review based on user needs, project conventions, and maintenance cost.
+description: Assess whether an upstream contribution meets a user need, fits the project, and justifies its maintenance cost.
 disable-model-invocation: true
 ---
 

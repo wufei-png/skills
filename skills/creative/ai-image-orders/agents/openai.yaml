@@ -1,7 +1,7 @@
 interface:
   display_name: "AI Image Orders"
-  short_description: "Find and follow up on AI image commissions"
-  default_prompt: "Use $ai-image-orders to find new AI image commissions and summarize new buyer replies for review."
+  short_description: "Find AI image commissions and draft replies"
+  default_prompt: "Use $ai-image-orders to find AI image commissions and summarize buyer replies."
 
 policy:
   allow_implicit_invocation: false

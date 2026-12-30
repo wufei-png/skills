@@ -1,7 +1,7 @@
 interface:
   display_name: "Follow Up on a PR"
-  short_description: "Resume a PR and verify feedback, checks and delivery"
-  default_prompt: "Use $follow-up-pr to check this PR since the last checkpoint. Report new feedback, CI and merge blockers, who can act next and a fresh checkpoint. Keep this pass read-only."
+  short_description: "Catch up on PR feedback, CI, and merge blockers"
+  default_prompt: "Use $follow-up-pr to report what changed on this PR since the last checkpoint and who can act next."
 
 policy:
   allow_implicit_invocation: false

@@ -1,6 +1,6 @@
 ---
 name: create-github-pr
-description: Prepare a GitHub PR locally from committed changes and verification evidence. Publish a draft or ready PR only on request.
+description: Draft a GitHub PR from existing commits. Publish only on request.
 disable-model-invocation: true
 ---
 

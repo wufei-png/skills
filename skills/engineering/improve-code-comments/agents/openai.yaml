@@ -1,7 +1,7 @@
 interface:
   display_name: "Improve Code Comments"
-  short_description: "Audit and improve code comments only"
-  default_prompt: "Use $improve-code-comments to audit the selected comments and suggest focused improvements."
+  short_description: "Review code comments and revise them on request"
+  default_prompt: "Use $improve-code-comments to review these comments and suggest improvements."
 
 policy:
   allow_implicit_invocation: false

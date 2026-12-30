@@ -1,6 +1,6 @@
 ---
 name: improve-code-comments
-description: Audit comments, docstrings and TODOs without editing, or make requested comment-only improvements.
+description: Audit comments, docstrings, and TODOs. Make comment-only edits on request.
 disable-model-invocation: true
 ---
 

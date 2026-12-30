@@ -1,6 +1,6 @@
 ---
 name: skill-manual-only
-description: Set and verify manual-only invocation for selected skills. Preserve unrelated metadata and report conflicts.
+description: Require explicit invocation for selected skills and verify the settings.
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: worktree-triage
-description: Determine why uncommitted changes exist and what to commit, fix, discard, or keep. Uses commit-by-intent for commits.
+description: Trace unexplained Git changes and recommend what to commit, fix, discard, or keep.
 disable-model-invocation: true
 ---
 

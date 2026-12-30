@@ -1,6 +1,6 @@
 ---
 name: prune-docs
-description: Trim redundant or outdated documentation while preserving what readers need to use and maintain the project.
+description: Remove outdated or redundant documentation while keeping essential guidance.
 disable-model-invocation: true
 ---
 

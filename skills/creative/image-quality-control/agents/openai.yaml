@@ -1,7 +1,7 @@
 interface:
   display_name: "Image Quality Control"
-  short_description: "Review generated image quality"
-  default_prompt: "Use $image-quality-control to review the raster artwork and suggest or apply authorized targeted corrections."
+  short_description: "Check artwork for visual distractions and style drift"
+  default_prompt: "Use $image-quality-control to review this artwork and suggest corrections."
 
 policy:
   allow_implicit_invocation: false

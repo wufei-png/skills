@@ -1,6 +1,6 @@
 ---
 name: suno-archive-organizer
-description: Plan, build or verify an offline Suno archive with album and take groups, deduplicated assets and SHA-256 checks.
+description: Plan, build, or verify an offline Suno archive organized by album and take.
 disable-model-invocation: true
 ---
 

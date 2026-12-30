@@ -1,7 +1,7 @@
 interface:
   display_name: "Docs Context Curator"
-  short_description: "Curate current docs and searchable project history"
-  default_prompt: "Use $docs-context-curator to organize this project's documentation for focused reading while preserving discoverable history."
+  short_description: "Organize current docs and preserve project history"
+  default_prompt: "Use $docs-context-curator to make current guidance easy to find and keep older docs searchable."
 
 policy:
   allow_implicit_invocation: false

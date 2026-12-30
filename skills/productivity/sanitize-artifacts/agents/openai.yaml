@@ -1,7 +1,7 @@
 interface:
   display_name: "Sanitize Artifacts"
-  short_description: "Remove production residue from deliverable artifacts"
-  default_prompt: "Use $sanitize-artifacts to prepare this artifact for delivery without exposing production residue."
+  short_description: "Remove internal notes and chat traces from deliverables"
+  default_prompt: "Use $sanitize-artifacts to remove internal notes and chat traces from these deliverables."
 
 policy:
   allow_implicit_invocation: false

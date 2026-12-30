@@ -1,6 +1,6 @@
 ---
 name: commit-by-intent
-description: Group existing Git changes by intent and commit each group separately.
+description: Split existing Git changes into focused commits.
 disable-model-invocation: true
 ---
 

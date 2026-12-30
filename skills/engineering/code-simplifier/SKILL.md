@@ -1,6 +1,6 @@
 ---
 name: code-simplifier
-description: Simplify recently changed code without changing behavior. For a smaller PR, test which parts of the diff can be removed.
+description: Simplify changed code while preserving behavior.
 disable-model-invocation: true
 ---
 

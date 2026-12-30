@@ -1,7 +1,7 @@
 interface:
   display_name: "Review-Gated Grilling"
-  short_description: "Gate user questions through independent agent review"
-  default_prompt: "Use $review-gated-grilling to resolve this decision through independently reviewed questions."
+  short_description: "Get an independent review of each design question"
+  default_prompt: "Use $review-gated-grilling to have a reviewer check each question before asking me about design tradeoffs."
 
 policy:
   allow_implicit_invocation: false

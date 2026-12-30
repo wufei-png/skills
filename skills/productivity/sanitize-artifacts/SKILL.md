@@ -1,6 +1,6 @@
 ---
 name: sanitize-artifacts
-description: Remove production notes and chat residue from selected deliverables while preserving audience needs, attribution and behavior.
+description: Remove internal notes and chat excerpts from deliverables while preserving attribution and functionality.
 disable-model-invocation: true
 ---
 

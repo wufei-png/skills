@@ -1,6 +1,6 @@
 ---
 name: opencode-session-toolkit
-description: Search, inspect or export local sessions from the legacy OpenCode SQLite schema and diagnose compatibility.
+description: Search, inspect, or export local OpenCode sessions from legacy SQLite databases.
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: codex-native-scheduler
-description: Manage scheduled Codex CLI runs on macOS, Linux or Windows. Queue prompts in existing chats on macOS or Linux.
+description: Schedule Codex CLI runs on macOS, Linux, or Windows, or queue prompts in existing chats on macOS and Linux.
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: codex-chat-dispatch
-description: Send an authorized message to a new or existing Codex Desktop chat and verify delivery, project and effective settings.
+description: Send a message to a new or existing Codex Desktop chat and verify delivery.
 disable-model-invocation: true
 ---
 

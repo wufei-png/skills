@@ -1,6 +1,6 @@
 ---
 name: ai-image-orders
-description: Shortlist Upwork and Xiaohongshu image commissions, review user-supplied Xianyu leads, check replies and draft outreach.
+description: Find AI image commissions on Upwork and Xiaohongshu, assess supplied Xianyu leads, and draft replies.
 disable-model-invocation: true
 ---
 

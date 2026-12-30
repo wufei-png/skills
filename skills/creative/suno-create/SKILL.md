@@ -1,6 +1,6 @@
 ---
 name: suno-create
-description: Submit approved Suno songs or resume a serial batch with receipt and spend checks. Prefer official Suno MCP.
+description: Submit approved songs to Suno or resume a batch, checking receipts and credit use.
 disable-model-invocation: true
 ---
 

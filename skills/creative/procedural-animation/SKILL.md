@@ -1,6 +1,6 @@
 ---
 name: procedural-animation
-description: Design, implement or review code-driven motion for illustrations, animated sequences and music videos. Match actions to story beats, compare preview frames and apply shot-level feedback.
+description: Design, implement, or review code-driven animation for illustrations and music videos.
 disable-model-invocation: true
 ---
 

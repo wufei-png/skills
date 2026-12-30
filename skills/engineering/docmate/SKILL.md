@@ -1,6 +1,6 @@
 ---
 name: docmate
-description: "Project documentation QA. Verify stale or implementation-sensitive claims against code, report documentation gaps and repair authorized gaps via pull request or merge request."
+description: "Answer questions about project documentation, check claims against code, and fix gaps on request."
 disable-model-invocation: true
 ---
 

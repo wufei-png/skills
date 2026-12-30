@@ -1,6 +1,6 @@
 ---
 name: prune-tests
-description: Remove redundant tests and simplify shared setup while preserving coverage of critical behavior and regressions.
+description: Remove redundant tests and simplify setup while preserving critical regression coverage.
 license: MIT
 disable-model-invocation: true
 ---

@@ -1,6 +1,6 @@
 ---
 name: review-feedback
-description: Evaluate existing review comments from pasted text, reports or GitHub links against current code. Recommend a disposition for each claim and fix accepted items only when authorized.
+description: Check review comments against the code and recommend what to accept, reject, or defer. Apply fixes only on request.
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: reference-image-prompt
-description: Develop prompts from reference images and, when requested, test and refine them using generated or supplied images.
+description: Write prompts from reference images. Generate test images and refine the prompt on request.
 disable-model-invocation: true
 ---
 

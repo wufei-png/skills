@@ -1,6 +1,6 @@
 ---
 name: godot-silent-review
-description: Inspect Godot Web screenshots and keyframes without opening desktop windows. Requires a compatible project capture runner.
+description: Review Godot screenshots and keyframes without opening desktop windows. Requires a Web capture runner.
 disable-model-invocation: true
 ---
 

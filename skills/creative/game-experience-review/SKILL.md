@@ -1,6 +1,6 @@
 ---
 name: game-experience-review
-description: Review player experience, plan a playtest or compare builds using independent, code-informed perspectives and existing project evidence.
+description: Assess the player experience, plan a playtest, or compare builds from independent perspectives.
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: review-tests
-description: Fix confirmed test defects, fill regression gaps, and consolidate proven duplicates. Request a read-only review for findings without edits.
+description: Fix test defects, fill regression gaps, and merge duplicate tests. Skip edits on request.
 disable-model-invocation: true
 ---
 

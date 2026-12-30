@@ -1,6 +1,6 @@
 ---
 name: docs-context-curator
-description: Organize project docs so current guidance is easy to find and historical evidence remains searchable. Check references when moving material.
+description: Organize project docs so readers can find current guidance and trace past decisions.
 disable-model-invocation: true
 ---
 

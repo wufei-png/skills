@@ -1,6 +1,6 @@
 ---
 name: disk-cleanup
-description: Find what uses disk space and reclaim space when requested. Uses cleanup-merged-worktrees for merged Git worktrees.
+description: Identify what takes up disk space and remove files only on request.
 disable-model-invocation: true
 ---
 

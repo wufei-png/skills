@@ -1,6 +1,6 @@
 interface:
   display_name: "Implement in Stages"
-  short_description: "Implement changes through committed stages"
+  short_description: "Implement, verify, and commit changes in stages"
   default_prompt: "Use $implement-in-stages to implement this change in focused, verified commits."
 
 policy:

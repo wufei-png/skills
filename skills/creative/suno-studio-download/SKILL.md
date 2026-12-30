@@ -1,6 +1,6 @@
 ---
 name: suno-studio-download
-description: On explicit request, download selected whole songs as Suno Studio WAVs and stop if account counters change.
+description: Download full songs from Suno Studio as WAV files. Stop if download or credit counts change.
 disable-model-invocation: true
 ---
 

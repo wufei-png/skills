@@ -1,7 +1,7 @@
 interface:
   display_name: "Review-Gated Implementation"
-  short_description: "Review each stage and the complete change"
-  default_prompt: "Use $review-gated-implementation to implement this change, independently review each stage before committing, and review the final result."
+  short_description: "Implement in stages with independent reviews"
+  default_prompt: "Use $review-gated-implementation to implement this change with independent reviews before each stage commit and on the full change."
 
 policy:
   allow_implicit_invocation: false

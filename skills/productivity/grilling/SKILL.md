@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: Resolve a plan, decision, or idea through dependency-ordered questions about genuine tradeoffs, then confirm the design before implementation.
+description: Clarify design tradeoffs through questions and confirm the plan before implementation.
 disable-model-invocation: true
 ---
 

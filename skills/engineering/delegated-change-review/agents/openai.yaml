@@ -1,7 +1,7 @@
 interface:
   display_name: "Delegated Change Review"
-  short_description: "Delegate review, verify findings, fix, and test"
-  default_prompt: "Use $delegated-change-review to review this change and fix confirmed issues."
+  short_description: "Delegate one review and fix confirmed issues"
+  default_prompt: "Use $delegated-change-review to get an independent review of this change and fix confirmed issues."
 
 policy:
   allow_implicit_invocation: false

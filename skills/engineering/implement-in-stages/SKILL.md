@@ -1,6 +1,6 @@
 ---
 name: implement-in-stages
-description: Implement an authorized change in dependency order, verifying and committing each stage locally.
+description: Implement a change in dependency order, verifying and committing each stage locally.
 disable-model-invocation: true
 ---
 
