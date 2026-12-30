@@ -1,6 +1,6 @@
 # Advanced read-only queries
 
-Use this reference only when the bundled CLI cannot answer the question. Inspect `references/schema.md` and the live schema first.
+Inspect [schema conventions](schema.md) and the live schema first.
 
 ## Guardrails
 
@@ -95,8 +95,6 @@ sqlite3 -readonly -header -column "$DB_PATH" \
    WHERE m.id IS NULL;"
 ```
 
-Report findings; do not repair the OpenCode database.
-
 ## Query-plan diagnosis
 
 ```bash
@@ -108,4 +106,4 @@ sqlite3 -readonly "$DB_PATH" \
    ORDER BY time_created, id;"
 ```
 
-Compare the plan with `./scripts/opencode_sessions.py schema --table message`. Do not create indexes in the live database.
+Compare the plan with `./scripts/opencode_sessions.py schema --table message`.

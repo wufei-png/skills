@@ -6,13 +6,12 @@ disable-model-invocation: true
 
 # Manual-only Skills
 
-For the skills the user specifies, create or update these YAML boolean fields without duplicate keys:
+Inspect `SKILL.md` and `agents/openai.yaml` before editing. If either has invalid YAML, duplicate keys or an invalid mapping, report the issue and leave both unchanged.
 
-- In the `SKILL.md` frontmatter: `disable-model-invocation: true`.
-- In `agents/openai.yaml`, under `policy`: `allow_implicit_invocation: false`.
+Set `disable-model-invocation: true` in the frontmatter and `allow_implicit_invocation: false` under `policy` in the agent metadata. Use YAML booleans.
 
-These fields control implicit invocation only in hosts that support them. Report conflicts without changing them, such as `user-invocable: false` for Claude Code or VS Code, or `metadata.opencode/autoinvoke: true` for OpenCode 2.
+Report conflicts without changing them, such as `user-invocable: false` for Claude Code or VS Code, or `metadata.opencode/autoinvoke: true` for OpenCode 2.
 
 For skills bundled with or intended for OpenAI plugins, keep non-empty `interface.display_name` and `interface.short_description` strings in `agents/openai.yaml`. Fill missing or invalid fields from non-empty frontmatter or metadata values (including `metadata.short-description`), then fall back to `name` and `description`. Report any field that remains unresolved.
 
-Preserve all other fields and content. Inspect both files before editing; if either has invalid YAML, duplicate keys, or a required mapping with the wrong type, report the issue and leave both unchanged. Verify the parsed booleans and absence of duplicate keys; report verification results, changed paths, and conflicts. Claim host behavior only if tested.
+Preserve unrelated content. Verify the booleans and key uniqueness. Report changes and conflicts. Distinguish metadata checks from tested host behavior.

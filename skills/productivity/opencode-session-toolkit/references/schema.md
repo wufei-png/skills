@@ -44,6 +44,6 @@ sqlite3 -readonly "$DB_PATH" ".indexes session"
 - A date-only `--end` includes the whole local calendar day.
 - `message.data` and `part.data` are JSON text. Payload shapes vary by OpenCode version and part type.
 - Join sessions to projects with `session.project_id = project.id` when `project` is available.
-- Order messages by `(time_created, id)` and parts within each message by `(time_created, id)`. Do not rely on a join order that can interleave equal-timestamp messages.
+- Order messages by `(time_created, id)` and parts within each message by `(time_created, id)`.
 
-If a required column is absent, stop and report the `doctor` output. Do not guess an old or future schema and do not mutate the database to make it fit.
+If a required column is absent, stop and report the `doctor` output.

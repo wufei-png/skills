@@ -9,7 +9,7 @@ disable-model-invocation: true
 ## Safety
 
 - Read local Codex transcripts and the session index only. Compressed rollouts (`.jsonl.zst`) need Python 3.14+ with `compression.zstd` or the `zstd` CLI. Report unreadable files as gaps in coverage.
-- Exclude archives and subagents unless requested. Show at most short prompt snippets unless the user requests more.
+- By default, exclude archives and subagents and limit excerpts to short prompt snippets.
 - Never edit `$CODEX_HOME`, SQLite-backed state, rollout files, or provider or account metadata. Never copy or import JSONL into live Codex state.
 
 ## Find sessions
@@ -25,8 +25,8 @@ python3 "<skill-directory>/scripts/scan_codex_sessions.py" \
 
 Filter by project, date, or query. See `--help` for optional fields and filters. Use JSON for downstream tools.
 
-Report matching sessions with their names, IDs, locations, times, status, match reasons and recovery commands. Index-only results have unknown archive status. Scores rank matches within a search. If nothing matches, report the filters and suggest which to relax.
+Give the resume or fork command and enough context to identify each match. Index-only results have unknown archive status. Scores rank matches within a search. If nothing matches, report the filters and suggest which to relax.
 
 ## Desktop visibility
 
-Use CLI recovery by default. Create or manage Desktop threads only for explicit visibility requests. When the requested session is unique or user-selected, follow [Desktop visibility](references/desktop.md). If the session is ambiguous, ask the user to choose.
+For explicit [Desktop visibility](references/desktop.md) requests, resolve ambiguous matches with the user first.

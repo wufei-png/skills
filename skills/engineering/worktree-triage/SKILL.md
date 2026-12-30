@@ -4,10 +4,6 @@ description: Trace unexplained Git changes and recommend what to commit, fix, di
 disable-model-invocation: true
 ---
 
-# Worktree Triage
+Infer intent from the code, Git history and relevant session notes. Group changes by purpose and recommend what to commit, fix, discard or leave in place.
 
-Use the code, commit history, and relevant session notes to infer the intent behind each change. Check what still serves a purpose, what has been superseded, and what remains unfinished.
-
-Group changes by intent and explain which to commit as is, fix before committing, discard, or leave in place.
-
-When asked to organize the working tree, act on clear decisions and use `$commit-by-intent` for commits. Discard uncommitted work only with explicit permission.
+When asked to organize the tree, act on clear decisions and follow $commit-by-intent for commits. Discard uncommitted work only with explicit permission.
