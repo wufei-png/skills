@@ -1,18 +1,17 @@
-请在 <仓库和目标分支> 解决 <一个可观察的问题>。本次做到 <已获授权的最后一步>。
+Implement <one observable outcome> in <repository> on <target branch> at <base SHA>. Stop after <last authorized action>.
 
-## 复现与验收
+## Reproduction and acceptance
 
-基于 <已核对的版本、运行环境及必要输入> 复现 <现象>。已有证据覆盖 <范围>，还需验证 <缺口>。
-用相同输入对比基线与候选，确认 <预期结果>，并验证 <不应改变的行为>。保留 <实现边界和上游约定>。
+Reproduce <current behavior> with <environment, inputs and steps>. <Evidence> confirms <known facts>. Verify <open question>.
 
-实现时遵循 $karpathy-guidelines，用 $code-simplifier 精简代码。参考 $prune-docs 和 $prune-tests，只保留本次改动所需的文档和关键回归测试。
+Follow $karpathy-guidelines and respect <project constraints>. Simplify the implementation with $code-simplifier. Use $prune-docs and $prune-tests to keep only essential documentation and critical regression coverage for this change.
 
-## 审查与交付
+Run <checks> on the baseline and the revised version with the same inputs. Confirm <expected result> and verify that <existing behavior> remains unchanged.
 
-按授权选用并填入范围。可用 $simplify-changes 替代上面的四个 Skill。简单改动自审，复杂改动独立审查，二选一。新增大量测试时用 `$review-tests` 检查受影响的测试，未授权修改时注明只读。需要交付 PR 时只选一种方式。
+## Review and delivery
 
-- 用 $review-agent 自审 <关键路径>。
-- 用 $delegated-change-review 审查 <改动范围>。
-- 用 $review-tests 检查 <测试范围>。
-- 用 $create-github-pr 准备本地草稿。
-- 用 $create-github-pr 推送到 <来源仓库和分支>，向 <上游仓库和目标分支> 创建 <Draft 或正式 PR>。
+Review <scope> with $review-agent for simple changes or $delegated-change-review for complex ones.
+
+Use $review-tests to check <test changes>.
+
+Use $create-github-pr to <prepare a local draft | publish a draft PR | open a PR for review> from <source> to <target>.
