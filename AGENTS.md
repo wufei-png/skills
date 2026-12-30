@@ -48,7 +48,7 @@ Assume the model knows the domain and standard procedures. Keep only instruction
 
 Base each skill's scope and defaults on real use cases. Leave one-off requirements in the user's prompt. Rely on clear authorization already given. Remove requests for clarification or confirmation when the model can decide independently.
 
-Keep descriptions and default prompts focused on the task and its consequential actions. Leave execution details in the skill body.
+Keep descriptions and default prompts focused on the task and its consequential actions. Leave execution details in the skill body. Use English for shared skills. Keep instructions, interface text and templates in the same language for each locale. Write templates as finished prompts with placeholders for task details.
 
 Before adding a skill, try expressing the task with an existing skill and a short prompt. Keep a separate entry point when it changes a recurring decision or action.
 
