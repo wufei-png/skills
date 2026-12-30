@@ -1,0 +1,7 @@
+interface:
+  display_name: "Prepare Artifacts (Chinese)"
+  short_description: "Polish Chinese prose and remove internal notes"
+  default_prompt: "Use $prepare-artifacts-cn to polish the Chinese prose and remove internal notes and chat traces."
+
+policy:
+  allow_implicit_invocation: false

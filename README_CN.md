@@ -100,6 +100,33 @@ npx skills@latest add wufei-png/skills \
   -g -y --agent codex
 ```
 
+按场景安装组合入口及其依赖。两个审查入口都需要宿主提供 `review-agent`。
+
+```bash
+npx skills@latest add wufei-png/skills \
+  --skill review-and-simplify --skill delegated-change-review-and-simplify \
+  --skill delegated-change-review --skill commit-by-intent --skill simplify-changes \
+  --skill karpathy-guidelines --skill code-simplifier --skill prune-docs --skill prune-tests \
+  -g -y --agent codex
+
+npx skills@latest add wufei-png/skills \
+  --skill prepare-pr --skill commit-by-intent --skill create-github-pr \
+  -g -y --agent codex
+
+npx skills@latest add wufei-png/skills \
+  --skill plan-contributions --skill discover-upstream-contributions --skill grounded-contributions \
+  --skill plan-upstream-contributions \
+  -g -y --agent codex
+
+npx skills@latest add wufei-png/skills \
+  --skill grill-and-implement --skill grilling --skill implement-in-stages \
+  -g -y --agent codex
+
+npx skills@latest add wufei-png/skills \
+  --skill refine-image-prompt --skill reference-image-prompt --skill image-quality-control \
+  -g -y --agent codex
+```
+
 将交付物整理入口与 `sanitize-artifacts` 一起安装。两个入口均需要另行安装外部 skill `anti-defensive-writing`，英文版还需 `humanizer`，中文版还需 `humanizer-zh`。
 
 ```bash
@@ -153,6 +180,18 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 
 ## Skill 索引
 
+### Workflows
+
+- [`prepare-artifacts`](./skills/workflows/prepare-artifacts/SKILL.md) — 组合 `anti-defensive-writing`、`humanizer` 和 `sanitize-artifacts`，整理英文交付物。
+- [`prepare-artifacts-cn`](./skills/workflows/prepare-artifacts-cn/SKILL.md) — 组合 `anti-defensive-writing`、`humanizer-zh` 和 `sanitize-artifacts`，整理中文交付物。
+- [`simplify-changes`](./skills/workflows/simplify-changes/SKILL.md) — 精简本次代码、文档和测试。依赖 `karpathy-guidelines`、`code-simplifier`、`prune-docs` 和 `prune-tests`。
+- [`review-and-simplify`](./skills/workflows/review-and-simplify/SKILL.md) — 主 Agent 审查 PR、MR 或本地改动，按意图提交已验证的修复，再精简。
+- [`delegated-change-review-and-simplify`](./skills/workflows/delegated-change-review-and-simplify/SKILL.md) — 委派一次独立审查，按意图提交已验证的修复，再精简 PR、MR 或本地改动。
+- [`plan-contributions`](./skills/workflows/plan-contributions/SKILL.md) — 从上游调研到贡献索引和独立任务提示词。
+- [`grill-and-implement`](./skills/workflows/grill-and-implement/SKILL.md) — 厘清设计取舍，再分阶段实施、验证并在本地提交。
+- [`refine-image-prompt`](./skills/workflows/refine-image-prompt/SKILL.md) — 对照参考图和实际样图，定位偏差并修改提示词。
+- [`prepare-pr`](./skills/workflows/prepare-pr/SKILL.md) — 按意图提交待交付的改动，起草 GitHub PR。
+
 ### Productivity
 
 - [`wait-what`](./skills/productivity/wait-what/SKILL.md) — 沿用当前对话的主要语言，补上背景，重新解释没看懂的内容。
@@ -165,8 +204,6 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`opencode-session-toolkit`](./skills/productivity/opencode-session-toolkit/SKILL.md) — 检查、搜索、诊断及导出旧版 OpenCode SQLite 结构中的本地会话。
 - [`disk-cleanup`](./skills/productivity/disk-cleanup/SKILL.md) — 分析磁盘占用，按需回收空间。清理已合并的工作树时使用 `cleanup-merged-worktrees`。
 - [`sanitize-artifacts`](./skills/productivity/sanitize-artifacts/SKILL.md) — 清除已选交付物中的提示词、对话和生产过程残留，同时保留受众需要的实质信息。
-- [`prepare-artifacts`](./skills/productivity/prepare-artifacts/SKILL.md) — 组合 `anti-defensive-writing`、`humanizer` 和 `sanitize-artifacts`，整理英文交付物。
-- [`prepare-artifacts-cn`](./skills/productivity/prepare-artifacts-cn/SKILL.md) — 组合 `anti-defensive-writing`、`humanizer-zh` 和 `sanitize-artifacts`，整理中文交付物。
 - [`skill-manual-only`](./skills/productivity/skill-manual-only/SKILL.md) — 设置并核验指定 skill 的宿主手动调用配置，报告冲突，并在需要时补齐 OpenAI 插件界面字段。
 
 ### Engineering
@@ -184,7 +221,6 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`improve-code-comments`](./skills/engineering/improve-code-comments/SKILL.md) — 在不修改可执行代码的前提下审查和改进注释与 docstring。
 - [`karpathy-guidelines`](./skills/engineering/karpathy-guidelines/SKILL.md) — 编码前明确假设，保持方案简单，只修改必要内容，并定义可验证的目标。
 - [`code-simplifier`](./skills/engineering/code-simplifier/SKILL.md) — 简化本次代码，保留可观察行为。明确要求收窄 PR 时再逐项验证能否移除。
-- [`simplify-changes`](./skills/engineering/simplify-changes/SKILL.md) — 精简本次代码、文档和测试。依赖 `karpathy-guidelines`、`code-simplifier`、`prune-docs` 和 `prune-tests`。
 - [`review-feedback`](./skills/engineering/review-feedback/SKILL.md) — 核实已有评审意见、报告或 GitHub 反馈。默认给出逐项裁决和建议，有授权时再修复采纳项。
 - [`address-pr-feedback`](./skills/engineering/address-pr-feedback/SKILL.md) — 处理待办审核意见，推送修复并回复审核者。依赖 `review-feedback` 和 `karpathy-guidelines`。
 - [`resolve-pr-conflicts`](./skills/engineering/resolve-pr-conflicts/SKILL.md) — 解决 GitHub PR 或 GitLab MR 的合并冲突，验证并推送，按需更新描述。

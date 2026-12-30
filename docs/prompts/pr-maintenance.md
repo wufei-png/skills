@@ -42,7 +42,13 @@
 ## 由主会话审查一个 PR
 
 ```text
-由你审查 <PR 链接>，不委派。在 <工作树> 修复明确的问题，用 $code-simplifier 收窄改动。只交付本地差异，存疑项交给我。
+用 $review-and-simplify 在 <工作树> 审查并精简 <PR 或 MR 链接>。存疑项交给我。
+```
+
+## 独立审查并精简
+
+```text
+用 $delegated-change-review-and-simplify 审查并精简 <PR 或 MR 链接>。不推送。
 ```
 
 ## 精简代码和测试后推送
@@ -70,4 +76,4 @@
 对 <PR 列表> 逐个在对应工作树用 $delegated-change-review 审查。跳过受阻项，继续其他 PR。逐项交付本地差异和英文正文草稿，不提交、不发布。
 ```
 
-仓库提供 [code-simplifier](../../skills/engineering/code-simplifier/SKILL.md) 和 [delegated-change-review](../../skills/engineering/delegated-change-review/SKILL.md)。其余工具按本机安装情况选用。
+仓库提供 [code-simplifier](../../skills/engineering/code-simplifier/SKILL.md) 和 [delegated-change-review](../../skills/engineering/delegated-change-review/SKILL.md)。组合入口及依赖见[安装说明](../../README_CN.md)。

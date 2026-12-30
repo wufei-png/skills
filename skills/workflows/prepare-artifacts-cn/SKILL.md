@@ -1,6 +1,6 @@
 ---
 name: prepare-artifacts-cn
-description: Prepare deliverables for their intended audience with clear, natural Chinese prose and clean artifacts.
+description: Polish Chinese deliverables and remove internal notes and chat traces.
 disable-model-invocation: true
 ---
 

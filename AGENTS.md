@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-Installable skills live in `skills/productivity/`, `skills/engineering/`, and `skills/creative/`. Each skill directory contains a `SKILL.md` entrypoint and an `agents/openai.yaml` metadata file. Add local fixtures only as needed. Python regression suites are grouped by product under `tests/<skill-name>/`. `docs/archive/` preserves upstream or historical documentation, while `README.md` and `README_CN.md` are the current catalog. Keep license provenance in `LICENSES/`.
+Installable skills live in `skills/productivity/`, `skills/engineering/`, `skills/creative/`, and `skills/workflows/`. Put entry points that only combine other skills in `workflows/`. Keep domain rules, scripts, and references with the skill that owns them. Each skill directory contains a `SKILL.md` entrypoint and an `agents/openai.yaml` metadata file. Add local fixtures only as needed. Python regression suites are grouped by product under `tests/<skill-name>/`. `docs/archive/` preserves upstream or historical documentation, while `README.md` and `README_CN.md` are the current catalog. Keep license provenance in `LICENSES/`.
 
 ## Build, Test, and Development Commands
 

@@ -318,6 +318,19 @@ class SkillRepositoryContractTest(unittest.TestCase):
 
     def test_workflows_and_install_examples_include_required_companions(self) -> None:
         companions = {
+            "review-and-simplify": {"commit-by-intent", "simplify-changes"},
+            "delegated-change-review-and-simplify": {
+                "delegated-change-review",
+                "commit-by-intent",
+                "simplify-changes",
+            },
+            "plan-contributions": {
+                "discover-upstream-contributions",
+                "plan-upstream-contributions",
+            },
+            "grill-and-implement": {"grilling", "implement-in-stages"},
+            "refine-image-prompt": {"reference-image-prompt", "image-quality-control"},
+            "prepare-pr": {"commit-by-intent", "create-github-pr"},
             "address-pr-feedback": {"review-feedback", "karpathy-guidelines"},
             "discover-upstream-contributions": {"grounded-contributions"},
             "review-gated-grilling": {"grilling", "delegated-change-review"},
@@ -340,7 +353,11 @@ class SkillRepositoryContractTest(unittest.TestCase):
             with self.subTest(skill=name):
                 (entry,) = SKILLS_ROOT.glob(f"*/{name}/SKILL.md")
                 body = entry.read_text().split("---", 2)[2]
-                self.assertLessEqual(required, set(re.findall(r"\$([\w-]+)", body)))
+                references = set(re.findall(r"\$([\w-]+)", body))
+                if entry.parent.parent.name == "workflows":
+                    self.assertEqual(required, references & EXPECTED_SKILLS)
+                else:
+                    self.assertLessEqual(required, references)
         for readme in ("README.md", "README_CN.md"):
             text = (ROOT / readme).read_text(encoding="utf-8")
             commands = [
@@ -351,7 +368,15 @@ class SkillRepositoryContractTest(unittest.TestCase):
             ]
             for name, required in companions.items():
                 with self.subTest(readme=readme, skill=name):
-                    self.assertIn({name, *required}, commands)
+                    bundle = {name}
+                    pending = set(required)
+                    while pending:
+                        dependency = pending.pop()
+                        bundle.add(dependency)
+                        pending.update(set(companions.get(dependency, ())) - bundle)
+                    self.assertTrue(
+                        any(bundle <= command for command in commands), bundle
+                    )
 
     def test_manual_evaluation_cases_reference_real_fixtures(self) -> None:
         manifests = sorted(ROOT.glob("tests/**/cases.json"))

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Plan Contributions"
+  short_description: "Find and plan upstream contributions"
+  default_prompt: "Use $plan-contributions to find contributions to this repository, rank them, and write a prompt for each."
+
+policy:
+  allow_implicit_invocation: false

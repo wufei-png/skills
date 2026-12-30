@@ -1,0 +1,7 @@
+interface:
+  display_name: "Review and Simplify"
+  short_description: "Review the change yourself, commit fixes, then simplify"
+  default_prompt: "Use $review-and-simplify to review this change yourself, commit verified fixes, then simplify the full change."
+
+policy:
+  allow_implicit_invocation: false

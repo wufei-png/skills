@@ -1,0 +1,7 @@
+interface:
+  display_name: "Delegated Change Review and Simplify"
+  short_description: "Delegate the review, commit fixes, then simplify"
+  default_prompt: "Use $delegated-change-review-and-simplify to get an independent review, commit verified fixes, then simplify the full change."
+
+policy:
+  allow_implicit_invocation: false

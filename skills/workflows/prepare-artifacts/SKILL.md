@@ -1,6 +1,6 @@
 ---
 name: prepare-artifacts
-description: Prepare deliverables for their intended audience with clear, natural English prose and clean artifacts.
+description: Polish English deliverables and remove internal notes and chat traces.
 disable-model-invocation: true
 ---
 

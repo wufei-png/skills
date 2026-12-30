@@ -1,0 +1,7 @@
+interface:
+  display_name: "Refine Image Prompt"
+  short_description: "Refine an image prompt using visual feedback"
+  default_prompt: "Use $refine-image-prompt to revise the prompt based on this image."
+
+policy:
+  allow_implicit_invocation: false

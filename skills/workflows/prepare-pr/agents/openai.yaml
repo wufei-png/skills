@@ -1,0 +1,7 @@
+interface:
+  display_name: "Prepare PR"
+  short_description: "Commit pending changes and draft a GitHub PR locally"
+  default_prompt: "Use $prepare-pr to commit pending changes for this PR and draft it locally."
+
+policy:
+  allow_implicit_invocation: false

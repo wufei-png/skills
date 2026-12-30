@@ -19,7 +19,7 @@ except ImportError as error:
 
 ROOT = Path(__file__).resolve().parents[2]
 SKILLS_ROOT = ROOT / "skills"
-EXPECTED_CATEGORIES = ("creative", "engineering", "productivity")
+EXPECTED_CATEGORIES = ("creative", "engineering", "productivity", "workflows")
 EXPECTED_SKILLS = {
     "address-pr-feedback",
     "ai-image-orders",
@@ -27,11 +27,12 @@ EXPECTED_SKILLS = {
     "code-simplifier",
     "codex-chat-dispatch",
     "codex-native-scheduler",
-    "commit-by-intent",
     "codex-session-recovery",
     "codex-thread-report",
+    "commit-by-intent",
     "create-github-pr",
     "delegated-change-review",
+    "delegated-change-review-and-simplify",
     "discover-upstream-contributions",
     "disk-cleanup",
     "docmate",
@@ -39,6 +40,7 @@ EXPECTED_SKILLS = {
     "follow-up-pr",
     "game-experience-review",
     "godot-silent-review",
+    "grill-and-implement",
     "grilling",
     "grounded-contributions",
     "image-quality-control",
@@ -46,14 +48,18 @@ EXPECTED_SKILLS = {
     "improve-code-comments",
     "karpathy-guidelines",
     "opencode-session-toolkit",
+    "plan-contributions",
     "plan-upstream-contributions",
     "prepare-artifacts",
     "prepare-artifacts-cn",
+    "prepare-pr",
     "procedural-animation",
     "prune-docs",
     "prune-tests",
     "reference-image-prompt",
+    "refine-image-prompt",
     "resolve-pr-conflicts",
+    "review-and-simplify",
     "review-feedback",
     "review-gated-grilling",
     "review-gated-implementation",

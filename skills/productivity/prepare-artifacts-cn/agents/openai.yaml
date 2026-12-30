@@ -1,7 +1,0 @@
-interface:
-  display_name: "Prepare Artifacts (Chinese)"
-  short_description: "Prepare clean deliverables with natural Chinese prose"
-  default_prompt: "Use $prepare-artifacts-cn to prepare the selected deliverables for their intended audience."
-
-policy:
-  allow_implicit_invocation: false

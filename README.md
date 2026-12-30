@@ -100,6 +100,33 @@ npx skills@latest add wufei-png/skills \
   -g -y --agent codex
 ```
 
+Install a workflow with its companions. Both review options require a host-provided `review-agent`.
+
+```bash
+npx skills@latest add wufei-png/skills \
+  --skill review-and-simplify --skill delegated-change-review-and-simplify \
+  --skill delegated-change-review --skill commit-by-intent --skill simplify-changes \
+  --skill karpathy-guidelines --skill code-simplifier --skill prune-docs --skill prune-tests \
+  -g -y --agent codex
+
+npx skills@latest add wufei-png/skills \
+  --skill prepare-pr --skill commit-by-intent --skill create-github-pr \
+  -g -y --agent codex
+
+npx skills@latest add wufei-png/skills \
+  --skill plan-contributions --skill discover-upstream-contributions --skill grounded-contributions \
+  --skill plan-upstream-contributions \
+  -g -y --agent codex
+
+npx skills@latest add wufei-png/skills \
+  --skill grill-and-implement --skill grilling --skill implement-in-stages \
+  -g -y --agent codex
+
+npx skills@latest add wufei-png/skills \
+  --skill refine-image-prompt --skill reference-image-prompt --skill image-quality-control \
+  -g -y --agent codex
+```
+
 Install the artifact preparation entry points with `sanitize-artifacts`. Both also require the external `anti-defensive-writing` skill. Install the external `humanizer` for English or `humanizer-zh` for Chinese separately.
 
 ```bash
@@ -153,6 +180,18 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 
 ## Catalog
 
+### Workflows
+
+- [`prepare-artifacts`](./skills/workflows/prepare-artifacts/SKILL.md) — Prepare English deliverables with `anti-defensive-writing`, `humanizer`, and `sanitize-artifacts`.
+- [`prepare-artifacts-cn`](./skills/workflows/prepare-artifacts-cn/SKILL.md) — Prepare Chinese deliverables with `anti-defensive-writing`, `humanizer-zh`, and `sanitize-artifacts`.
+- [`simplify-changes`](./skills/workflows/simplify-changes/SKILL.md) — Simplify current code, documentation, and tests. Requires `karpathy-guidelines`, `code-simplifier`, `prune-docs`, and `prune-tests`.
+- [`review-and-simplify`](./skills/workflows/review-and-simplify/SKILL.md) — Review a PR, MR or local change yourself, commit fixes, then simplify.
+- [`delegated-change-review-and-simplify`](./skills/workflows/delegated-change-review-and-simplify/SKILL.md) — Delegate a PR, MR or local review, commit fixes, then simplify.
+- [`plan-contributions`](./skills/workflows/plan-contributions/SKILL.md) — Turn upstream research into ranked tasks and prompts.
+- [`grill-and-implement`](./skills/workflows/grill-and-implement/SKILL.md) — Resolve design tradeoffs, then implement and commit in stages.
+- [`refine-image-prompt`](./skills/workflows/refine-image-prompt/SKILL.md) — Refine an image prompt using visual feedback.
+- [`prepare-pr`](./skills/workflows/prepare-pr/SKILL.md) — Commit pending PR changes and prepare a GitHub PR.
+
 ### Productivity
 
 - [`wait-what`](./skills/productivity/wait-what/SKILL.md) — Re-explain an unclear point with the missing context, following the conversation's main language.
@@ -165,8 +204,6 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`opencode-session-toolkit`](./skills/productivity/opencode-session-toolkit/SKILL.md) — Inspect, search, diagnose, and export local sessions in the legacy OpenCode SQLite schema.
 - [`disk-cleanup`](./skills/productivity/disk-cleanup/SKILL.md) — Analyze disk usage and reclaim space on request. Uses `cleanup-merged-worktrees` for merged Git worktrees.
 - [`sanitize-artifacts`](./skills/productivity/sanitize-artifacts/SKILL.md) — Remove prompt, conversation, and production residue from selected deliverables without hiding material audience information.
-- [`prepare-artifacts`](./skills/productivity/prepare-artifacts/SKILL.md) — Prepare English deliverables with `anti-defensive-writing`, `humanizer`, and `sanitize-artifacts`.
-- [`prepare-artifacts-cn`](./skills/productivity/prepare-artifacts-cn/SKILL.md) — Prepare Chinese deliverables with `anti-defensive-writing`, `humanizer-zh`, and `sanitize-artifacts`.
 - [`skill-manual-only`](./skills/productivity/skill-manual-only/SKILL.md) — Set and verify host-specific manual-only metadata, report conflicts, and fill required OpenAI plugin interface fields when needed.
 
 ### Engineering
@@ -184,7 +221,6 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`improve-code-comments`](./skills/engineering/improve-code-comments/SKILL.md) — Audit and improve comments and docstrings without changing executable code.
 - [`karpathy-guidelines`](./skills/engineering/karpathy-guidelines/SKILL.md) — Think before coding, keep solutions simple, make surgical changes, and define verifiable goals.
 - [`code-simplifier`](./skills/engineering/code-simplifier/SKILL.md) — Simplify changed code while preserving behavior. Test individual removals when asked to shrink a PR.
-- [`simplify-changes`](./skills/engineering/simplify-changes/SKILL.md) — Simplify current code, documentation, and tests. Requires `karpathy-guidelines`, `code-simplifier`, `prune-docs`, and `prune-tests`.
 - [`review-feedback`](./skills/engineering/review-feedback/SKILL.md) — Assess existing comments, reports or linked GitHub feedback. Recommend a disposition for each claim and fix accepted items when authorized.
 - [`address-pr-feedback`](./skills/engineering/address-pr-feedback/SKILL.md) — Handle outstanding PR feedback, push fixes, and reply to reviewers. Requires `review-feedback` and `karpathy-guidelines`.
 - [`resolve-pr-conflicts`](./skills/engineering/resolve-pr-conflicts/SKILL.md) — Resolve GitHub PR or GitLab MR conflicts, verify and push the result, and update the description as needed.

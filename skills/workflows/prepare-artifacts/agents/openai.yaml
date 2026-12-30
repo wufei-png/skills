@@ -1,0 +1,7 @@
+interface:
+  display_name: "Prepare Artifacts"
+  short_description: "Polish English prose and remove internal notes"
+  default_prompt: "Use $prepare-artifacts to polish the English prose and remove internal notes and chat traces."
+
+policy:
+  allow_implicit_invocation: false

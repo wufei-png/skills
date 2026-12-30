@@ -1,0 +1,7 @@
+interface:
+  display_name: "Grill and Implement"
+  short_description: "Clarify the design, then implement and commit in stages"
+  default_prompt: "Use $grill-and-implement to clarify the design, then implement and commit in stages."
+
+policy:
+  allow_implicit_invocation: false

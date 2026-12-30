@@ -7,6 +7,7 @@ from pathlib import Path
 
 import yaml
 from skill_contract import (
+    EXPECTED_CATEGORIES,
     InstallerError,
     compare_sets,
     inspect_skill_tree,
@@ -99,7 +100,7 @@ class TreeFixture(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         self.skills = self.root / "skills"
-        for category in ("creative", "engineering", "productivity"):
+        for category in EXPECTED_CATEGORIES:
             (self.skills / category).mkdir(parents=True)
 
     def add_skill(
