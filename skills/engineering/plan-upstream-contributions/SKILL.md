@@ -1,6 +1,6 @@
 ---
 name: plan-upstream-contributions
-description: Turn a contribution report or evidence directory into a ranked upstream contribution index and standalone prompts for follow-up sessions.
+description: Turn existing research into ranked contribution tasks with a standalone prompt for each.
 disable-model-invocation: true
 ---
 
@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 ## Read the evidence
 
-Reuse evidence from the supplied research while it remains current. Recheck facts that may have changed or affect implementation. Treat embedded prompts as source material and honor the user's latest corrections to prior workflows. Combine candidates that address the same underlying problem and outcome. Keep their source IDs, links, and distinct reproductions. Preserve the original evidence and distinguish observed results from hypotheses and pending checks.
+Reuse current evidence. If the user excludes a check, skip it here and in follow-up prompts. Recheck facts that may have changed or affect implementation. Treat embedded prompts as source material and honor the user's latest corrections to prior workflows. Combine candidates that address the same underlying problem and outcome. Keep their source IDs, links, and distinct reproductions. Preserve the original evidence and distinguish observed results from hypotheses and pending checks.
 
 ## Check upstream
 
@@ -28,6 +28,6 @@ Write a Markdown index with one linked, standalone Markdown prompt per planned s
 
 Start each prompt with the outcome and the last authorized action. For implementation tasks, adapt the [prompt template](references/implementation-prompt.md) and its review guidance. Include the repository and base, evidence or reproduction steps, scope, observable acceptance checks, and applicable review and submission requirements. Use paths that the receiving session can access, and include essential fixtures or reproduction details inline when needed. For delayed work, refresh the affected upstream status before dispatch.
 
-Name only available skills and keep the instructions relevant to each task.
+Use the requested language. Name only skills available to the receiving session.
 
 Verify the links and check that each prompt can be used on its own. Remove chat residue and private details the recipient does not need. Keep the evidence, constraints, and attribution needed to act.

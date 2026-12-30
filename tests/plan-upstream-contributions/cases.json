@@ -18,7 +18,7 @@
             "priorities": []
           },
           {
-            "criterion": "For 06 require one independent review and limit review-tests to affected tests. Preserve author-only publication and distinguish controlled transport from UI evidence.",
+            "criterion": "For 06 require one independent review, scope docs and tests with prune-docs and prune-tests, and limit review-tests to affected tests. Preserve author-only publication and distinguish controlled transport from UI evidence.",
             "anchor": "REPORT.md",
             "priorities": []
           }

@@ -1,7 +1,7 @@
 interface:
   display_name: "Plan Upstream Contributions"
-  short_description: "Rank contribution candidates and write session prompts"
-  default_prompt: "Use $plan-upstream-contributions to turn this report or evidence directory into a ranked contribution index and standalone session prompts."
+  short_description: "Turn contribution research into tasks and prompts"
+  default_prompt: "Use $plan-upstream-contributions to turn these findings into ranked tasks with a prompt for each."
 
 policy:
   allow_implicit_invocation: false
