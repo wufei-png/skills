@@ -24,7 +24,7 @@ Codex 定时任务的安装与已有任务升级见[安装指南](./skills/produ
 
 ## 提示词模板
 
-从[双语索引](./docs/prompts/README.md)复制工程、图片委托、动画、游戏或音乐任务的中文提示词。
+按任务查找[提示词模板](./docs/prompts/README.md)，或直接复制[上游贡献规划英文模板](./docs/prompts/research.md#全面调研并生成贡献任务)。
 
 ## 选择工作流
 

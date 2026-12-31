@@ -65,7 +65,9 @@
 
 ### 1. 从一批候选里选出值得做的任务
 
-从仓库开始调研时，用 `discover-upstream-contributions` 生成候选清单。单独评估一个想法、Issue 或 PR 时，用 `grounded-contributions`。
+从仓库直接生成任务时，用 [`plan-contributions` 英文模板](./prompts/research.md#全面调研并生成贡献任务)。本轮只保存索引和提示词，实施和发布留给后续会话。
+
+只需要候选清单时，用 `discover-upstream-contributions` 调研。单独评估一个想法、Issue 或 PR 时，用 `grounded-contributions`。
 
 用 `plan-upstream-contributions` 核对认领、关联改动、当前分支和验证条件，产出推进索引及独立提示词。区分可实施、待复现、待维护者决策和受硬件限制的任务。说明所需硬件和本地可验证的范围。保留已有任务编号、会话和证据，延迟下发前重查相关条目。
 
@@ -97,7 +99,7 @@
 | `review-gated-grilling` | 每批问题 1 名，可指定人数 | 每批独立审查，相关问题可合并提问 |
 | `delegated-change-review` | 每次 1 名 | 修复后复验，不自动复审 |
 | `review-loop` | 每轮 1 名，默认最多 3 轮 | 采纳了 P0–P2 级意见且未达轮次上限时才继续 |
-| `review-gated-implementation` | N 个阶段共 N + 1 次 | 每阶段 1 次，最后再看整体。8 个阶段通常有 9 次审查 |
+| `review-gated-implementation` | N 个阶段共 N + 1 次 | 每阶段 1 次，最后对照完整改动检查跨阶段交互和回归 |
 | `game-experience-review` | 体验评审和版本对比默认 3 名 | 单独制定试玩计划时默认不委派 |
 
 无论审查问题还是代码，遇到实质分歧都先核实事实，再与原评审者核对证据，最多两轮。仍有重大分歧就直接请你决定。讨论不增加评审者，也不另算审查轮次。
@@ -110,14 +112,14 @@
 
 ### 4. 创建 PR，或者跟进已有 PR
 
-用 `create-github-pr` 从已有提交准备 PR。已有相同来源和目标分支的 PR 时，沿用原 PR。收到反馈后，根据要做到哪一步选择入口。
+[准备 GitHub PR](./prompts/implement-and-verify.md#创建-github-pr) 时，有待提交改动用 `prepare-pr`，已有提交用 `create-github-pr`。已有相同来源和目标分支的 PR 时，沿用原 PR。收到反馈后，根据要做到哪一步选择入口。
 
 | 目标 | 可直接使用的提示词 |
 | --- | --- |
 | 本地修复并起草回复 | 用 `$review-feedback` 复核这条评论，在本地修复采纳项，附英文回复草稿。 |
 | 修复、推送、回复并解决线程 | 用 `$address-pr-feedback` 处理这个 PR 的待办审核意见。 |
 
-给单条评论链接可限定范围，给 PR 链接可检查整份讨论。[完整流程和五种限定范围的模板](./prompts/pr-feedback.md) · [冲突、文案与提交整理](./prompts/pr-maintenance.md)
+给单条评论链接可限定范围，给 PR 链接可检查整份讨论。[完整流程与限定范围的模板](./prompts/pr-feedback.md) · [冲突、文案与提交整理](./prompts/pr-maintenance.md)
 
 [独立 PR 贡献模板](./prompts/implement-and-verify.md#独立开源贡献) · [按评审意见修复模板](./prompts/review-changes.md#复核已有意见)
 
@@ -146,7 +148,7 @@
 
 ## 图片、游戏与音乐
 
-- **图片。** `ai-image-orders` 筛选需求、准备联系草稿。`reference-image-prompt` 根据参考图写提示词。`image-quality-control` 检查已有图像的细节和风格。审图不包含重新生成或对外交付。
+- **图片。** `ai-image-orders` 筛选需求、准备联系草稿。`reference-image-prompt` 根据参考图写提示词。`image-quality-control` 检查已有图像的细节和风格。对照样图只改提示词用 `refine-image-prompt`。[参考图与修订模板](./prompts/image-prompts.md)
 - **动画。** 用 [`procedural-animation`](../skills/creative/procedural-animation/SKILL.md) 设计动作、制作选段或复核样片。反馈时注明样片版本、时码和需要保持静止的区域。可分别指定采用、回退和重做的镜头。[提示词示例](./prompts/procedural-animation.md)
 - **游戏。** `game-experience-review` 支持体验评审、试玩规划或版本对照。Godot 项目已有兼容 Web 采集脚本时，用 `godot-silent-review` 检查关键帧。截图不能证明连续动作、听感或真人首次试玩的反应。
 - **音乐。** 写歌或生成前复核用 `suno-song-review`，授权提交用 `suno-create`，有实际音频或听众反馈再用 `suno-take-review`。需要在预算内多轮试听探索时用 `suno-music-explorer`，配套安装 `suno-create`。回执不明先对账。下载指定整曲 WAV 用 `suno-studio-download`。对照本地反馈和配置用 `suno-preference-analysis`，整理本地版本与文件用 `suno-archive-organizer`。[曲库示例](./prompts/music-library.md)
