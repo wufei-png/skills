@@ -2,15 +2,18 @@
 
 ```text
 用 $game-experience-review 评审 <版本和范围>，判断新玩家能否 <目标>。
-[可选] 评审后，在 <范围> 内直接修复确认的问题并复测。
 ```
 
-相关 Skill 为 [game-experience-review](../../skills/creative/game-experience-review/SKILL.md) 和 [grilling](../../skills/productivity/grilling/SKILL.md)。
+## 评审后修复
+
+```text
+用 $game-experience-review 评审 <关卡>，在 <范围> 内修复确认的问题并复测。只交付本地差异。
+```
 
 ## 分阶段优化并本地提交
 
 ```text
-用 $implement-in-stages 优化 <游戏版本> 的核心循环，优先解决玩家卡住、误读或得不到反馈的问题。每阶段复测同一段流程，提交到本地。
+用 $implement-in-stages 优化 <游戏版本> 的核心循环，优先解决玩家卡住、误读或得不到反馈的问题。每阶段复测同一段流程。
 整体方向的分歧用 $grilling 讨论，不影响其他阶段。
 ```
 

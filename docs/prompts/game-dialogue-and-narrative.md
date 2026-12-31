@@ -3,7 +3,6 @@
 ```text
 根据 <角色设定、剧情事实和玩法规则> 修订 <章节或场景>，交付 <修订稿或实现改动>。按角色当时所知和眼前目标写对白，保留各自的声线。交代行动条件，把 <留白> 留给玩家推断。
 能确定的直接改，涉及未定剧情的再问我。有可运行版本时回看完整片段，检查台词、动作和反馈顺序。
-[可选] 用 $game-experience-review 检查 <关键决策片段> 的信息是否足够。
 ```
 
-体验评审流程见 [game-experience-review](../../skills/creative/game-experience-review/SKILL.md)。
+单独评估玩家能否做出决策时，见[游戏体验评审](./game-experience-review.md)。
