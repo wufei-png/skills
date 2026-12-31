@@ -1,0 +1,7 @@
+interface:
+  display_name: "Lark Wiki"
+  short_description: "Find and manage Lark knowledge base nodes"
+  default_prompt: "Use $lark-wiki for this request."
+
+policy:
+  allow_implicit_invocation: false

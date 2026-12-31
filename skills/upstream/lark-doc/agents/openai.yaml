@@ -1,0 +1,7 @@
+interface:
+  display_name: "Lark Docs"
+  short_description: "Read, create and edit Lark cloud documents"
+  default_prompt: "Use $lark-doc for this request."
+
+policy:
+  allow_implicit_invocation: false

@@ -247,6 +247,19 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`suno-studio-download`](./skills/creative/suno-studio-download/SKILL.md) — Download selected Studio WAVs with per-song counter checks. Resume named batches and reuse verified files.
 - [`suno-archive-organizer`](./skills/creative/suno-archive-organizer/SKILL.md) — Group local audio, covers, lyrics and metadata by album and work, preserve variants and verify deduplicated assets.
 
+### Upstream-derived skills
+
+Locally maintained, simplified editions of upstream Lark and Meegle skills. See the [compatibility and maintenance notes](./skills/upstream/README.md).
+
+- [`lark-contact`](./skills/upstream/lark-contact/SKILL.md) — Resolve Lark contacts and bot identities
+- [`lark-doc`](./skills/upstream/lark-doc/SKILL.md) — Read, create and edit Lark cloud documents
+- [`lark-drive`](./skills/upstream/lark-drive/SKILL.md) — Find, organize and manage Lark cloud files
+- [`lark-im`](./skills/upstream/lark-im/SKILL.md) — Search, read and manage Lark chat messages
+- [`lark-openapi-explorer`](./skills/upstream/lark-openapi-explorer/SKILL.md) — Discover and call official Lark OpenAPI endpoints
+- [`lark-shared`](./skills/upstream/lark-shared/SKILL.md) — Manage Lark authentication, scopes and safety
+- [`lark-wiki`](./skills/upstream/lark-wiki/SKILL.md) — Find and manage Lark knowledge base nodes
+- [`meegle`](./skills/upstream/meegle/SKILL.md) — Query and manage Meegle project work items
+
 ## Review workflows
 
 | Entry point | Companion skills | When reviews happen |

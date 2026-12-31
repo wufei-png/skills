@@ -1,0 +1,7 @@
+interface:
+  display_name: "Lark Shared"
+  short_description: "Manage Lark authentication, scopes and safety"
+  default_prompt: "Use $lark-shared for this request."
+
+policy:
+  allow_implicit_invocation: false

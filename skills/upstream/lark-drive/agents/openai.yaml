@@ -1,0 +1,7 @@
+interface:
+  display_name: "Lark Drive"
+  short_description: "Find, organize and manage Lark cloud files"
+  default_prompt: "Use $lark-drive for this request."
+
+policy:
+  allow_implicit_invocation: false

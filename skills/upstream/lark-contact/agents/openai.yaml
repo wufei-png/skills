@@ -1,0 +1,7 @@
+interface:
+  display_name: "Lark Contact"
+  short_description: "Resolve Lark contacts and bot identities"
+  default_prompt: "Use $lark-contact for this request."
+
+policy:
+  allow_implicit_invocation: false

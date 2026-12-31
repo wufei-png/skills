@@ -19,8 +19,22 @@ except ImportError as error:
 
 ROOT = Path(__file__).resolve().parents[2]
 SKILLS_ROOT = ROOT / "skills"
-EXPECTED_CATEGORIES = ("creative", "engineering", "productivity", "workflows")
+EXPECTED_CATEGORIES = (
+    "creative",
+    "engineering",
+    "productivity",
+    "upstream",
+    "workflows",
+)
 EXPECTED_SKILLS = {
+    "lark-contact",
+    "lark-doc",
+    "lark-drive",
+    "lark-im",
+    "lark-openapi-explorer",
+    "lark-shared",
+    "lark-wiki",
+    "meegle",
     "address-pr-feedback",
     "ai-image-orders",
     "anti-defensive-writing",

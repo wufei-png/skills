@@ -247,6 +247,19 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`suno-studio-download`](./skills/creative/suno-studio-download/SKILL.md) — 逐首下载选定的 Studio WAV 并核对账户计数，支持按批次续跑和复用已校验文件。
 - [`suno-archive-organizer`](./skills/creative/suno-archive-organizer/SKILL.md) — 按专辑和作品归组本地音频、封面、歌词和元数据，保留不同版本，去重并校验文件。
 
+### 上游 Skill 精简版
+
+独立维护的 Lark 和 Meegle 官方 Skill 精简版，兼容性和同步方式见 [维护说明](./skills/upstream/README.md)。
+
+- [`lark-contact`](./skills/upstream/lark-contact/SKILL.md) — 人员和机器人查询
+- [`lark-doc`](./skills/upstream/lark-doc/SKILL.md) — 云文档读写
+- [`lark-drive`](./skills/upstream/lark-drive/SKILL.md) — 云盘文件搜索与管理
+- [`lark-im`](./skills/upstream/lark-im/SKILL.md) — 消息查询、搜索与管理
+- [`lark-openapi-explorer`](./skills/upstream/lark-openapi-explorer/SKILL.md) — 原生 OpenAPI 探索与调用
+- [`lark-shared`](./skills/upstream/lark-shared/SKILL.md) — 认证、身份与权限
+- [`lark-wiki`](./skills/upstream/lark-wiki/SKILL.md) — 知识库节点管理
+- [`meegle`](./skills/upstream/meegle/SKILL.md) — 飞书项目工作项查询与管理
+
 ## 审查流程
 
 | 入口 | 配套 skill | 何时审查 |

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Meegle"
+  short_description: "Query and manage Meegle project work items"
+  default_prompt: "Use $meegle for this request."
+
+policy:
+  allow_implicit_invocation: false
