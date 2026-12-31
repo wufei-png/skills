@@ -1,19 +1,31 @@
 # 资料调研
 
 ```text
-调研 <问题、版本或时间范围>，交付 <报告或选型建议>。优先用一手资料，标明适用条件和证据缺口。比较选项时统一口径，说明推荐及其成立条件。
-[可选] 用 $grilling 讨论 <选型取舍>。
+调研 <问题、版本或时间范围>，交付 <报告或选型建议>。优先用一手资料，说明适用条件和证据缺口。比较方案时统一口径。
 ```
-
-决策流程见 [grilling](../../skills/productivity/grilling/SKILL.md)。
 
 ## 探索上游贡献机会
 
-适合还没有候选清单的仓库。已有调查报告时，直接用 [plan-upstream-contributions](../../skills/engineering/plan-upstream-contributions/SKILL.md) 规划后续工作。
+默认保留所有有充分依据的候选项。
 
 ```text
-用 $discover-upstream-contributions 在 <上游仓库> 调查 <方向>，按影响和验证可行性推荐最多 <数量> 项贡献。可在隔离副本复现和测试，不改产品代码、不提交、不推送、不发帖。
-记录基线和日期，核对贡献规则、维护者决策、认领和同题工作，说明排除依据。每项给出用户影响、根因与源码链接、复现和正常对照、预期与实测结果、最小改动、验证成本及放弃条件。证据不足可不推荐。
+用 $discover-upstream-contributions 调研 <仓库> 的 <方向>，可在隔离副本中复现和测试。
 ```
 
-需要同时生成任务提示词时，用 `$plan-contributions`。索引和提示词默认保存在仓库工作区外的同一目录。
+## 全面调研并生成贡献任务
+
+本轮只在工作区外保存索引和提示词。提交和发布留给后续实施会话。
+
+```text
+Use $plan-contributions for a comprehensive review of this repository.
+
+Write the standalone prompts in English. Where permitted, end each implementation prompt with a commit and an English, ready-for-review PR via $create-github-pr.
+```
+
+## 从已有调研生成任务
+
+```text
+用 $plan-upstream-contributions 将 <调研报告> 整理成贡献索引和独立提示词。实施任务做到 <交付终点>。
+```
+
+已有索引见[刷新已有贡献索引](./project-exploration.md#刷新已有贡献索引)。

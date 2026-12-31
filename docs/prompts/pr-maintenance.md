@@ -39,16 +39,18 @@
 用 $resolve-pr-conflicts 处理 <PR 或 MR 链接>，同步更新正文里失效的提交引用、比较链接和相关说明。
 ```
 
-## 由主会话审查一个 PR
+## 自审并精简
+
+自审和独立审查两个入口都会提交已验证的修复，再精简完整改动。精简结果留在工作区。
 
 ```text
-用 $review-and-simplify 在 <工作树> 审查并精简 <PR 或 MR 链接>。存疑项交给我。
+用 $review-and-simplify 审查并精简 <PR、MR 或本地改动>。
 ```
 
 ## 独立审查并精简
 
 ```text
-用 $delegated-change-review-and-simplify 审查并精简 <PR 或 MR 链接>。不推送。
+用 $delegated-change-review-and-simplify 审查并精简 <PR、MR 或本地改动>。
 ```
 
 ## 精简代码和测试后推送
@@ -60,14 +62,14 @@
 ## 再做一次独立审查并推送
 
 ```text
-用 $delegated-change-review 复审 <PR 链接> 的最新差异，重点检查 Scope Creep 和多余的防御性代码。提交并推送到原分支，不代发评论。
+用 $delegated-change-review 复审 <PR 链接> 的最新差异，重点检查范围扩张和多余的防御性代码。提交并推送到原分支，不代发评论。
 ```
 
 ## 只审查并发表评论
 
 ```text
 用 $review-agent 审核 <PR 链接>，重点检查实现复杂度和重复测试。
-审查结束后，由你对确认且未被指出的问题发表普通评论，返回链接。存疑项只告诉我，不选 Approve 或 Request changes。
+审查结束后，由主会话对确认且未被指出的问题发表普通评论，返回链接。存疑项只告诉我，不选 Approve 或 Request changes。
 ```
 
 ## 批量委派审查并准备文案

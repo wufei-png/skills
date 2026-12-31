@@ -1,7 +1,21 @@
 # 设计决策
 
+## 只讨论方案
+
 ```text
-用 $grilling 为 <目标> 制定方案，写清改动范围和验收方式。本轮只做设计。
+用 $grilling 讨论 <目标>，明确改动范围和验收方式。
 ```
 
-对应 Skill 为 [grilling](../../skills/productivity/grilling/SKILL.md)。
+## 提问前先独立评审
+
+```text
+用 $review-gated-grilling 讨论 <设计取舍>，每轮最多问 <数量> 个问题。
+```
+
+## 讨论后直接实施
+
+```text
+用 $grill-and-implement 讨论并实现 <目标>。验收条件是 <可观察的结果>。
+```
+
+方案确定后会分阶段验证并在本地提交。

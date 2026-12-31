@@ -3,58 +3,73 @@
 ## 日常功能实现
 
 ```text
-在 <范围> 实现 <目标>，保留无关改动。有把握的直接做，只有需求冲突或范围不清时再问我，继续其余工作。
-[可选] 参考 $karpathy-guidelines 控制改动范围。
-[可选] 功能通过后用 $code-simplifier 精简实现。
-从正常入口验证 <预期结果> 和 <不应改变的行为>。报告验证结果与缺口，不提交、不推送。
+在 <范围> 实现 <目标>。从正常入口验证 <预期结果> 和 <不应改变的行为>。只交付本地差异和验证结果。
 ```
 
 ## 复杂功能分阶段实施
 
-使用门控流程时，一起安装 [implement-in-stages](../../skills/engineering/implement-in-stages/SKILL.md) 和 [delegated-change-review](../../skills/engineering/delegated-change-review/SKILL.md)。无需独立评审时，把 `$review-gated-implementation` 换成 `$implement-in-stages`。
+分阶段验证并在本地提交。
 
 ```text
-用 $review-gated-implementation 在 <范围> 内实施 <计划>，允许本地提交，不推送。遇到阻塞时继续可独立完成的阶段。
+用 $implement-in-stages 实施 <计划>，遇到阻塞时继续可独立完成的阶段。
+```
+
+以下模板会在每阶段提交前独立审查，最后再审查完整改动。
+
+```text
+用 $review-gated-implementation 实施 <计划>，重点验证 <跨阶段行为>。
+```
+
+## 按改动复杂度选择审查方式
+
+```text
+按 $karpathy-guidelines 实现 <目标>，验证 <关键行为>。简单改动用 $review-agent 自审，审查结束后修复并验证确认的问题。复杂改动用 $delegated-change-review。做到 <交付终点>。
 ```
 
 ## 独立开源贡献
 
-默认只准备本地提交和 PR 文案。任务只需复现或讨论时，使用[贡献规划](../../skills/engineering/plan-upstream-contributions/SKILL.md)明确前置条件。
+适用于直接从 Issue 开始的任务。已有[贡献计划](./research.md#全面调研并生成贡献任务)时，直接使用对应的独立提示词。
 
 ```text
-在 <仓库、目标分支、Issue> 修复 <问题>。先查贡献规则、认领情况和同题 PR。已有人处理或需维护者先决策时，列明依据，暂停该项。
-用 <输入> 对比修复前后，确认 <正常路径> 不受影响。
-[可选] 用 $code-simplifier 收窄本次 PR。
-用 $delegated-change-review 审查后按意图本地提交。
-用 $create-github-pr 准备本地草稿。
+用 $grounded-contributions 评估 <Issue 链接>。若需复现或协调，先给出下一步建议并停在评估阶段。
+可以实施时，从上游目标分支的最新提交创建独立工作树，修复 <问题>。用 <输入> 对比修复前后，确认 <正常路径> 不受影响，再用 $prepare-pr 准备英文草稿。
 ```
 
-仅在已决定发布时替换最后一句。
+## 创建 GitHub PR
 
-> 用 $create-github-pr 将已核验提交推送到 <我的 fork 和分支>，向 <上游仓库和目标分支> 创建 <Draft 或正式 PR>。
+### 提交改动并起草
+
+```text
+用 $prepare-pr 为 <改动范围> 准备英文 PR 草稿。
+```
+
+### 从已有提交起草
+
+```text
+用 $create-github-pr 为 <分支> 的现有提交准备英文 PR 草稿。
+```
+
+### 发布到 GitHub
+
+```text
+用 $create-github-pr 将现有提交推送到 <来源仓库和分支>，向 <上游仓库和目标分支> 创建英文 <Draft 或 Ready for review> PR。
+```
 
 ## 仅简化本次改动
 
 ```text
-用 $code-simplifier 精简 <差异范围>，只交付本地差异。
-[可选] 收窄 PR，重点检查 <新增抽象、选项或依赖>。
+用 $simplify-changes 精简本次改动。
 ```
 
-[简化改动](../../skills/engineering/code-simplifier/SKILL.md) · [分阶段提交](../../skills/engineering/implement-in-stages/SKILL.md) · [分阶段审查与提交](../../skills/engineering/review-gated-implementation/SKILL.md) · [准备或发布 PR](../../skills/engineering/create-github-pr/SKILL.md)
+### 只精简代码
+
+```text
+用 $code-simplifier 收窄 <PR 或差异范围>，重点检查 <新增抽象、选项或依赖>。
+```
 
 ## 从研究报告启动游戏项目
 
 ```text
 根据 <研究报告> 在 <项目目录> 搭建并验证能启动的工程骨架。核心玩法和平台选型有分歧时用 $grilling。
-按玩家能完成的操作拆分计划。首阶段覆盖进入场景、操作、反馈和重试。给后续会话留下依赖、验收步骤、运行命令和计划入口。本轮不实现玩法、不提交、不推送。
-[可选] 若目录尚未纳入版本控制，在该目录初始化 Git 仓库。
-```
-
-后续按[复杂功能分阶段实施](#复杂功能分阶段实施)推进。设计取舍见 [grilling](../../skills/productivity/grilling/SKILL.md)。
-
-## 按改动复杂度选择审查方式
-
-```text
-按 $karpathy-guidelines 实现 <目标>，验证 <关键行为>。简单改动按 $review-agent 自审，跨模块或高风险改动用 $delegated-change-review。
-自审后直接修复明确的问题，做到 <允许的最后一步>。
+按玩家能完成的操作拆分计划，首阶段覆盖进入场景、操作、反馈和重试。给后续会话留下依赖、验收步骤、运行命令和计划入口。本轮只交付工程骨架和计划。
 ```
