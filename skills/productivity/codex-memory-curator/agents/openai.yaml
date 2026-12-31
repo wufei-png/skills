@@ -1,0 +1,7 @@
+interface:
+  display_name: "Codex Memory Curator"
+  short_description: "Review stale or repeated Codex memories and suggest cuts"
+  default_prompt: "Use $codex-memory-curator to review my local Codex memories and recommend what to keep, merge or retire without making changes."
+
+policy:
+  allow_implicit_invocation: false

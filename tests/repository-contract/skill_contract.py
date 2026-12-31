@@ -28,6 +28,7 @@ EXPECTED_SKILLS = {
     "code-simplifier",
     "codex-chat-dispatch",
     "codex-native-scheduler",
+    "codex-memory-curator",
     "codex-session-recovery",
     "codex-thread-report",
     "commit-by-intent",

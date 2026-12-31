@@ -196,6 +196,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`wait-what`](./skills/productivity/wait-what/SKILL.md) — Re-explain an unclear point with the missing context, following the conversation's main language.
 - [`grilling`](./skills/productivity/grilling/SKILL.md) — Resolve a decision through dependency-ordered questions about genuine tradeoffs.
 - [`review-gated-grilling`](./skills/productivity/review-gated-grilling/SKILL.md) — Review each candidate question with fresh, read-only subagents before asking it.
+- [`codex-memory-curator`](./skills/productivity/codex-memory-curator/SKILL.md) — Review local Codex memories and propose what to keep, merge or retire.
 - [`codex-session-recovery`](./skills/productivity/codex-session-recovery/SKILL.md) — Find local Codex sessions read-only and produce CLI-first recovery steps. Reading `.jsonl.zst` requires Python 3.14+ with `compression.zstd` or the `zstd` CLI.
 - [`codex-native-scheduler`](./skills/productivity/codex-native-scheduler/SKILL.md) — Schedule CLI jobs on macOS, Linux or Windows. Queue prompts in existing chats on macOS or Linux, with optional self-pause.
 - [`codex-chat-dispatch`](./skills/productivity/codex-chat-dispatch/SKILL.md) — Send messages to Codex Desktop and verify the destination, delivery, and effective settings.

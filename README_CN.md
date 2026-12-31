@@ -196,6 +196,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`wait-what`](./skills/productivity/wait-what/SKILL.md) — 沿用当前对话的主要语言，补上背景，重新解释没看懂的内容。
 - [`grilling`](./skills/productivity/grilling/SKILL.md) — 先理清前提，只问需要你权衡的问题。
 - [`review-gated-grilling`](./skills/productivity/review-gated-grilling/SKILL.md) — 提问前，请独立评审者检查问题、选项和建议。
+- [`codex-memory-curator`](./skills/productivity/codex-memory-curator/SKILL.md) — 审计本地 Codex 记忆，建议保留、合并或移除的内容。
 - [`codex-session-recovery`](./skills/productivity/codex-session-recovery/SKILL.md) — 只读查找本地 Codex 会话，并生成 CLI 优先的恢复步骤。检索 `.jsonl.zst` 需要带 `compression.zstd` 的 Python 3.14+ 或 `zstd` 命令。
 - [`codex-native-scheduler`](./skills/productivity/codex-native-scheduler/SKILL.md) — 在 macOS、Linux 或 Windows 上调度 CLI 任务。macOS 和 Linux 还支持向已有会话投递提示词，会话可按条件自行暂停任务。
 - [`codex-chat-dispatch`](./skills/productivity/codex-chat-dispatch/SKILL.md) — 向 Codex Desktop 下发消息，核验目标、送达状态和实际生效的设置。

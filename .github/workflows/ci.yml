@@ -41,6 +41,8 @@ jobs:
           --path skills --path docs
       - name: Test animation frame lookup and Suno Create batch ledger
         run: node --test tests/procedural-animation/*.test.mjs tests/suno-create/*.test.mjs
+      - name: Test Codex memory audit
+        run: python3 -m unittest discover -s tests/codex-memory-curator -p 'test_*.py' -v
       - name: Test Codex session recovery
         run: python3 -m unittest discover -s tests/codex-session-recovery -p 'test_*.py' -v
       - name: Test Codex chat dispatch
