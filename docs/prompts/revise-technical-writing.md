@@ -2,11 +2,18 @@
 
 ## 技术文档修订
 
-可选行适用于已安装 `anti-defensive-writing` 的环境。
-
 ```text
 为 <目标读者> 修订 <段落或文件>，突出 <核心观点或操作>。保留技术含义、前提和操作顺序，无法核实的内容单列。交付 <改稿或指定文件>。
-[可选] 用 $anti-defensive-writing 调整表达。
+```
+
+## 精简文档和注释
+
+```text
+用 $prune-docs 精简 <文档范围>，保留 <仍需支持的版本或使用场景>。
+```
+
+```text
+用 $improve-code-comments 修订 <范围> 内的注释和文档字符串。
 ```
 
 ## 交付清稿
@@ -15,7 +22,21 @@
 用 $sanitize-artifacts 清理 <成品>，以 <权威来源> 为准，供 <读者> 用于 <用途>。交付到 <位置>。
 ```
 
-清稿对应 [sanitize-artifacts](../../skills/productivity/sanitize-artifacts/SKILL.md)。
+## 润色并清理交付物
+
+### 英文稿
+
+```text
+用 $prepare-artifacts 整理 <英文交付物>，面向 <读者>，保存到 <位置>。
+```
+
+### 中文稿
+
+需另装 [humanizer-zh](../../README_CN.md#配套-skill)。
+
+```text
+用 $prepare-artifacts-cn 整理 <中文交付物>，面向 <读者>，保存到 <位置>。
+```
 
 ## 盘点和归并项目文档
 

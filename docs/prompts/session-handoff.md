@@ -4,19 +4,21 @@
 
 ```text
 根据 <记录与实际状态>，在 <位置> 为 <任务> 写交接稿。保留已定事项、完成证据、下一步、授权边界和待决问题。附上防止重复执行所需的提交号或回执。
-[可选] 用 $codex-thread-report 发给 <目标 Codex 会话链接或 ID>。
 ```
 
-发送到现有 Codex 会话的流程见 [codex-thread-report](../../skills/productivity/codex-thread-report/SKILL.md)。
+## 发送到已有会话
+
+```text
+用 $codex-thread-report 将 <交接内容> 发给 <目标 Codex 会话链接或 ID>。
+```
 
 ## 接手已确认任务
 
 ```text
 根据 <交接稿或计划> 继续 <任务>，做到 <完成条件>。核实进度和回执，从首个未完成且获授权的步骤继续。结果不明的操作别重复，先推进其他项。只把无法查明的关键取舍交给我。
-[可选] 先用 $codex-session-recovery 查找 <会话 ID、项目或关键词>。
 ```
 
-本地会话查找流程见 [codex-session-recovery](../../skills/productivity/codex-session-recovery/SKILL.md)。
+找不到交接稿时，可先用 `$codex-session-recovery 查找 <会话 ID、项目或关键词>。`
 
 ## 并行下发到新会话
 
