@@ -118,6 +118,11 @@ npx skills@latest add wufei-png/skills \
   -g -y --agent codex
 
 npx skills@latest add wufei-png/skills \
+  --skill triage-open-prs --skill grounded-contributions --skill code-simplifier \
+  --skill prune-docs --skill prune-tests --skill codex-chat-dispatch \
+  -g -y --agent codex
+
+npx skills@latest add wufei-png/skills \
   --skill grill-and-implement --skill grilling --skill implement-in-stages \
   -g -y --agent codex
 
@@ -184,6 +189,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`simplify-changes`](./skills/workflows/simplify-changes/SKILL.md) — Simplify current code, documentation, and tests. Requires `code-simplifier`, `prune-docs`, and `prune-tests`.
 - [`review-and-simplify`](./skills/workflows/review-and-simplify/SKILL.md) — Review a PR, MR or local change yourself, commit fixes, then simplify.
 - [`delegated-change-review-and-simplify`](./skills/workflows/delegated-change-review-and-simplify/SKILL.md) — Delegate a PR, MR or local review, commit fixes, then simplify.
+- [`triage-open-prs`](./skills/workflows/triage-open-prs/SKILL.md) — Review open PRs by date or list. With authorization, close PRs or resume their original chats.
 - [`plan-contributions`](./skills/workflows/plan-contributions/SKILL.md) — Research a repository and turn the findings into ranked tasks and prompts.
 - [`grill-and-implement`](./skills/workflows/grill-and-implement/SKILL.md) — Resolve design tradeoffs, then implement and commit in stages.
 - [`refine-image-prompt`](./skills/workflows/refine-image-prompt/SKILL.md) — Refine an image prompt using visual feedback.

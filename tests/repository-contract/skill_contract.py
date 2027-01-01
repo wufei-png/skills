@@ -91,6 +91,7 @@ EXPECTED_SKILLS = {
     "suno-song-review",
     "suno-studio-download",
     "suno-take-review",
+    "triage-open-prs",
     "wait-what",
     "worktree-triage",
 }

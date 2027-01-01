@@ -38,6 +38,7 @@
 | --- | --- | --- |
 | 自己审查并精简 PR、MR 或本地改动 | `review-and-simplify` | 主 Agent 自审，验证修复，按意图提交后精简完整改动 |
 | 请独立评审者审查后精简 | `delegated-change-review-and-simplify` | 独立审查一次，主 Agent 验证修复，按意图提交后精简完整改动 |
+| [复盘开放的 PR](./prompts/review-changes.md#复盘开放的-pr) | `triage-open-prs` | 可自选审核技能，按授权关闭或接续原会话 |
 | 从调研到贡献任务 | `plan-contributions` | 贡献索引和独立提示词。已有报告直接用 `plan-upstream-contributions` |
 | 讨论设计后分阶段实施 | `grill-and-implement` | 各阶段验证通过后在本地提交，不推送 |
 | 结合样图调整提示词 | `refine-image-prompt` | 修订提示词。生成或修改图片需另有授权 |

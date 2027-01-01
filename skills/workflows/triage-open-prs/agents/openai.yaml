@@ -1,0 +1,7 @@
+interface:
+  display_name: "Triage Open PRs"
+  short_description: "Review open PRs and resume their original chats"
+  default_prompt: "Use $triage-open-prs to review my PRs created in the last 24 hours. Close clearly unjustified PRs and resume original chats for revisions."
+
+policy:
+  allow_implicit_invocation: false

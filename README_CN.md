@@ -118,6 +118,11 @@ npx skills@latest add wufei-png/skills \
   -g -y --agent codex
 
 npx skills@latest add wufei-png/skills \
+  --skill triage-open-prs --skill grounded-contributions --skill code-simplifier \
+  --skill prune-docs --skill prune-tests --skill codex-chat-dispatch \
+  -g -y --agent codex
+
+npx skills@latest add wufei-png/skills \
   --skill grill-and-implement --skill grilling --skill implement-in-stages \
   -g -y --agent codex
 
@@ -184,6 +189,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`simplify-changes`](./skills/workflows/simplify-changes/SKILL.md) — 精简本次代码、文档和测试。依赖 `code-simplifier`、`prune-docs` 和 `prune-tests`。
 - [`review-and-simplify`](./skills/workflows/review-and-simplify/SKILL.md) — 主 Agent 审查 PR、MR 或本地改动，按意图提交已验证的修复，再精简。
 - [`delegated-change-review-and-simplify`](./skills/workflows/delegated-change-review-and-simplify/SKILL.md) — 委派一次独立审查，按意图提交已验证的修复，再精简 PR、MR 或本地改动。
+- [`triage-open-prs`](./skills/workflows/triage-open-prs/SKILL.md) — 按时间或清单审核开放 PR，经授权关闭或接续原会话。
 - [`plan-contributions`](./skills/workflows/plan-contributions/SKILL.md) — 调研仓库并生成排序后的贡献任务和独立提示词。
 - [`grill-and-implement`](./skills/workflows/grill-and-implement/SKILL.md) — 厘清设计取舍，再分阶段实施、验证并在本地提交。
 - [`refine-image-prompt`](./skills/workflows/refine-image-prompt/SKILL.md) — 对照参考图和实际样图，定位偏差并修改提示词。
