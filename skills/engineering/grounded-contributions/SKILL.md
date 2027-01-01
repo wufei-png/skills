@@ -12,6 +12,8 @@ Compare the smallest viable change with leaving things alone. Weigh user benefit
 
 Reproduce defects where possible. Support performance claims with repeatable measurements.
 
+For [numerical fixes](references/numerical-fixes.md), assess correctness and extra precision separately.
+
 Recommend one outcome with evidence and a next step.
 
 - Proceed when the benefit justifies the cost.
