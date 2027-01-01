@@ -8,7 +8,7 @@ Use the supplied list of open PRs or the requested author, repositories and time
 
 For gap reviews, resume from the previous exclusive cutoff and skip unchanged reviewed heads when reliable records are available.
 
-Review each diff and description read-only with $grounded-contributions, $code-simplifier, $prune-docs and $prune-tests. Apply requested skill additions or replacements globally or per repository. Recommend the smallest justified action. Flag uncertainty for discussion.
+Review each diff and description read-only with $grounded-contributions, $code-simplifier, $prune-docs and $prune-tests. Apply requested skill additions or replacements globally or per repository.
 
 ## Act only as authorized
 
@@ -18,6 +18,6 @@ Close only if the whole PR warrants withdrawal. Explain why and keep the branch.
 
 Route all revisions, including description-only edits, to the original chat. Verify it published the PR or pushed its branch. In Codex use $codex-chat-dispatch. After dispatch, verify the chat received the task and is processing it normally; do not poll for progress. If the match or delivery is uncertain, return the prompt without resending.
 
-In the chat's language, briefly propose changes with evidence and relevant skills. Invite objections. Delegate agreed edits, validation, commits, pushes to the same branch and PR description updates.
+In the chat's language, briefly propose changes with evidence. Select relevant skills for the dispatched task. Invite objections. Delegate agreed edits, validation, commits, pushes to the same branch and PR description updates.
 
 Finish by linking PRs and chats, noting gaps and pending work.
