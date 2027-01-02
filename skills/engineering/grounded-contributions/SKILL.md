@@ -4,7 +4,7 @@ description: Assess whether an upstream contribution meets a user need, fits the
 disable-model-invocation: true
 ---
 
-Identify who encounters the problem and why it matters. Look for real usage, a broken contract or a comparable project solving the same need. A synthetic reproduction can establish a defect without establishing its importance.
+Identify who encounters the problem, how often, what they lose and what a workaround costs. Look for real usage, a broken contract or a comparable project solving the same need. A synthetic reproduction can establish a defect without establishing its importance.
 
 Check current upstream behavior, contribution rules and maintainer decisions. Determine which project owns the problem. Check for overlapping work and explicit claims.
 
@@ -14,7 +14,7 @@ Reproduce defects where possible. Support performance claims with repeatable mea
 
 For [numerical fixes](references/numerical-fixes.md), assess correctness and extra precision separately.
 
-Recommend one outcome with evidence and a next step.
+Assess whether the change warrants maintainer attention now. Recommend one outcome with evidence and a next step.
 
 - Proceed when the benefit justifies the cost.
 - Discuss first when scope, design or coordination needs agreement.
