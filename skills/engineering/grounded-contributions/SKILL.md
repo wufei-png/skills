@@ -8,7 +8,7 @@ Identify who encounters the problem and why it matters. Look for real usage, a b
 
 Check current upstream behavior, contribution rules and maintainer decisions. Determine which project owns the problem. Check for overlapping work and explicit claims.
 
-Compare the smallest viable change with leaving things alone. Weigh user benefit against complexity, performance, compatibility and maintenance. Recommend discussion for new public APIs, configuration or major design changes.
+Follow $first-principles when available. Compare the smallest viable change with leaving things alone. Weigh user benefit against complexity, performance, compatibility and maintenance. Recommend discussion for new public APIs, configuration or major design changes.
 
 Reproduce defects where possible. Support performance claims with repeatable measurements.
 
