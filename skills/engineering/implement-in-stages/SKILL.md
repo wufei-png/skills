@@ -4,7 +4,9 @@ description: Implement a change in dependency order, verifying and committing ea
 disable-model-invocation: true
 ---
 
-Follow $karpathy-guidelines when available. Plan independently verifiable stages in dependency order within the user's stage limit. State each outcome and its checks. Prove uncertain integrations early.
+Follow $first-principles and $karpathy-guidelines when available.
+
+Plan independently verifiable stages in dependency order within the user's stage limit. State each outcome and its checks. Prove uncertain integrations early.
 
 For each stage, implement and verify one outcome that leaves the repository usable. Isolate and inspect the staged diff, preserving unrelated changes and their staging state.
 

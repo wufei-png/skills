@@ -35,6 +35,7 @@ To trace design decisions, check retries or edit English PR drafts, see the [pst
 | Task | Start here |
 | --- | --- |
 | Decide or implement | Use `grilling` for genuine tradeoffs. For authorized local commits, use `implement-in-stages`, or `review-gated-implementation` for independent stage and final reviews. |
+| Challenge a requirement or design | Use `first-principles` to assess necessity, shared root causes and the simplest sufficient design. |
 | Simplify or review code | `code-simplifier` preserves behavior. `delegated-change-review` runs one independent review and fixes accepted findings. `review-loop` can repeat. |
 | Simplify current changes | `simplify-changes` combines code, documentation, and test simplification. |
 | Prepare deliverables | Use `prepare-artifacts` for English prose or `prepare-artifacts-cn` for Chinese prose. |
@@ -88,7 +89,7 @@ npx skills@latest add wufei-png/skills \
   -g -y --agent codex
 ```
 
-`grilling` and `implement-in-stages` also work on their own.
+Choose `grilling`, `implement-in-stages` or `review-feedback` on its own, or add `--skill first-principles` to the install command to challenge engineering assumptions, scope and proposed fixes.
 
 Install the simplification entry point with its three companions:
 
@@ -226,6 +227,7 @@ Keep `disable-model-invocation: true` paired with `policy.allow_implicit_invocat
 - [`docs-context-curator`](./skills/engineering/docs-context-curator/SKILL.md) — Organize current documentation and searchable history with optional read-only checks; preserve current rules and repair necessary migration references.
 - [`improve-code-comments`](./skills/engineering/improve-code-comments/SKILL.md) — Audit and improve comments and docstrings without changing executable code.
 - [`karpathy-guidelines`](./skills/engineering/karpathy-guidelines/SKILL.md) — Think before coding, keep solutions simple, make surgical changes, and define verifiable goals.
+- [`first-principles`](./skills/engineering/first-principles/SKILL.md) — Question requirements, identify shared root causes, and derive the simplest sufficient design.
 - [`code-simplifier`](./skills/engineering/code-simplifier/SKILL.md) — Simplify changed code while preserving behavior. Test individual removals when asked to shrink a PR.
 - [`review-feedback`](./skills/engineering/review-feedback/SKILL.md) — Assess existing comments, reports or linked GitHub feedback. Recommend a disposition for each claim and fix accepted items when authorized.
 - [`address-pr-feedback`](./skills/engineering/address-pr-feedback/SKILL.md) — Handle outstanding PR feedback, push fixes, and reply to reviewers. Requires `review-feedback` and `karpathy-guidelines`.
@@ -300,6 +302,8 @@ These skill-backed projects remain in their own repositories because their skill
 - [`AI-Codereview-Gitlab-Opencode`](https://github.com/wufei-png/AI-Codereview-Gitlab-Opencode) — Runs multi-platform AI code review with an OpenCode Agent Review backend.
 
 ## Sources
+
+`first-principles` draws on the requirement deletion approach of [danyuchn/first-principles-skill](https://github.com/danyuchn/first-principles-skill), the module design principles of [mattpocock/codebase-design](https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md), and [YAGNI](https://martinfowler.com/bliki/Yagni.html). Its instructions are original.
 
 `code-simplifier` builds on the local behavior-preserving workflow (source SKILL.md SHA-256 `9b44a0a8fd01e4e25283122306e9cf158f8dbfd5e0536bcd10dc7d767a32761d`). Its optional removal checks draw on [antfu-simplify](https://github.com/antfu/skills/blob/4d26183aa3b91563455ad335ddaecd110711b59c/skills/antfu-simplify/SKILL.md) and its handling of fallbacks on [ai-slop-cleaner](https://github.com/Yeachan-Heo/oh-my-codex/blob/604c4b879656e0e3227ee4a5d03ac3bff5c930cb/skills/ai-slop-cleaner/SKILL.md).
 

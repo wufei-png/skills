@@ -53,6 +53,7 @@ EXPECTED_SKILLS = {
     "disk-cleanup",
     "docmate",
     "docs-context-curator",
+    "first-principles",
     "game-experience-review",
     "godot-silent-review",
     "grill-and-implement",

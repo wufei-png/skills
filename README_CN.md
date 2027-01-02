@@ -35,6 +35,7 @@ Codex 定时任务的安装与已有任务升级见[安装指南](./skills/produ
 | 任务 | 从这里开始 |
 | --- | --- |
 | 决策和实施 | 真实取舍用 `grilling`。已授权分阶段本地提交时用 `implement-in-stages`。每阶段和最终整体都需要审查时用 `review-gated-implementation`。 |
+| 质疑需求或设计 | 用 `first-principles` 判断需求必要性、共同根因及满足需求的最简设计。 |
 | 精简或审查改动 | `code-simplifier` 保持行为不变。需要一次独立审查并修复采纳项时用 `delegated-change-review`，需要复审时用 `review-loop`。 |
 | 精简本次改动 | `simplify-changes` 组合代码、文档和测试精简。 |
 | 整理交付物 | 英文用 `prepare-artifacts`，中文用 `prepare-artifacts-cn`。 |
@@ -88,7 +89,7 @@ npx skills@latest add wufei-png/skills \
   -g -y --agent codex
 ```
 
-`grilling` 和 `implement-in-stages` 可以单独使用。
+`grilling`、`implement-in-stages` 和 `review-feedback` 均可独立使用。需要检验工程假设、改动范围或修复方案时，可在安装命令中加上 `--skill first-principles`。
 
 一起安装精简入口及三个配套 skill：
 
@@ -226,6 +227,7 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`docs-context-curator`](./skills/engineering/docs-context-curator/SKILL.md) — 整理当前文档与可检索历史，按需使用只读检查，保留现行规则并修复必要的迁移引用。
 - [`improve-code-comments`](./skills/engineering/improve-code-comments/SKILL.md) — 在不修改可执行代码的前提下审查和改进注释与 docstring。
 - [`karpathy-guidelines`](./skills/engineering/karpathy-guidelines/SKILL.md) — 编码前明确假设，保持方案简单，只修改必要内容，并定义可验证的目标。
+- [`first-principles`](./skills/engineering/first-principles/SKILL.md) — 质疑需求，识别共同根因，推导满足需求的最简设计。
 - [`code-simplifier`](./skills/engineering/code-simplifier/SKILL.md) — 简化本次代码，保留可观察行为。明确要求收窄 PR 时再逐项验证能否移除。
 - [`review-feedback`](./skills/engineering/review-feedback/SKILL.md) — 核实已有评审意见、报告或 GitHub 反馈。默认给出逐项裁决和建议，有授权时再修复采纳项。
 - [`address-pr-feedback`](./skills/engineering/address-pr-feedback/SKILL.md) — 处理待办审核意见，推送修复并回复审核者。依赖 `review-feedback` 和 `karpathy-guidelines`。
@@ -300,6 +302,8 @@ Feedback Elicitor v5.0.0 的安装清单列出了 `suno-style-prompt-builder` �
 - [`AI-Codereview-Gitlab-Opencode`](https://github.com/wufei-png/AI-Codereview-Gitlab-Opencode) — 以 OpenCode Agent Review 为后端运行多平台 AI 代码审查。
 
 ## 来源
+
+`first-principles` 参考 [danyuchn/first-principles-skill](https://github.com/danyuchn/first-principles-skill) 的需求删除思路、[mattpocock/codebase-design](https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md) 的模块设计原则及 [YAGNI](https://martinfowler.com/bliki/Yagni.html)。指令为原创编写。
 
 `code-simplifier` 沿用本地的代码简化流程（原 SKILL.md 的 SHA-256 为 `9b44a0a8fd01e4e25283122306e9cf158f8dbfd5e0536bcd10dc7d767a32761d`）。可选的移除验证参考 [antfu-simplify](https://github.com/antfu/skills/blob/4d26183aa3b91563455ad335ddaecd110711b59c/skills/antfu-simplify/SKILL.md)，对兜底路径的判断参考 [ai-slop-cleaner](https://github.com/Yeachan-Heo/oh-my-codex/blob/604c4b879656e0e3227ee4a5d03ac3bff5c930cb/skills/ai-slop-cleaner/SKILL.md)。
 

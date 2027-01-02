@@ -1,0 +1,7 @@
+interface:
+  display_name: "First Principles"
+  short_description: "Challenge requirements and find the simplest sufficient design"
+  default_prompt: "Use $first-principles to decide whether this change is needed, what it should cover and how to keep it simple."
+
+policy:
+  allow_implicit_invocation: false
