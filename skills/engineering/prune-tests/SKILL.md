@@ -13,6 +13,6 @@ Add tests only for essential regression coverage. **If a test is optional, do no
 
 Before removing a test, identify which failures would escape detection. Preserve distinct checks for critical behavior and past regressions. Use focused experiments or mutation testing to resolve specific doubts. If uncertainty remains, keep the test.
 
-Remove redundant cases and merge overlapping ones when failures remain easy to diagnose. Follow the project's existing test conventions and reuse its test infrastructure. Remove fixtures and helpers made obsolete by your edits.
+Remove redundant cases and merge overlapping ones when failures remain easy to diagnose. Prefer the simplest setup that directly tests the changed behavior. Follow the project's existing test conventions and reuse its test infrastructure. Remove fixtures and helpers made obsolete by your edits.
 
 Run the affected tests and briefly report what changed and what you verified.
